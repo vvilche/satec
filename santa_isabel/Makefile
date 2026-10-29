@@ -1,0 +1,42 @@
+# Santa Isabel — licitación SSCC
+# Un solo punto de entrada: `make` construye todo y deja los HTML en out/.
+PY ?= /Users/victorvilche/.hermes/hermes-agent/venv/bin/python
+SRC = src
+VER = verify
+OUT = out
+
+.PHONY: all build verify clean hh matriz cotizacion ingenieria abrir
+
+all: build verify        ## construye y verifica
+
+build: hh matriz cotizacion ingenieria
+
+hh:                              ## crudo de los BOMs → data/hh_fases_crudo.json
+	$(PY) $(SRC)/extraer_hh_fases.py 5223 5217 5209 5221 5194 5222
+
+matriz:
+	$(PY) $(SRC)/matriz.py
+
+cotizacion:
+	$(PY) $(SRC)/cotizar.py
+	$(PY) $(SRC)/cotizacion_html.py
+
+ingenieria:
+	$(PY) $(SRC)/ingenieria.py
+	$(PY) $(SRC)/arquitectura_svg.py
+	$(PY) $(SRC)/ingenieria_html.py
+
+verify:
+	$(PY) $(VER)/matriz.py
+	$(PY) $(VER)/cotizacion.py
+	$(PY) $(VER)/cotizacion_html.py
+	$(PY) $(VER)/ingenieria.py
+	$(PY) $(VER)/arquitectura.py
+
+abrir:
+	open -a "Google Chrome" "$(CURDIR)/$(OUT)/matriz.html"
+	open -a "Google Chrome" "$(CURDIR)/$(OUT)/cotizacion.html"
+	open -a "Google Chrome" "$(CURDIR)/$(OUT)/ingenieria.html"
+
+clean:
+	rm -f $(OUT)/*.html
