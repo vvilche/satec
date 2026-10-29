@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cotización SSCC — Central Santa Isabel</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1020;--card:#111a2e;--card2:#131d34;--line:#1e2a47;--ink:#e6edf7;--mut:#8fa2c0;
+--ac:#2563eb;--am:#d97706;--ok:#10b981}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:14px;line-height:1.6}
+.wrap{max-width:1180px;margin:0 auto;padding:32px 24px 80px}
+h1{font-size:26px;margin:0 0 6px;letter-spacing:-.4px;font-weight:800}
+.sub{color:var(--mut);font-size:13.5px;max-width:880px}
+h2{font-size:16px;margin:34px 0 12px;font-weight:700;letter-spacing:-.2px}
+h2 span{color:var(--ac);font-weight:500;font-size:12.5px}
+.hero{background:linear-gradient(150deg,#0f1c33,#132743 55%,#1b3a66);border:1px solid #2d4a8a;
+border-radius:22px;padding:26px 28px;margin:22px 0}
+.hero .lbl{font-size:10.5px;text-transform:uppercase;letter-spacing:1px;color:#9dc0ff;font-weight:700}
+.hero .big{font-family:'IBM Plex Mono',monospace;font-size:42px;font-weight:600;letter-spacing:-1.5px;
+color:#fff;line-height:1.1;margin:6px 0 2px}
+.hero .clp{font-family:'IBM Plex Mono',monospace;font-size:15px;color:#a8bde0}
+.hero .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin-top:20px}
+.hero .item .k{font-size:10px;text-transform:uppercase;letter-spacing:.6px;color:#7d97c4;font-weight:600}
+.hero .item .v{font-family:'IBM Plex Mono',monospace;font-size:17px;color:#fff;font-weight:600}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);
+border-radius:14px;overflow:hidden;font-size:12.5px}
+th{text-align:left;padding:9px 10px;font-size:9.5px;text-transform:uppercase;letter-spacing:.4px;
+color:var(--mut);background:var(--card2);border-bottom:1px solid var(--line);font-weight:600}
+td{padding:9px 10px;border-bottom:1px solid rgba(30,42,71,.55);vertical-align:top}
+tr:last-child td{border-bottom:none}
+tr.out td{opacity:.5}
+.mono{font-family:'IBM Plex Mono',monospace}
+.r{text-align:right}
+.nm{font-weight:600;color:#fff}
+.bs{font-size:11px;color:var(--mut);margin-top:2px}
+.chip{display:inline-block;font-size:9.5px;font-weight:700;padding:2px 8px;border-radius:100px;
+border:1px solid var(--line);background:#16233f;color:#a8bde0;white-space:nowrap}
+.chip.ok{background:#16301f;border-color:#255c3a;color:#7ddca8}
+.chip.am{background:#2a1f10;border-color:#5c431f;color:#e0b073}
+.chip.no{background:#1e2433;border-color:#334155;color:#94a3b8}
+.tot{background:var(--card2);font-weight:700}
+.tot td{border-top:2px solid var(--line);font-size:13.5px}
+.note{background:#1a1408;border:1px solid #5c431f;border-radius:14px;padding:14px 18px;
+font-size:12.5px;color:#e0c9a8;margin:18px 0}
+.note b{color:var(--am)}
+.note.blue{background:#0f1a2e;border-color:#2d4a8a;color:#a8bde0}
+.note.blue b{color:#9dc0ff}
+.foot{margin-top:38px;border-top:1px solid var(--line);padding-top:16px;color:#5f7194;font-size:11.5px;line-height:1.85}
+</style></head><body><div class="wrap">
+
+<h1>Cotización — Verificación SSCC Central Santa Isabel</h1>
+<div class="sub">PFV Santa Isabel · TSGF SpA · 158,75 MWac · Antofagasta.
+CONECTA como integrador: ingeniería, ensayos, soporte CEN y suministro de la cadena de medición.</div>
+
+<div class="hero" id="hero"></div>
+
+<h2>Por entregable <span>— cada fila declara a qué casuística está anclada</span></h2>
+<table id="filas"><thead><tr>
+<th style="width:30px">#</th><th>Entregable</th><th style="width:70px" class="r">HH</th>
+<th style="width:70px" class="r">UF/h</th><th style="width:80px" class="r">UF venta</th>
+<th style="width:150px">Ancla · fiabilidad</th><th style="width:120px">Método</th>
+</tr></thead><tbody></tbody></table>
+
+<h2>Logística <span>— cantidades medidas, no estimadas</span></h2>
+<table id="log"><thead><tr><th>Evento</th><th style="width:70px" class="r">Cantidad</th>
+<th style="width:70px" class="r">HH</th><th style="width:90px" class="r">Costo UF</th></tr></thead><tbody></tbody></table>
+
+<h2>Hardware <span>— suministro CONECTA, con su muestra</span></h2>
+<table id="hw"><thead><tr><th>Equipo</th><th style="width:56px">Línea</th>
+<th style="width:80px" class="r">Costo USD</th><th style="width:64px" class="r">Muestra</th>
+<th style="width:80px" class="r">Costo UF</th></tr></thead><tbody></tbody></table>
+
+<div class="note"><b>Dos advertencias que no se pueden omitir al presentar:</b><br>
+1. <b>La tarifa HH es de agosto de 2023.</b> El precio va en UF y se reajusta solo, pero el costo interno puede haberse movido más que la UF: el margen real de hoy puede ser menor al que muestra esta tabla.<br>
+2. <b>El medidor SATEC no tiene muestra.</b> Los otros cinco equipos salen de BOMs reales (n entre 8 y 166); el medidor es precio de referencia de la skill, no medido. Es el ítem que hay que cotizar con el fabricante antes de firmar.</div>
+
+<div class="note blue"><b>Fuera de alcance:</b> el Estudio SCR/XR y los modelos RMS/EMT (Entregable 6) no están en este precio.
+Se listan arriba para que el alcance se vea completo, pero deben adjudicarse aparte — la vía acordada es que el Mandante lo contrate directo con USACH.
+Las Bases exigen declarar los subcontratos con empresa, actividad y porcentaje: sin esa definición no se puede ofertar ese entregable.</div>
+
+<div class="foot" id="foot"></div>
+</div>
+
+<script>
+const D = {"filas": [{"n": 102, "nombre": "Diagnóstico SSCC", "base": "Capacidades, brechas, datos, modelos y ruta de cierre", "ancla": "Otros", "factor": 1.0, "nota": "Levantamiento con el expediente ya en mano. La línea 'Otros' (n=102) es la que agrupa las pegas cortas de ingeniería de diagnóstico.", "hh": 64.0, "uf_h": 1.2, "venta_uf": 76.8, "costo_uf": 51.2, "margen_ref": 42.0, "metodo": "Anclado a Otros (n=102) × 1.0", "fiable": "MEDIDO", "venta_clp": 3167002, "num": 1}, {"n": 102, "nombre": "Protocolos de prueba", "base": "Protocolos CPF, CSF, tensión, Qnight, AGC y ED", "ancla": "Otros", "factor": 1.5, "nota": "1,5× la línea Otros: son seis protocolos distintos, cada uno con su formato de entrega. Supuesto explícito.", "hh": 96.0, "uf_h": 1.2, "venta_uf": 115.2, "costo_uf": 76.8, "margen_ref": 42.0, "metodo": "Anclado a Otros (n=102) × 1.5", "fiable": "MEDIDO", "venta_clp": 4750504, "num": 2}, {"n": 23, "nombre": "Integración AGC / SCADA / ED", "base": "Configuración de señales y acompañamiento de pruebas", "ancla": "SCADA", "factor": 1.0, "nota": "Línea SCADA (n=23, 131 h). No incluye escribir en el ED del CEN ni en el PPC: eso es del Mandante/OEM.", "hh": 131.0, "uf_h": 1.1, "venta_uf": 144.1, "costo_uf": 91.7, "margen_ref": 41.9, "metodo": "Anclado a SCADA (n=23) × 1.0", "fiable": "MEDIDO", "venta_clp": 5942253, "num": 3}, {"n": 12, "nombre": "Ensayos en terreno", "base": "Registros de campo, bitácoras y evidencias", "ancla": "EDAG", "factor": 0.75, "nota": "0,75× EDAG (n=12, 536,5 h). EDAG es ensayos de desempeño con movilización; acá son 4 SSCC, no el EDAG completo. Supuesto explícito.", "hh": 402.4, "uf_h": 1.0, "venta_uf": 402.4, "costo_uf": 281.7, "margen_ref": 34.9, "metodo": "Anclado a EDAG (n=12) × 0.75", "fiable": "EXTRAÍDO (n bajo)", "venta_clp": 16593773, "num": 4}, {"n": 102, "nombre": "Informe SSCC", "base": "Resultados, parámetros, curvas y conclusiones", "ancla": "Otros", "factor": 1.0, "nota": "Línea Otros (n=102). Incluye análisis de registros y curvas P-Q.", "hh": 64.0, "uf_h": 1.2, "venta_uf": 76.8, "costo_uf": 51.2, "margen_ref": 42.0, "metodo": "Anclado a Otros (n=102) × 1.0", "fiable": "MEDIDO", "venta_clp": 3167002, "num": 5}, {"n": 0, "nombre": "Estudio SCR/XR y modelos", "base": "Escenarios, modelos, sensibilidad y mínimo estable", "ancla": null, "factor": null, "fuera_de_alcance": true, "estimado_hh": 700, "nota": "FUERA DEL ALCANCE CONECTA. Se cotiza aparte: que el Mandante lo adjudique directo a USACH. Se deja listado para que el Mandante vea que el alcance está completo, pero sin precio propio en esta oferta.", "hh": 0, "uf_h": 0, "venta_uf": 0, "costo_uf": 0, "margen_ref": null, "metodo": "Fuera de alcance — se cotiza aparte", "fiable": "FUERA", "venta_clp": 0, "num": 6}, {"n": 102, "nombre": "Matriz art. 3-8 e IBR", "base": "Cumplimiento o exención con respaldo OEM", "ancla": "Otros", "factor": 1.0, "nota": "Línea Otros (n=102). Es trabajo documental; el respaldo del fabricante no lo hace CONECTA.", "hh": 64.0, "uf_h": 1.2, "venta_uf": 76.8, "costo_uf": 51.2, "margen_ref": 42.0, "metodo": "Anclado a Otros (n=102) × 1.0", "fiable": "MEDIDO", "venta_clp": 3167002, "num": 7}, {"n": 102, "nombre": "Soporte CEN — 2 ciclos", "base": "Respuestas y versiones corregidas", "ancla": "Otros", "factor": 1.0, "nota": "Línea Otros (n=102). Cubre los dos ciclos de observaciones que las Bases exigen dentro del precio base.", "hh": 64.0, "uf_h": 1.2, "venta_uf": 76.8, "costo_uf": 51.2, "margen_ref": 42.0, "metodo": "Anclado a Otros (n=102) × 1.0", "fiable": "MEDIDO", "venta_clp": 3167002, "num": 8}], "logistica": {"items": [{"etiqueta": "Vuelos", "cantidad": 2, "hh": 16, "costo_uf": 11.2}, {"etiqueta": "Montajes", "cantidad": 2, "hh": 16, "costo_uf": 11.2}, {"etiqueta": "Instalaciones", "cantidad": 2, "hh": 16, "costo_uf": 11.2}, {"etiqueta": "Transportes", "cantidad": 1, "hh": 8, "costo_uf": 5.6}, {"etiqueta": "Prevencionista (jornadas)", "cantidad": 1, "hh": 8, "costo_uf": 5.6}], "costo_uf": 44.8, "hh": 64, "referencia": "PMU zona Norte, n=37"}, "totales": {"hh": 949.4, "hh_servicio": 885.4, "hh_logistica": 64, "costo_servicio_uf": 699.8, "venta_servicio_uf": 1166.3, "margen_servicio_pct": 40.0}, "hardware": {"items": [{"item": "Medidor SATEC PM180 (0,2S, f alta resolución)", "usd": 3000, "n": null, "linea": "—", "nota": "Sin casuística SSCC en costos_hardware.json: precio de referencia de la skill, no medido.", "costo_uf": 75.0}, {"item": "RTU Orion LX+", "usd": 11115, "n": 8, "linea": "RTU", "costo_uf": 277.9}, {"item": "GPS Kronos", "usd": 1875, "n": 45, "linea": "PMU", "costo_uf": 46.9}, {"item": "Gabinete Rittal", "usd": 2850, "n": 70, "linea": "PMU", "costo_uf": 71.2}, {"item": "Switch industrial", "usd": 3243, "n": 22, "linea": "PMU", "costo_uf": 81.1}, {"item": "Importacion", "usd": 742, "n": 166, "linea": "PMU", "costo_uf": 18.6}], "costo_usd": 22825, "costo_uf": 570.6, "venta_uf": 1026.3, "margen_uf": 455.7, "margen_pct": 44.4, "uf_usd": 40.0, "venta_clp": 42321543}, "total": {"uf": 2192.6, "costo_uf": 1270.4, "margen_uf": 922.2, "margen_pct": 42.1, "clp": 90416268, "uf_hoy": 41237.01}, "fuentes": {"hh": "prellenado_config_v2.json — 435 BOMs servicio únicos por OT (dedup revisiones)", "hw": "costos_hardware.json — BOMs reales por ZIP+XML, sept 2026", "tarifa": "v2: HH/tarifa/precio refrescados con dedup por OT (revisiones fuera). Tarifa familia A 'ACTUALIZADO AGOSTO 2023' — REVISAR desactualización. Margen/logística/distribución conservados de v1. Sin data → 'sin_data'."}, "fuera": [6]};
+const esc = s => String(s==null?'':s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fI = v => Math.round(v).toLocaleString('es-CL');
+const f1 = v => Number(v).toLocaleString('es-CL',{minimumFractionDigits:1,maximumFractionDigits:1});
+const fN = v => Number(v).toLocaleString('es-CL',{maximumFractionDigits:2});
+
+// --- hero ---
+const T = D.total, S = D.totales, H = D.hardware;
+document.getElementById('hero').innerHTML = `
+  <div class="lbl">Total integrador</div>
+  <div class="big">${f1(T.uf)} UF</div>
+  <div class="clp">CLP $${fI(T.clp)} · UF ${fN(T.uf_hoy)} al cierre · sin IVA</div>
+  <div class="grid">
+    <div class="item"><div class="k">Horas totales</div><div class="v">${f1(S.hh)}</div></div>
+    <div class="item"><div class="k">Servicio</div><div class="v">${f1(S.venta_servicio_uf)} UF</div></div>
+    <div class="item"><div class="k">Hardware</div><div class="v">${f1(H.venta_uf)} UF</div></div>
+    <div class="item"><div class="k">Costo total</div><div class="v">${f1(T.costo_uf)} UF</div></div>
+    <div class="item"><div class="k">Margen</div><div class="v">${f1(T.margen_pct)}%</div></div>
+  </div>`;
+
+// --- entregables ---
+document.querySelector('#filas tbody').innerHTML = D.filas.map(f=>{
+  const out = f.fiable === 'FUERA';
+  const chip = out ? '<span class="chip no">FUERA</span>'
+    : (f.fiable === 'MEDIDO' ? `<span class="chip ok">MEDIDO</span>`
+       : `<span class="chip am">${esc(f.fiable)}</span>`);
+  return `<tr class="${out?'out':''}">
+    <td class="mono">${f.num}</td>
+    <td><div class="nm">${esc(f.nombre)}</div><div class="bs">${esc(f.base)}</div></td>
+    <td class="r mono">${out?'—':f1(f.hh)}</td>
+    <td class="r mono">${out?'—':fN(f.uf_h)}</td>
+    <td class="r mono">${out?'—':f1(f.venta_uf)}</td>
+    <td>${chip}<div class="bs">${out?'—':esc(f.ancla)+' n='+f.n}</div></td>
+    <td class="bs">${esc(f.metodo)}</td>
+  </tr>`;
+}).join('') + `<tr class="tot"><td></td><td>Total servicio (7 entregables)</td>
+  <td class="r mono">${f1(S.hh_servicio)}</td><td></td>
+  <td class="r mono">${f1(S.venta_servicio_uf)}</td><td colspan="2" class="bs">+ logística ${f1(S.hh_logistica)} h</td></tr>`;
+
+// --- logística ---
+document.querySelector('#log tbody').innerHTML = D.logistica.items.map(i=>`
+  <tr><td>${esc(i.etiqueta)}</td><td class="r mono">${i.cantidad}</td>
+  <td class="r mono">${i.hh}</td><td class="r mono">${f1(i.costo_uf)}</td></tr>`).join('')
+  + `<tr class="tot"><td colspan="2">Total logística <span class="bs">(${esc(D.logistica.referencia)})</span></td>
+     <td class="r mono">${D.logistica.hh}</td><td class="r mono">${f1(D.logistica.costo_uf)}</td></tr>`;
+
+// --- hardware ---
+document.querySelector('#hw tbody').innerHTML = D.hardware.items.map(i=>`
+  <tr><td>${esc(i.item)}${i.nota?`<div class="bs">${esc(i.nota)}</div>`:''}</td>
+  <td class="mono bs">${esc(i.linea)}</td>
+  <td class="r mono">${fI(i.usd)}</td>
+  <td class="r mono">${i.n?('n='+i.n):'<span class="chip am">sin n</span>'}</td>
+  <td class="r mono">${f1(i.costo_uf)}</td></tr>`).join('')
+  + `<tr class="tot"><td colspan="2">Total hardware</td><td class="r mono">${fI(H.costo_usd)}</td>
+     <td class="r mono bs">UF/USD ${fN(H.uf_usd)}</td>
+     <td class="r mono">${f1(H.costo_uf)}</td></tr>
+     <tr><td colspan="4"><b>Venta hardware</b> <span class="bs">margen ${f1(H.margen_pct)}%</span></td>
+     <td class="r mono" style="color:#7ddca8">${f1(H.venta_uf)}</td></tr>`;
+
+// --- pie ---
+document.getElementById('foot').innerHTML =
+  `<b>Fuente de las horas:</b> ${esc(D.fuentes.hh)}<br>`+
+  `<b>Fuente del hardware:</b> ${esc(D.fuentes.hw)}<br>`+
+  `<b>Nota del archivo de tarifas:</b> ${esc(D.fuentes.tarifa)}<br>`+
+  `Las horas se calculan sobre la mediana de cada línea de negocio, con el factor indicado por entregable. `+
+  `Los entregables sin casuística comparable se declaran como supuesto explícito. Uso interno CONECTA.`;
+</script></body></html>

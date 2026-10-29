@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ingeniería de la oferta — SSCC Central Santa Isabel</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1020;--card:#111a2e;--card2:#131d34;--line:#1e2a47;--ink:#e6edf7;--mut:#8fa2c0;
+--ac:#2563eb;--am:#d97706;--ok:#10b981;--gy:#64748b;--vio:#7c5cff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:14px;line-height:1.6}
+.wrap{max-width:1280px;margin:0 auto;padding:32px 24px 90px}
+h1{font-size:26px;margin:0 0 6px;letter-spacing:-.5px;font-weight:800}
+.sub{color:var(--mut);font-size:13.5px;max-width:920px}
+h2{font-size:16px;margin:38px 0 4px;font-weight:700;letter-spacing:-.2px}
+h2 span{color:var(--ac);font-weight:500;font-size:12.5px}
+.lead{color:var(--mut);font-size:12.5px;margin-bottom:14px;max-width:940px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:26px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 18px}
+.kpi .n{font-family:'IBM Plex Mono',monospace;font-size:26px;font-weight:600;color:#fff}
+.kpi .n small{font-size:12px;color:var(--mut);font-weight:500}
+.kpi .l{font-size:10.5px;color:var(--mut);margin-top:2px;text-transform:uppercase;letter-spacing:.5px}
+.kpi.ok{border-color:#255c3a}.kpi.ok .n{color:#7ddca8}
+.kpi.am{border-color:#5c431f}.kpi.am .n{color:#e0b073}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:14px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--card);border-radius:14px;
+overflow:hidden;border:1px solid var(--line)}
+th{text-align:left;padding:9px 11px;font-size:9.5px;text-transform:uppercase;letter-spacing:.4px;
+color:var(--mut);background:var(--card2);border-bottom:1px solid var(--line);font-weight:600}
+td{padding:9px 11px;border-bottom:1px solid rgba(30,42,71,.55);vertical-align:top}
+tr:last-child td{border-bottom:none}
+tr.tot td{background:#16203a;font-weight:700;color:#fff}
+.mono{font-family:'IBM Plex Mono',monospace;font-size:11.5px}
+.num{text-align:right;font-family:'IBM Plex Mono',monospace}
+.bar{height:7px;border-radius:5px;background:#1b2740;overflow:hidden;margin-top:5px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ac),var(--vio))}
+.bar.m i{background:linear-gradient(90deg,#d97706,#eab308)}
+.bar.s i{background:linear-gradient(90deg,#475569,#64748b)}
+.tag{font-size:9.5px;font-weight:700;padding:3px 8px;border-radius:100px;text-transform:uppercase;letter-spacing:.4px;white-space:nowrap}
+.t-med{background:#16301f;border:1px solid #255c3a;color:#7ddca8}
+.t-der{background:#2a1f10;border:1px solid #5c431f;color:#e0b073}
+.t-sup{background:#1e2433;border:1px solid #334155;color:#94a3b8}
+.fases{display:grid;gap:9px}
+.f{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.frow{display:grid;grid-template-columns:210px 90px 1fr;gap:14px;align-items:center}
+.f .nm{font-weight:700;color:#fff;font-size:13px}
+.f .rg{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--mut)}
+.f .hh{font-family:'IBM Plex Mono',monospace;font-size:15px;color:#fff;font-weight:600;text-align:right}
+.tareas{font-size:11.5px;color:var(--mut);margin-top:5px;display:none}
+.f.open .tareas{display:block}
+.f{cursor:pointer}
+.svg-wrap{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin:14px 0;overflow:auto}
+.svg-wrap img{width:100%;height:auto;display:block;border-radius:10px}
+.flow{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:14px 0 4px}
+.flow span{background:var(--card2);border:1px solid var(--line);border-radius:100px;padding:6px 13px;font-size:12px;color:#dbe6f5}
+.flow b{color:var(--ac);font-size:13px}
+.note{background:#1a1408;border:1px solid #5c431f;border-radius:14px;padding:13px 17px;font-size:12.5px;color:#e0c9a8;margin:16px 0}
+.note b{color:var(--am)}
+.note.blue{background:#0f1a2e;border-color:#2d4a8a;color:#a8bde0}
+.note.blue b{color:#9dc0ff}
+.svg-wrap{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin:14px 0;overflow:auto}
+.svg-wrap img{width:100%;height:auto;display:block;border-radius:10px}
+.src{font-size:10.5px;color:#5f7194;font-style:italic;margin-top:3px}
+.foot{margin-top:34px;border-top:1px solid var(--line);padding-top:15px;color:#5f7194;font-size:11.5px;line-height:1.85}
+ul{margin:6px 0;padding-left:18px}
+</style></head><body><div class="wrap">
+
+<h1>Ingeniería de la oferta — SSCC Central Santa Isabel</h1>
+<div class="sub">Tres cosas concretas: <b>cuántas horas</b> por fase y por tipo de ingeniero, <b>cómo se conecta</b>
+la solución, y <b>cuántos equipos</b> hacen falta. Todo está anclado a BOMs reales de CONECTA: no hay un número
+sin su fuente, y cada uno dice si es medido, derivado o supuesto.</div>
+
+<div class="kpis" id="kpis"></div>
+
+<h2>Trazabilidad de la muestra <span>— qué BOMs se usaron y cuáles no</span></h2>
+<div class="lead">Los BOMs de CONECTA no son estándar: algunos son implementaciones completas de un sitio y otros son
+adicionales (solo cableado, solo tarjetas). Para que la mediana tenga sentido, se usan <b>solo las implementaciones
+completas</b>. Las excluidas se listan con su motivo, para que el número sea auditable.</div>
+<table id="muestra"><thead><tr><th>Caso incluido</th><th class="num">HH totales</th><th class="num">fases con datos</th></tr></thead><tbody></tbody></table>
+<div class="src" id="muestratot" style="margin-top:8px"></div>
+<div style="margin-top:10px">
+<table id="excluidas"><thead><tr><th style="width:110px">OT</th><th>BOM excluido</th><th>Motivo</th></tr></thead><tbody></tbody></table>
+</div>
+
+<h2>HH por fase <span>— mediana de las implementaciones completas, con su rango</span></h2>
+<div class="lead">Cada fila es una fase de la plantilla CONECTA. La cifra es la <b>mediana</b> y el rango entre paréntesis
+es el mínimo y el máximo observado — el rango importa porque los BOMs son desordenados: Montaje va de 81 a 270 h
+según si el gabinete ya existe. Pincha una fila para ver las tareas que la componen.</div>
+<div class="fases" id="fases"></div>
+
+<h2>HH por tipo de ingeniería <span>— quién ejecuta esas horas</span></h2>
+<div class="lead">La plantilla del BOM desagrega cada tarea en 20 columnas (5 disciplinas × 3 seniorities × oficina/terreno).
+Para la propuesta se agrega al rol que CONECTA usa en el organigrama. La asignación de rol por fase es criterio propio,
+salvo planificación, donde la casuística PMU (n=117) marca la proporción.</div>
+<table id="roles"><thead><tr><th>Rol</th><th>Fases que ejecuta</th><th class="num">HH</th><th class="num">% del total</th><th>Criterio</th></tr></thead><tbody></tbody></table>
+
+<h2>Lo que la plantilla NO cubre <span>— y estas bases sí exigen</span></h2>
+<div class="lead">Una implementación PMU no incluye diagnóstico SSCC, protocolos de ensayo normativos, matriz del art. 3-8
+ni análisis de curvas P-Q. Esas cinco tareas se agregan aparte, cada una con su ancla declarada. Tres de las cinco
+no tienen casuística: son supuesto propio y aparecen marcadas como tal.</div>
+<table id="nuevas"><thead><tr><th>Tarea</th><th style="width:150px">Rol</th><th class="num" style="width:70px">HH</th><th style="width:90px">Fidelidad</th><th>Ancla</th></tr></thead><tbody></tbody></table>
+
+<h2>Arquitectura de señales <span>— quién entrega qué dato y por qué protocolo</span></h2>
+<div class="lead">No es un esquema de capas: es el recorrido real de cada señal. Cada caja dice si ya existe en la
+planta, si la suministra CONECTA o si es de un tercero; cada flecha lleva su protocolo y su sentido. En rojo
+punteado, lo que todavía no está definido. La PMU no reemplaza nada: se suma al PPC y al SCADA existentes.</div>
+<div class="svg-wrap"><img src="arquitectura.svg" alt="Arquitectura de señales — Santa Isabel"></div>
+<div class="note blue" id="decisiones"></div>
+
+<h2>Equipos <span>— cantidad, precio y de dónde sale</span></h2>
+<div class="lead">CONECTA es integrador: el hardware va dentro del alcance. Las cantidades son las mínimas para montar
+una PMU con medición de referencia en el punto de conexión. Si el Mandante ya tiene canal habilitado al CEN, el RTU
+pasa a reserva y el monto baja.</div>
+<table id="equipos"><thead><tr><th>Equipo</th><th class="num" style="width:46px">Cant.</th><th class="num" style="width:80px">USD</th><th class="num" style="width:78px">UF</th><th style="width:56px">Muestra</th><th>Para qué / fuente</th></tr></thead><tbody></tbody></table>
+
+<h2>Logística de terreno <span>— lo que no es hora de ingeniería</span></h2>
+<div class="lead" id="logref"></div>
+<table id="log"><thead><tr><th>Ítem</th><th class="num">Cantidad</th><th class="num">HH</th></tr></thead><tbody></tbody></table>
+
+<div class="note"><b>Lo que este documento NO decide.</b> El precio no está acá: el cálculo económico vive en la cotización.
+Lo que falta cerrar antes de firmar: (1) si el banco de 13 Mvar del estudio P-Q ya se instaló, porque eso cambia el
+alcance del Gap 10; (2) la figura contractual con USACH para el estudio SCR/XR; (3) la fecha real de cierre de la licitación.</div>
+
+<div class="foot" id="foot"></div>
+</div>
+
+<script>
+const FASES = [{"fase": "MONTAJE", "n": 5, "mediana": 162.0, "min": 81.0, "max": 270.0, "de_los_6": 6, "tareas": [{"tarea": "Tendido de canalización", "mediana": 108.0}, {"tarea": "Cableado de Señales TC y TP", "mediana": 45.0}, {"tarea": "Canalización en Trinchera", "mediana": 36.0}, {"tarea": "Montaje de Armario Arenales", "mediana": 36.0}, {"tarea": "Montaje de Armario Chochrane", "mediana": 36.0}, {"tarea": "Montaje de Armario Encuentro", "mediana": 36.0}, {"tarea": "Vinculación de señales", "mediana": 36.0}, {"tarea": "Traslado de personal a Sitio", "mediana": 31.5}, {"tarea": "Montaje de equipos 3 PMU + 1 Switch + 1 GPS", "mediana": 27.0}, {"tarea": "Conexionado de Cables de alimentación", "mediana": 27.0}, {"tarea": "Conexionado de Cables de comunicaciones", "mediana": 27.0}, {"tarea": "Montaje Armario existente PMU", "mediana": 18.0}, {"tarea": "cableado alimentacion y sincronización", "mediana": 18.0}, {"tarea": "Vinculación de señales TC y TP", "mediana": 18.0}, {"tarea": "cableado de comunicación + SAT locales", "mediana": 18.0}, {"tarea": "Montaje de antena GPS", "mediana": 18.0}, {"tarea": "Traslado de Armario y Montaje de GPS", "mediana": 18.0}, {"tarea": "Cableado de Alimentación + COM y GPS", "mediana": 18.0}, {"tarea": "PRE-SAT", "mediana": 18.0}, {"tarea": "SAT con el coordinador", "mediana": 18.0}, {"tarea": "Traslado de personal", "mediana": 4.5}, {"tarea": "montaje antena GPS", "mediana": 4.5}]}, {"fase": "IMPLEMENTACION", "n": 6, "mediana": 68.0, "min": 24.0, "max": 300.0, "de_los_6": 6, "tareas": [{"tarea": "Programación de Equipos y Logicas", "mediana": 180.0}, {"tarea": "Integración de Armarios x 3", "mediana": 108.0}, {"tarea": "Montaje de Equipos en Gabinete", "mediana": 36.0}, {"tarea": "Estudio Equipo ALSTON", "mediana": 27.0}, {"tarea": "Armado de Gabinete", "mediana": 22.5}, {"tarea": "Configurción de PMU", "mediana": 18.0}, {"tarea": "Gestión de Compras", "mediana": 12.0}, {"tarea": "Configuración de PMU", "mediana": 10.5}, {"tarea": "Gestión de Compras Nacionales", "mediana": 9.0}, {"tarea": "Configuración de Equipos de Comunicación", "mediana": 9.0}, {"tarea": "Configuracion de GPS", "mediana": 9.0}, {"tarea": "Configuración de GPS", "mediana": 6.5}, {"tarea": "Preparación Materiales de Montaje", "mediana": 4.5}, {"tarea": "Gestión de Compras Internacionales", "mediana": 3.0}]}, {"fase": "INGENIERIA DE DETALLE", "n": 6, "mediana": 56.2, "min": 30.0, "max": 84.0, "de_los_6": 6, "tareas": [{"tarea": "modificacion de planos", "mediana": 36.0}, {"tarea": "Modificación de Planos de cliente", "mediana": 27.0}, {"tarea": "Planos Vendor", "mediana": 21.0}, {"tarea": "Planos", "mediana": 18.0}, {"tarea": "Protocolos de Pruebas", "mediana": 12.0}, {"tarea": "Elaboración de Protocolos FAT", "mediana": 9.0}, {"tarea": "Elaboración de Protocolos SAT", "mediana": 9.0}, {"tarea": "Protocolo de Pruebas FAT", "mediana": 9.0}, {"tarea": "Protocolo de Pruebas SAT", "mediana": 9.0}, {"tarea": "Protocolo de Pruebas SAT 5  PMU", "mediana": 9.0}, {"tarea": "Modificación de Planos Cliente", "mediana": 9.0}, {"tarea": "Manual de Operación", "mediana": 9.0}, {"tarea": "Protocolo FAT", "mediana": 6.0}, {"tarea": "Protocolo SAT", "mediana": 6.0}, {"tarea": "Material de capacitación", "mediana": 6.0}, {"tarea": "procedimiento de trabajo", "mediana": 4.5}]}, {"fase": "PRUEBAS", "n": 5, "mediana": 36.0, "min": 18.0, "max": 90.0, "de_los_6": 6, "tareas": [{"tarea": "Pruebas en Sitio", "mediana": 90.0}, {"tarea": "Pruebas SAT Coordinador", "mediana": 36.0}, {"tarea": "Pruebas Pre SAT", "mediana": 18.0}, {"tarea": "Traslado de personal a sitio", "mediana": 9.0}, {"tarea": "Pruebas SAT Locales", "mediana": 9.0}, {"tarea": "Pruebas SAT con Tercero o Coordinador", "mediana": 9.0}, {"tarea": "Pruebas SAT Local en PDC Transelec", "mediana": 9.0}]}, {"fase": "PLANIFICACION", "n": 6, "mediana": 33.5, "min": 16.0, "max": 72.0, "de_los_6": 6, "tareas": [{"tarea": "Coordinación de Reuniones y Actividades", "mediana": 26.5}, {"tarea": "Acreditactiones e Inducciones", "mediana": 18.0}, {"tarea": "Kick-off Meeting", "mediana": 3.0}, {"tarea": "Cronograma de Trabajo (Carta Gantt)", "mediana": 3.0}]}, {"fase": "LEVANTAMIENTO", "n": 6, "mediana": 24.0, "min": 18.0, "max": 78.0, "de_los_6": 6, "tareas": [{"tarea": "Levantamiento en sitio", "mediana": 72.0}, {"tarea": "Traslado personal", "mediana": 9.0}, {"tarea": "Levantamiento Punta Colorada", "mediana": 9.0}, {"tarea": "Traslado a sitio", "mediana": 9.0}, {"tarea": "Visita de Levantamiento", "mediana": 9.0}, {"tarea": "Informe de Levantamiento", "mediana": 6.0}]}, {"fase": "INGENIERIA BASICA", "n": 5, "mediana": 18.0, "min": 9.0, "max": 27.0, "de_los_6": 6, "tareas": [{"tarea": "Filisofia de solución + estudio de solución", "mediana": 18.0}, {"tarea": "Arquitectura de solución", "mediana": 9.0}, {"tarea": "Filisofia de solución", "mediana": 7.5}]}, {"fase": "CIERRE TECNICO", "n": 6, "mediana": 16.5, "min": 6.0, "max": 25.0, "de_los_6": 6, "tareas": [{"tarea": "Generación Documentación AS-BUILT", "mediana": 12.0}, {"tarea": "Armado de Carpeta TOP", "mediana": 3.0}, {"tarea": "Reunión de cierre técnico con el cliente", "mediana": 1.5}]}, {"fase": "PRUEBAS FAT", "n": 6, "mediana": 12.0, "min": 9.0, "max": 27.0, "de_los_6": 6, "tareas": [{"tarea": "Pruebas Pre - FAT", "mediana": 9.0}, {"tarea": "Configuración de Elpros", "mediana": 6.0}, {"tarea": "Configurar ELPOS CONECTA", "mediana": 5.2}]}, {"fase": "CAPACITACION", "n": 3, "mediana": 9.0, "min": 6.0, "max": 13.0, "de_los_6": 6, "tareas": [{"tarea": "Capacitación remota", "mediana": 9.0}, {"tarea": "Preparación Capacitación", "mediana": 4.0}]}], ROLES = [{"rol": "Técnico Eléctrico", "fases": ["MONTAJE"], "hh_medido": 162.0, "criterio": "Trabajo en terreno: montaje, cableado y vinculación de TC/TP."}, {"rol": "Ingeniero de proyecto", "fases": ["IMPLEMENTACION", "INGENIERIA DE DETALLE", "PRUEBAS", "LEVANTAMIENTO", "CIERRE TECNICO", "PRUEBAS FAT", "CAPACITACION"], "hh_medido": 221.7, "criterio": "Configuración de equipos y gestión de compras."}, {"rol": "Jefe de Proyecto / PM", "fases": ["PLANIFICACION"], "hh_medido": 33.5, "criterio": "La casuística PMU (n=117) da 33 h de PO/PM de 324 h totales."}, {"rol": "Ingeniero Senior", "fases": ["INGENIERIA BASICA"], "hh_medido": 18.0, "criterio": "Filosofía y arquitectura de solución: decisión técnica."}], CASOS = [{"ot": "OT 5223-00 - Barrick - PMUs SE Punta colorada", "archivo": "260303 - Barrick - Licitación PMUs Punta Colorada Rev 0.xlsm", "hh": 284.0, "n_fases": 9}, {"ot": "OT 5221-00 - Guacolda - Implementación PMU", "archivo": "250823 - Guacolda PMUs Rev (Vizimax) 4.xlsm", "hh": 663.0, "n_fases": 10}, {"ot": "OT 5209 -00 - COMASA - Implementacion PMU", "archivo": "250918 COMASA PMU TER Lautaro Rev 1.xlsm", "hh": 424.0, "n_fases": 9}, {"ot": "OT 5222-00 - Enlight - integracion de PMU", "archivo": "260205 - Implementacion de PMU para Enlight Rev 1.xlsm", "hh": 298.5, "n_fases": 8}, {"ot": "OT 5217-00 Arauco - PMU", "archivo": "250838 - Cholguan Rev 2.xlsm", "hh": 218.0, "n_fases": 9}, {"ot": "OT 5194-00 AES - EDAG Arenales", "archivo": "250609 - EDAG Arenales Rev 1.xlsm", "hh": 775.0, "n_fases": 9}], NUEVAS = [{"tarea": "Diagnóstico SSCC con expediente (4 SSCC + 5 gaps)", "hh": 64.0, "rol": "Ingeniero Senior", "base": "Igual a la línea 'Otros' del tarifario (n=102, mediana 64 h): es una pega de diagnóstico corta.", "fidelidad": "MEDIDO (ancla de línea, no de tarea)"}, {"tarea": "Protocolos CPF, CSF, tensión, Qnight, AGC y ED (6 protocolos)", "hh": 54.0, "rol": "Ingeniero de proyecto", "base": "La casuística mediana dedica 54 h a protocolos FAT+SAT de PMU. Acá son 6 servicios, pero el formato base es el mismo protocolo de ensayo del CEN.", "fidelidad": "DERIVADO (1× la línea de protocolos de la muestra)"}, {"tarea": "Matriz art. 3-8 e IBR (art. 7.5) con respaldo OEM", "hh": 40.0, "rol": "Ingeniero Senior", "base": "SUPUESTO propio: 5 jornadas de ingeniero senior. No hay casuística de este documento en los BOMs.", "fidelidad": "SUPUESTO"}, {"tarea": "Análisis de registros: curvas P-Q y Qnight nocturna", "hh": 80.0, "rol": "Ingeniero Senior", "base": "SUPUESTO propio: 10 jornadas. La planta tiene 26 inversores y el estudio P-Q previo (doc 262443, 62 págs.) ya definió los escenarios; el análisis es sobre registros, no modelación.", "fidelidad": "SUPUESTO"}, {"tarea": "Integración AGC/SCADA/ED: configuración y acompañamiento", "hh": 131.0, "rol": "Ingeniero de proyecto", "base": "Línea SCADA del tarifario (n=23, mediana 131 h), que es exactamente esta pega.", "fidelidad": "MEDIDO (ancla de línea)"}],
+      EQUIPOS = [{"item": "PMU Vizimax PMU502", "cant": 1, "usd": 3710, "n": 114, "linea": "PMU", "para": "Sincronofasores en el punto de conexión (S/E Ana María) y en bornes del generador fotovoltaico.", "fuente": "costos_hardware.json PMU/usd 3.710 (n=114). Verificado en 8 BOMs 2026: OT 5221, 5219, 5218, 5226, 5216, 5207, 5222."}, {"item": "GPS Kronos 2R", "cant": 1, "usd": 1875, "n": 45, "linea": "PMU", "para": "Referencia de tiempo y sincronización IRIG-B de la PMU.", "fuente": "costos_hardware.json PMU/GPS Kronos (n=45, US$1.875). Los BOMs 2026 lo cotizan entre US$2.023 (OT 5221) y US$2.031 (OT 5223): la mediana del tarifario es más baja que esas dos compras puntuales."}, {"item": "Medidor de calidad de suministro clase 0,2S (SATEC PM180 o equivalente)", "cant": 1, "usd": 3000, "n": null, "linea": "—", "para": "Medición de referencia para CPF/CSF, frecuencia alta resolución (±10 mHz) y ensayos de tensión.", "fuente": "SIN MUESTRA en costos_hardware.json: precio de referencia de la skill satec-products, no medido en BOM."}, {"item": "RTU Orion LX+", "cant": 1, "usd": 11115, "n": 8, "linea": "RTU", "para": "Interfaz de campo entre la planta y el Centro de Control / CEN (AGC, señales de estado).", "fuente": "costos_hardware.json RTU (n=8)."}, {"item": "Switch industrial administrable (IEC 61850 / IEEE C37.118)", "cant": 1, "usd": 3243, "n": 22, "linea": "PMU", "para": "Red de la PMU con segregación de tráfico y VLAN de sincronofasores.", "fuente": "costos_hardware.json PMU/Switch industrial (n=22, US$3.243). Los BOMs 2026 lo cotizan entre US$4.000 (Guacolda) y US$4.339 (Tinguiririca): el tarifario va por debajo de esas compras."}, {"item": "Gabinete Rittal 800×800×2000 con bornera y protecciones", "cant": 1, "usd": 2850, "n": 70, "linea": "PMU", "para": "Aloja PMU, GPS, switch y medidor, con protecciones y bornera de TC/TP.", "fuente": "costos_hardware.json PMU (n=70). Idéntico en OT 5216, 5207, 5219."}, {"item": "Importación (flete + internación)", "cant": 1, "usd": 742, "n": 166, "linea": "PMU", "para": "Internación del equipamiento importado.", "fuente": "costos_hardware.json PMU (n=166). OT 5216 y 5222 usan el mismo valor."}, {"item": "Maleta de ensayo (Omicron CMC-356) — ARRIENDO, no compra", "cant": 1, "usd": 2386, "n": null, "linea": "—", "arriendo": true, "para": "Inyección de señales para ensayos de frecuencia y tensión en terreno.", "fuente": "DERIVADO del BOM de Guacolda (OT 5221): 5 días × 7,5 UF/día. Es arriendo, se cobra una vez."}], ARQ = {"capas": [{"n": "1", "nombre": "Campo", "items": ["TC/TP existentes clase 0,2 (1600/1 A) — NO se reemplazan: ya cumplen la NTSSCC.", "Medidor clase 0,2S con registro de frecuencia alta resolución.", "PMU en bornes del transformador de poder T27."]}, {"n": "2", "nombre": "Sincronización", "items": ["GPS Kronos 2R con antena en azotea del gabinete.", "IRIG-B / PPS a PMU y medidor."]}, {"n": "3", "nombre": "Transporte", "items": ["Switch industrial con VLAN separada: C37.118 a CEN, IEC-61850 de planta, gestión.", "RTU Orion LX+ para señales de estado y consignas AGC (DNP3/ICCP)."]}, {"n": "4", "nombre": "Control y despacho", "items": ["PPC existente (documentado en doc 344920, SCADA a 1 s): se configura, no se reemplaza.", "SCADA de planta: lectura de consignas y telemetría.", "Herramienta ED del CEN: integración por el canal que habilite el Coordinador."]}, {"n": "5", "nombre": "Evidencia", "items": ["Captura C37.118 de la misma ventana de tiempo en PMU y medidor.", "Archivos COMTRADE y bitácoras de ensayo.", "Respaldos de configuración, licencias y archivos nativos (exigido en Bases, §Pruebas y aceptación)."]}], "flujo": ["Planta FV (26 inversores)", "PPC", "SCADA", "Switch", "RTU/PMU", "Centro de Control", "CEN (AGC / ED)", "Informe"], "decisiones": ["El PPC NO se reemplaza: existe y registra a 1 s (doc 344920). Se configura y se valida.", "Los TC clase 0,2 del plano YA sirven para la medición: el equipo se agrega sin intervenir el patio.", "El RTU Orion es necesario solo si el canal al CEN no está habilitado por el SCADA existente: si lo está, es un ítem de reserva.", "La puerta crítica es externa: sin ventana del Coordinador y modelo del OEM, ningún ensayo se ejecuta."]}, LOG = {"items": [{"etiqueta": "Vuelos ida/vuelta", "cantidad": 2, "hh": 16}, {"etiqueta": "Montajes en sitio", "cantidad": 2, "hh": 16}, {"etiqueta": "Instalaciones (puesta en servicio)", "cantidad": 2, "hh": 16}, {"etiqueta": "Transportes de equipo", "cantidad": 1, "hh": 8}, {"etiqueta": "Prevencionista (jornadas)", "cantidad": 1, "hh": 8}], "referencia": "PMU zona Norte, n=37"}, HH = {"medido": 435.2, "nuevo": 369.0, "total": 804.2, "logistica": 64, "total_con_logistica": 868.2},
+      EQT = {"usd": 28921, "uf": 723.0, "uf_usd": 40.0, "venta_uf": 1300.4, "margen_pct": 44.4}, EXC = [["OT 5223-00", "260303 - Barrick - Cableado desde patio Rev 0.xlsm", "Adicional: solo cableado (63 h)."], ["OT 5217-00", "250838 - Arauco Linea 3 Gab existente - Rev 2.xlsm", "Variante 'gabinete existente' del mismo cliente: sin montaje."], ["OT 5217-00", "250838 - Nueva Aldea Gab 1 - 2 PMU - Rev 2.xlsm", "Duplicado Rev 2/Rev C del mismo alcance."], ["OT 5217-00", "250838 - Nueva Aldea Gab 1 - 2 PMU - Rev C.xlsm", "Duplicado Rev 2/Rev C del mismo alcance."], ["OT 5217-00", "250838 - Planilla de Valorización Rev B.xlsm", "Planilla vacía (0 h)."], ["OT 5194-01", "Suministro e integración tarjetas", "Adicional: suministro de módulos (48 h)."]];
+const esc = s => String(s==null?'':s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const n0 = v => v.toLocaleString('es-CL', {maximumFractionDigits:1});
+
+// --- KPIs
+const totNuevas = NUEVAS.reduce((a,b)=>a+b.hh,0);
+document.getElementById('kpis').innerHTML = [
+  {n:n0(HH.total), l:'HH de ingeniería (fases + tareas nuevas)', c:''},
+  {n:n0(HH.medido), l:'HH medidas de BOMs reales', c:'ok'},
+  {n:n0(HH.nuevo), l:'HH de tareas que ningún BOM cubre', c:'am'},
+  {n:n0(HH.logistica), l:'HH de logística en terreno', c:''},
+  {n:EQUIPOS.length, l:'líneas de equipos', c:''},
+  {n:n0(EQT.uf), l:'UF en equipos (costo)', c:''},
+].map(x=>`<div class="kpi ${x.c}"><div class="n">${x.n}</div><div class="l">${x.l}</div></div>`).join('');
+
+// --- muestra
+document.querySelector('#muestra tbody').innerHTML = CASOS.map(c=>`
+  <tr><td>${esc(c.ot)}<div class="src">${esc(c.archivo)}</div></td>
+  <td class="num">${n0(c.hh)}</td><td class="num">${c.n_fases}</td></tr>`).join('');
+document.getElementById('muestratot').innerHTML =
+  `Total de las ${CASOS.length} implementaciones completas: <b>${n0(HH.medido)} HH de mediana sumada por fase</b>`;
+
+document.querySelector('#excluidas tbody').innerHTML = EXC.map(e=>`
+  <tr><td class="mono">${esc(e[0])}</td><td style="font-size:11.5px">${esc(e[1])}</td>
+  <td style="font-size:12px;color:#8fa2c0">${esc(e[2])}</td></tr>`).join('');
+
+// --- fases
+const maxF = Math.max(...FASES.map(f=>f.mediana));
+// --- HH por fase en UF y en CLP (tarifa de venta de la línea PMU, 1,2 UF/h)
+const UF_H = 1.2;  // prellenado_config_v2.json → uf_por_hh_por_linea.PMU.venta
+document.getElementById('fases').innerHTML = FASES.map((f,i)=>`
+  <div class="f" onclick="this.classList.toggle('open')">
+    <div class="frow">
+      <div><div class="nm">${esc(f.fase)}</div><div class="rg">${f.n} de 6 casos · ${f.min}–${f.max} h</div></div>
+      <div class="hh">${n0(f.mediana)} h</div>
+      <div><div class="bar"><i style="width:${(f.mediana/maxF*100).toFixed(1)}%"></i></div>
+      <div class="rg" style="margin-top:4px">${n0(f.mediana*UF_H)} UF</div></div>
+    </div>
+    <div class="tareas">${f.tareas.map(t=>`${esc(t.tarea)} <span class="mono">${n0(t.mediana)} h</span>`).join(' · ')}</div>
+  </div>`).join('');
+
+// --- roles
+const totRol = ROLES.reduce((a,b)=>a+b.hh_medido,0);
+document.querySelector('#roles tbody').innerHTML = ROLES.sort((a,b)=>b.hh_medido-a.hh_medido).map(r=>`
+  <tr><td><b>${esc(r.rol)}</b></td>
+  <td style="font-size:11.5px;color:#8fa2c0">${esc(r.fases.join(' · '))}</td>
+  <td class="num">${n0(r.hh_medido)}</td><td class="num">${(r.hh_medido/totRol*100).toFixed(1)}%</td>
+  <td style="font-size:11.5px;color:#8fa2c0">${esc(r.criterio)}</td></tr>`).join('') +
+  `<tr class="tot"><td>Total medido de las fases</td><td></td><td class="num">${n0(totRol)}</td><td class="num">100%</td><td></td></tr>`;
+
+// --- tareas nuevas
+const tagCls = f => f.startsWith('MEDIDO')?'t-med':(f.startsWith('DERIVADO')?'t-der':'t-sup');
+document.querySelector('#nuevas tbody').innerHTML = NUEVAS.map(t=>`
+  <tr><td><b>${esc(t.tarea)}</b></td><td>${esc(t.rol)}</td><td class="num">${n0(t.hh)}</td>
+  <td><span class="tag ${tagCls(t.fidelidad)}">${esc(t.fidelidad.split(' ')[0])}</span></td>
+  <td style="font-size:11.5px;color:#a8bde0">${esc(t.base)}</td></tr>`).join('') +
+  `<tr class="tot"><td>Total tareas nuevas</td><td></td><td class="num">${n0(totNuevas)}</td><td></td><td></td></tr>`;
+
+// --- arquitectura: el SVG se dibuja aparte (src/arquitectura_svg.py); acá solo las decisiones
+document.getElementById('decisiones').innerHTML = '<b>Las decisiones que ordenan el diseño</b><ul>' +
+  ARQ.decisiones.map(d=>`<li>${esc(d)}</li>`).join('') + '</ul>';
+
+// --- equipos
+const totUsd = EQUIPOS.reduce((a,e)=>a+e.usd*e.cant,0);
+document.querySelector('#equipos tbody').innerHTML = EQUIPOS.map(e=>`
+  <tr><td><b>${esc(e.item)}</b>${e.arriendo?' <span class="tag t-der">arriendo</span>':''}</td>
+  <td class="num">${e.cant}</td><td class="num">${e.usd.toLocaleString('es-CL')}</td>
+  <td class="num">${(e.usd*e.cant/EQT.uf_usd).toFixed(1)}</td>
+  <td>${e.n?`<span class="mono">n=${e.n}</span>`:'<span class="tag t-sup">sin n</span>'}</td>
+  <td style="font-size:11.5px">${esc(e.para)}<div class="src">${esc(e.fuente)}</div></td></tr>`).join('') +
+  `<tr class="tot"><td>Costo total equipos</td><td></td>
+   <td class="num">${totUsd.toLocaleString('es-CL')}</td><td class="num">${n0(EQT.uf)}</td><td></td>
+   <td style="font-weight:500;color:#a8bde0">UF/USD ${EQT.uf_usd}. Venta con margen ${EQT.margen_pct}%: <b>${n0(EQT.venta_uf)} UF</b></td></tr>`;
+
+// --- logística
+document.getElementById('logref').textContent = 'Referencia: ' + LOG.referencia + '. Los eventos son los de una visita de zona Norte; las horas son jornadas de 8 h por evento.';
+document.querySelector('#log tbody').innerHTML = LOG.items.map(i=>`
+  <tr><td>${esc(i.etiqueta)}</td><td class="num">${i.cantidad}</td><td class="num">${n0(i.hh)}</td></tr>`).join('') +
+  `<tr class="tot"><td>Total logística</td><td></td><td class="num">${n0(HH.logistica)}</td></tr>`;
+
+// --- pie
+document.getElementById('foot').innerHTML =
+ 'Fuentes: <b>hoja &laquo;Calculo HH&raquo; de 6 BOMs reales</b> de implementación PMU/EDAG (OT 5223 Barrick, 5221 Guacolda, '+
+ '5209 COMASA, 5222 Enlight, 5217 Arauco-Cholguan, 5194 AES EDAG) · costos_hardware.json (BOMs por ZIP+XML, sept 2026) · '+
+ 'prellenado_config_v2.json (435 BOMs únicos por OT) · Bases de Licitación Rev 0.<br>'+
+ 'Los rangos entre paréntesis son mínimo–máximo observado, no desviación estándar: con n≤6 un rango dice más que un promedio.<br>'+
+ 'Uso interno CONECTA.';
+</script></body></html>
