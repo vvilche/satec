@@ -15,32 +15,31 @@ las Bases + **cotización** con HH, logística, hardware y precio.
 
 ---
 
-## 2. Archivos (todos en `/Users/victorvilche/Downloads/matriz_santa_isabel/`)
+## 2. Archivos
+
+**Todo vive en el repo Satec:** `~/orca/projects/Satec/santa_isabel/`
+(antes estaba suelto en `~/Downloads/matriz_santa_isabel/`, sin git y con 11 archivos planos).
 
 ```
-gen_matriz.py              generador de la matriz de cumplimiento
-matriz_santa_isabel.html   artefacto de la matriz   ← se genera desde el .py, NO editar a mano
-verificar.py               verificación de la matriz (26 chequeos, en disco)
-
-cotizar.py                 cálculo de la cotización (determinístico, sin LLM)
-cotizacion_data.json       salida de cotizar.py
-gen_cotizacion.py          generador del HTML de la cotización
-cotizacion_santa_isabel.html  artefacto de la cotización (2.192,6 UF / CLP $90.416.268)
-verificar_cotizacion.py    verificación del cálculo (33 chequeos, en disco)
-verificar_html_cotizacion.py  verificación del HTML (26 chequeos, en disco)
-
-HANDOFF.md                 este archivo
-
-extraer_hh_fases.py        extractor de la hoja 'Calculo HH' de los BOMs reales
-hh_fases_medido.json       crudo: HH por fase y tarea de 13 BOMs
-
-ingenieria.py              HH por fase × rol, arquitectura y BOM de equipos
-ingenieria_data.json       salida de ingenieria.py
-gen_ingenieria.py          generador del HTML de ingeniería
-ingenieria_santa_isabel.html  artefacto (804,2 HH + 723 UF de equipos)
-verificar_ingenieria.py    verificación de la ingeniería (87 chequeos, en disco)
-COMO_SE_CALCULARON_LAS_HH.md  la aritmética, con los ejemplos de BOM
+santa_isabel/
+  Makefile                   make = build + verify. make abrir = abre los HTML
+  README.md                  estructura y fuentes
+  src/                       lo que calcula y genera
+    paths.py                   TODAS las rutas acá. Nada hardcodeado
+    matriz.py                  matriz de cumplimiento
+    cotizar.py                 cálculo económico
+    cotizacion_html.py         HTML de la cotización
+    extraer_hh_fases.py        lee la hoja 'Calculo HH' de los BOMs reales
+    ingenieria.py              HH por fase × rol, equipos
+    arquitectura_svg.py        diagrama de señales (SVG)
+    ingenieria_html.py         HTML de ingeniería
+  data/                      JSON intermedios + el crudo de los BOMs
+  out/                       HTML y SVG (se regeneran, no se editan)
+  verify/                    un verificador por artefacto
+  docs/                      este archivo y la aritmética de las HH
 ```
+
+Los artefactos de `out/` se generan SIEMPRE desde `src/`. Nunca editar el HTML a mano.
 
 **Los `.html` se generan SIEMPRE desde su `.py`.** Nunca editar el HTML a mano: se pisa.
 Los dos scripts de verificación ya NO están en el directorio temporal (se podaba). Quedaron
@@ -215,21 +214,13 @@ El incumbente **ya modeló esta planta en DIgSILENT**.
 ## 10. Cómo retomar
 
 ```bash
-cd /Users/victorvilche/Downloads/matriz_santa_isabel
-PY=/Users/victorvilche/.hermes/hermes-agent/venv/bin/python
-
-$PY gen_matriz.py && $PY verificar.py                        # matriz (31 chequeos)
-$PY cotizar.py && $PY verificar_cotizacion.py                # cálculo (33 chequeos)
-$PY gen_cotizacion.py && $PY verificar_html_cotizacion.py    # HTML cotización (25 chequeos)
-$PY ingenieria.py && $PY gen_ingenieria.py                    # HH por fase × rol + equipos
-$PY verificar_ingenieria.py                                   # ingeniería (87 chequeos)
-
-open -a "Google Chrome" "$PWD/matriz_santa_isabel.html"
-open -a "Google Chrome" "$PWD/cotizacion_santa_isabel.html"
+cd ~/orca/projects/Satec/santa_isabel
+make            # construye los 4 artefactos y corre los 5 verificadores
+make abrir      # abre los tres HTML en Chrome
 ```
 
-Los tres verificadores viven junto al proyecto (no en el temporal, que se poda).
-Última corrida de los tres: TODO OK.
+Artefactos en `out/`: `matriz.html`, `cotizacion.html`, `ingenieria.html`, `arquitectura.svg`.
+Los cinco verificadores (31 / 33 / 25 / 87 / 19 chequeos) viven en `verify/`. Última corrida: TODO OK.
 
 Lo más importante: **decisión 1** (banco de 13 Mvar), porque define el alcance.
-Lo siguiente del código es mecánico: §5.2 (`DOCS` sin inyectar), §5.3 (PPC obsoleto), §5.4 (procesos CEN).
+Pendiente de contenido: Carta Gantt con ruta crítica (las Bases la exigen) y la oferta técnica redactada.
