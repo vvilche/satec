@@ -1,0 +1,1424 @@
+[
+ {
+  "ot": "OT 5194-00 AES - EDAG Arenales",
+  "archivo": "250609 - EDAG Arenales Rev 1.xlsm",
+  "hh_total": 775.0,
+  "fases": {
+   "PLANIFICACIÓN": [
+    [
+     "Kick-off Meeting",
+     3.0
+    ],
+    [
+     "Coordinación de Reuniones y Actividades",
+     30.0
+    ],
+    [
+     "Cronograma de Trabajo (Carta Gantt)",
+     3.0
+    ]
+   ],
+   "LEVANTAMIENTO": [
+    [
+     "Levantamiento en sitio",
+     72.0
+    ],
+    [
+     "Informe de Levantamiento",
+     6.0
+    ]
+   ],
+   "INGENIERÍA BÁSICA": [],
+   "INGENIERÍA DE DETALLE": [
+    [
+     "Planos",
+     18.0
+    ],
+    [
+     "Protocolos de Pruebas",
+     12.0
+    ]
+   ],
+   "IMPLEMENTACIÓN": [
+    [
+     "Gestión de Compras",
+     12.0
+    ],
+    [
+     "Programación de Equipos y Logicas",
+     180.0
+    ],
+    [
+     "Integración de Armarios x 3",
+     108.0
+    ]
+   ],
+   "PRUEBAS FAT": [
+    [
+     "Pruebas Pre - FAT",
+     27.0
+    ]
+   ],
+   "MONTAJE": [
+    [
+     "Traslado de personal a Sitio",
+     45.0
+    ],
+    [
+     "Montaje de Armario Arenales",
+     36.0
+    ],
+    [
+     "Montaje de Armario Chochrane",
+     36.0
+    ],
+    [
+     "Montaje de Armario Encuentro",
+     36.0
+    ],
+    [
+     "Vinculación de señales",
+     36.0
+    ]
+   ],
+   "PRUEBAS": [
+    [
+     "Pruebas en Sitio",
+     90.0
+    ]
+   ],
+   "CAPACITACIÓN": [
+    [
+     "Capacitación remota",
+     9.0
+    ]
+   ],
+   "CIERRE TÉCNICO": [
+    [
+     "Generación Documentación AS-BUILT",
+     12.0
+    ],
+    [
+     "Reunión de cierre técnico con el cliente",
+     1.0
+    ],
+    [
+     "Armado de Carpeta TOP",
+     3.0
+    ]
+   ]
+  }
+ },
+ {
+  "ot": "OT 5194-01 - AES Andes - Suministro e Integración Tarjetas IO",
+  "archivo": "BOM - Aes - Suministro e integración Tarjetas IO Rev 0.xlsm",
+  "hh_total": 48.0,
+  "fases": {
+   "PLANIFICACIÓN": [
+    [
+     "Coordinaciones",
+     2.0
+    ]
+   ],
+   "LEVANTAMIENTO": [],
+   "INGENIERÍA BÁSICA": [],
+   "INGENIERÍA DE DETALLE": [],
+   "IMPLEMENTACIÓN": [
+    [
+     "SE Encuentro: Integración de modulos en terreno",
+     27.0
+    ],
+    [
+     "SE Cochrane:  Integración de modulos en taller",
+     19.0
+    ]
+   ],
+   "PRUEBAS FAT": [],
+   "MONTAJE": [],
+   "PRUEBAS": [],
+   "CAPACITACIÓN": [],
+   "CIERRE TÉCNICO": []
+  }
+ },
+ {
+  "ot": "OT 5209 -00 - COMASA - Implementacion PMU",
+  "archivo": "250918 COMASA PMU TER Lautaro Rev 1.xlsm",
+  "hh_total": 424.0,
+  "fases": {
+   "PLANIFICACIÓN": [
+    [
+     "Kick-off Meeting",
+     3.0
+    ],
+    [
+     "Coordinación de Reuniones y Actividades",
+     26.0
+    ],
+    [
+     "Cronograma de Trabajo (Carta Gantt)",
+     6.0
+    ]
+   ],
+   "LEVANTAMIENTO": [
+    [
+     "Traslado a sitio",
+     9.0
+    ],
+    [
+     "Visita de Levantamiento",
+     9.0
+    ],
+    [
+     "Informe de Levantamiento",
+     6.0
+    ]
+   ],
+   "INGENIERÍA BÁSICA": [
+    [
+     "Filisofia de solución",
+     9.0
+    ],
+    [
+     "Arquitectura de solución",
+     9.0
+    ]
+   ],
+   "INGENIERÍA DE DETALLE": [
+    [
+     "Planos Vendor",
+     18.0
+    ],
+    [
+     "Modificación de Planos de cliente",
+     18.0
+    ],
+    [
+     "Protocolo de Pruebas FAT",
+     9.0
+    ],
+    [
+     "Protocolo de Pruebas SAT",
+     9.0
+    ]
+   ],
+   "IMPLEMENTACIÓN": [
+    [
+     "Gestión de Compras Nacionales",
+     9.0
+    ],
+    [
+     "Gestión de Compras Internacionales",
+     3.0
+    ],
+    [
+     "Configuración de PMU",
+     9.0
+    ],
+    [
+     "Configuración de GPS",
+     9.0
+    ],
+    [
+     "Armado de Gabinete",
+     9.0
+    ],
+    [
+     "Montaje de Equipos en Gabinete",
+     36.0
+    ]
+   ],
+   "PRUEBAS FAT": [
+    [
+     "Pruebas Pre - FAT",
+     6.0
+    ],
+    [
+     "Configurar ELPOS CONECTA",
+     6.0
+    ]
+   ],
+   "MONTAJE": [
+    [
+     "Traslado de personal a Sitio",
+     36.0
+    ],
+    [
+     "Traslado de Armario y Montaje de GPS",
+     18.0
+    ],
+    [
+     "Cableado de Alimentación + COM y GPS",
+     18.0
+    ],
+    [
+     "Cableado de Señales TC y TP",
+     72.0
+    ],
+    [
+     "PRE-SAT",
+     18.0
+    ]
+   ],
+   "PRUEBAS": [
+    [
+     "Traslado de personal a sitio",
+     9.0
+    ],
+    [
+     "Pruebas SAT Local en PDC Transelec",
+     9.0
+    ],
+    [
+     "Pruebas SAT con Tercero o Coordinador",
+     9.0
+    ]
+   ],
+   "CAPACITACIÓN": [],
+   "CIERRE TÉCNICO": [
+    [
+     "Generación Documentación AS-BUILT",
+     12.0
+    ],
+    [
+     "Reunión de cierre técnico con el cliente",
+     2.0
+    ],
+    [
+     "Armado de Carpeta TOP",
+     3.0
+    ]
+   ]
+  }
+ },
+ {
+  "ot": "OT 5217-00 Arauco - PMU",
+  "archivo": "250838 - Arauco Linea 3 Gab existente - Rev 2.xlsm",
+  "hh_total": 182.0,
+  "fases": {
+   "PLANIFICACIÓN": [
+    [
+     "Kick-off Meeting",
+     2.0
+    ],
+    [
+     "Coordinación de Reuniones y Actividades",
+     22.0
+    ],
+    [
+     "Cronograma de Trabajo (Carta Gantt)",
+     3.0
+    ]
+   ],
+   "LEVANTAMIENTO": [
+    [
+     "Traslado a sitio",
+     9.0
+    ],
+    [
+     "Visita de Levantamiento",
+     9.0
+    ],
+    [
+     "Informe de Levantamiento",
+     6.0
+    ]
+   ],
+   "INGENIERÍA BÁSICA": [
+    [
+     "Filisofia de solución",
+     6.0
+    ],
+    [
+     "Arquitectura de solución",
+     6.0
+    ]
+   ],
+   "INGENIERÍA DE DETALLE": [
+    [
+     "Planos Vendor",
+     3.0
+    ],
+    [
+     "Modificación de Planos Cliente",
+     18.0
+    ],
+    [
+     "Protocolo FAT",
+     6.0
+    ],
+    [
+     "Protocolo SAT",
+     6.0
+    ],
+    [
+     "Manual de Operación",
+     9.0
+    ],
+    [
+     "Material de capacitación",
+     6.0
+    ]
+   ],
+   "IMPLEMENTACIÓN": [
+    [
+     "Gestión de Compras Nacionales",
+     9.0
+    ],
+    [
+     "Gestión de Compras Internacionales",
+     3.0
+    ],
+    [
+     "Configuración de PMU",
+     6.0
+    ]
+   ],
+   "PRUEBAS FAT": [
+    [
+     "Pruebas Pre - FAT",
+     6.0
+    ],
+    [
+     "config elpros",
+     6.0
+    ]
+   ],
+   "MONTAJE": [],
+   "PRUEBAS": [
+    [
+     "Traslado de personal a sitio",
+     9.0
+    ],
+    [
+     "Pruebas SAT con Tercero o Coordinador",
+     18.0
+    ]
+   ],
+   "CAPACITACIÓN": [
+    [
+     "Capacitación remota",
+     6.0
+    ]
+   ],
+   "CIERRE TÉCNICO": [
+    [
+     "Generación Documentación AS-BUILT",
+     4.0
+    ],
+    [
+     "Reunión de cierre técnico con el cliente",
+     1.0
+    ],
+    [
+     "Armado de Carpeta TOP",
+     3.0
+    ]
+   ]
+  }
+ },
+ {
+  "ot": "OT 5217-00 Arauco - PMU",
+  "archivo": "250838 - Cholguan Rev 2.xlsm",
+  "hh_total": 218.0,
+  "fases": {
+   "PLANIFICACIÓN": [
+    [
+     "Kick-off Meeting",
+     2.0
+    ],
+    [
+     "Coordinación de Reuniones y Actividades",
+     22.0
+    ],
+    [
+     "Cronograma de Trabajo (Carta Gantt)",
+     3.0
+    ]
+   ],
+   "LEVANTAMIENTO": [
+    [
+     "Traslado a sitio",
+     9.0
+    ],
+    [
+     "Visita de Levantamiento",
+     9.0
+    ],
+    [
+     "Informe de Levantamiento",
+     6.0
+    ]
+   ],
+   "INGENIERÍA BÁSICA": [
+    [
+     "Filisofia de solución",
+     6.0
+    ],
+    [
+     "Arquitectura de solución",
+     6.0
+    ]
+   ],
+   "INGENIERÍA DE DETALLE": [
+    [
+     "Planos Vendor",
+     12.0
+    ],
+    [
+     "Modificación de Planos Cliente",
+     9.0
+    ],
+    [
+     "Protocolo FAT",
+     6.0
+    ],
+    [
+     "Protocolo SAT",
+     6.0
+    ],
+    [
+     "Manual de Operación",
+     9.0
+    ],
+    [
+     "Material de capacitación",
+     6.0
+    ]
+   ],
+   "IMPLEMENTACIÓN": [
+    [
+     "Gestión de Compras Nacionales",
+     9.0
+    ],
+    [
+     "Gestión de Compras Internacionales",
+     3.0
+    ],
+    [
+     "Configuración de PMU",
+     9.0
+    ],
+    [
+     "Armado de Gabinete",
+     36.0
+    ],
+    [
+     "Configuracion de GPS",
+     9.0
+    ]
+   ],
+   "PRUEBAS FAT": [
+    [
+     "Pruebas Pre - FAT",
+     9.0
+    ]
+   ],
+   "MONTAJE": [],
+   "PRUEBAS": [
+    [
+     "Traslado de personal a sitio",
+     9.0
+    ],
+    [
+     "Pruebas SAT con Tercero o Coordinador",
+     9.0
+    ]
+   ],
+   "CAPACITACIÓN": [
+    [
+     "Capacitación remota",
+     6.0
+    ]
+   ],
+   "CIERRE TÉCNICO": [
+    [
+     "Generación Documentación AS-BUILT",
+     4.0
+    ],
+    [
+     "Reunión de cierre técnico con el cliente",
+     1.0
+    ],
+    [
+     "Armado de Carpeta TOP",
+     3.0
+    ]
+   ]
+  }
+ },
+ {
+  "ot": "OT 5217-00 Arauco - PMU",
+  "archivo": "250838 - Nueva Aldea Gab 1 - 2 PMU - Rev 2.xlsm",
+  "hh_total": 254.0,
+  "fases": {
+   "PLANIFICACIÓN": [
+    [
+     "Kick-off Meeting",
+     2.0
+    ],
+    [
+     "Coordinación de Reuniones y Actividades",
+     22.0
+    ],
+    [
+     "Cronograma de Trabajo (Carta Gantt)",
+     3.0
+    ]
+   ],
+   "LEVANTAMIENTO": [
+    [
+     "Traslado a sitio",
+     9.0
+    ],
+    [
+     "Visita de Levantamiento",
+     9.0
+    ],
+    [
+     "Informe de Levantamiento",
+     6.0
+    ]
+   ],
+   "INGENIERÍA BÁSICA": [
+    [
+     "Filisofia de solución",
+     9.0
+    ],
+    [
+     "Arquitectura de solución",
+     9.0
+    ]
+   ],
+   "INGENIERÍA DE DETALLE": [
+    [
+     "Planos Vendor",
+     21.0
+    ],
+    [
+     "Modificación de Planos Cliente",
+     9.0
+    ],
+    [
+     "Protocolo FAT",
+     6.0
+    ],
+    [
+     "Protocolo SAT",
+     6.0
+    ],
+    [
+     "Manual de Operación",
+     9.0
+    ],
+    [
+     "Material de capacitación",
+     6.0
+    ]
+   ],
+   "IMPLEMENTACIÓN": [
+    [
+     "Gestión de Compras Nacionales",
+     9.0
+    ],
+    [
+     "Gestión de Compras Internacionales",
+     3.0
+    ],
+    [
+     "Configuración de PMU",
+     12.0
+    ],
+    [
+     "Armado de Gabinete",
+     45.0
+    ],
+    [
+     "Configuracion de GPS",
+     9.0
+    ]
+   ],
+   "PRUEBAS FAT": [
+    [
+     "Pruebas Pre - FAT",
+     9.0
+    ]
+   ],
+   "MONTAJE": [],
+   "PRUEBAS": [
+    [
+     "Traslado de personal a sitio",
+     9.0
+    ],
+    [
+     "Pruebas SAT con Tercero o Coordinador",
+     18.0
+    ]
+   ],
+   "CAPACITACIÓN": [
+    [
+     "Capacitación remota",
+     6.0
+    ]
+   ],
+   "CIERRE TÉCNICO": [
+    [
+     "Generación Documentación AS-BUILT",
+     4.0
+    ],
+    [
+     "Reunión de cierre técnico con el cliente",
+     1.0
+    ],
+    [
+     "Armado de Carpeta TOP",
+     3.0
+    ]
+   ]
+  }
+ },
+ {
+  "ot": "OT 5217-00 Arauco - PMU",
+  "archivo": "250838 - Nueva Aldea Gab 1 - 2 PMU - Rev C.xlsm",
+  "hh_total": 254.0,
+  "fases": {
+   "PLANIFICACIÓN": [
+    [
+     "Kick-off Meeting",
+     2.0
+    ],
+    [
+     "Coordinación de Reuniones y Actividades",
+     22.0
+    ],
+    [
+     "Cronograma de Trabajo (Carta Gantt)",
+     3.0
+    ]
+   ],
+   "LEVANTAMIENTO": [
+    [
+     "Traslado a sitio",
+     9.0
+    ],
+    [
+     "Visita de Levantamiento",
+     9.0
+    ],
+    [
+     "Informe de Levantamiento",
+     6.0
+    ]
+   ],
+   "INGENIERÍA BÁSICA": [
+    [
+     "Filisofia de solución",
+     9.0
+    ],
+    [
+     "Arquitectura de solución",
+     9.0
+    ]
+   ],
+   "INGENIERÍA DE DETALLE": [
+    [
+     "Planos Vendor",
+     21.0
+    ],
+    [
+     "Modificación de Planos Cliente",
+     9.0
+    ],
+    [
+     "Protocolo FAT",
+     6.0
+    ],
+    [
+     "Protocolo SAT",
+     6.0
+    ],
+    [
+     "Manual de Operación",
+     9.0
+    ],
+    [
+     "Material de capacitación",
+     6.0
+    ]
+   ],
+   "IMPLEMENTACIÓN": [
+    [
+     "Gestión de Compras Nacionales",
+     9.0
+    ],
+    [
+     "Gestión de Compras Internacionales",
+     3.0
+    ],
+    [
+     "Configuración de PMU",
+     12.0
+    ],
+    [
+     "Armado de Gabinete",
+     45.0
+    ],
+    [
+     "Configuracion de GPS",
+     9.0
+    ]
+   ],
+   "PRUEBAS FAT": [
+    [
+     "Pruebas Pre - FAT",
+     9.0
+    ]
+   ],
+   "MONTAJE": [],
+   "PRUEBAS": [
+    [
+     "Traslado de personal a sitio",
+     9.0
+    ],
+    [
+     "Pruebas SAT con Tercero o Coordinador",
+     18.0
+    ]
+   ],
+   "CAPACITACIÓN": [
+    [
+     "Capacitación remota",
+     6.0
+    ]
+   ],
+   "CIERRE TÉCNICO": [
+    [
+     "Generación Documentación AS-BUILT",
+     4.0
+    ],
+    [
+     "Reunión de cierre técnico con el cliente",
+     1.0
+    ],
+    [
+     "Armado de Carpeta TOP",
+     3.0
+    ]
+   ]
+  }
+ },
+ {
+  "ot": "OT 5217-00 Arauco - PMU",
+  "archivo": "250838 - Planilla de Valorización Rev B.xlsm",
+  "hh_total": 0,
+  "fases": {
+   "PLANIFICACIÓN": [],
+   "LEVANTAMIENTO": [],
+   "INGENIERÍA BÁSICA": [],
+   "INGENIERÍA DE DETALLE": [],
+   "IMPLEMENTACIÓN": [],
+   "PRUEBAS FAT": [],
+   "MONTAJE": [],
+   "PRUEBAS": [],
+   "CAPACITACIÓN": [],
+   "CIERRE TÉCNICO": []
+  }
+ },
+ {
+  "ot": "OT 5221-00 - Guacolda - Implementación PMU",
+  "archivo": "250823 - Guacolda PMUs Rev (Vizimax) 4.xlsm",
+  "hh_total": 663.0,
+  "fases": {
+   "PLANIFICACIÓN": [
+    [
+     "Kick-off Meeting",
+     3.0
+    ],
+    [
+     "Coordinación de Reuniones y Actividades",
+     48.0
+    ],
+    [
+     "Acreditactiones e Inducciones",
+     18.0
+    ],
+    [
+     "Cronograma de Trabajo (Carta Gantt)",
+     3.0
+    ]
+   ],
+   "LEVANTAMIENTO": [
+    [
+     "Traslado a sitio",
+     18.0
+    ],
+    [
+     "Visita de Levantamiento",
+     18.0
+    ],
+    [
+     "Informe de Levantamiento",
+     9.0
+    ]
+   ],
+   "INGENIERÍA BÁSICA": [
+    [
+     "Filisofia de solución + estudio de solución",
+     18.0
+    ],
+    [
+     "Arquitectura de solución",
+     9.0
+    ]
+   ],
+   "INGENIERÍA DE DETALLE": [
+    [
+     "Planos Vendor",
+     24.0
+    ],
+    [
+     "Modificación de Planos de cliente",
+     33.0
+    ],
+    [
+     "Protocolo de Pruebas FAT",
+     9.0
+    ],
+    [
+     "Protocolo de Pruebas SAT",
+     9.0
+    ],
+    [
+     "Protocolo de Pruebas SAT 5  PMU",
+     9.0
+    ]
+   ],
+   "IMPLEMENTACIÓN": [
+    [
+     "Gestión de Compras Nacionales",
+     9.0
+    ],
+    [
+     "Gestión de Compras Internacionales",
+     3.0
+    ],
+    [
+     "Configurción de PMU",
+     18.0
+    ],
+    [
+     "Estudio Equipo ALSTON",
+     27.0
+    ],
+    [
+     "Configuración de Equipos de Comunicación",
+     9.0
+    ],
+    [
+     "Configuración de GPS",
+     4.0
+    ]
+   ],
+   "PRUEBAS FAT": [
+    [
+     "Pruebas Pre - FAT",
+     6.0
+    ],
+    [
+     "Configuración de Elpros",
+     6.0
+    ]
+   ],
+   "MONTAJE": [
+    [
+     "Traslado de personal a Sitio",
+     27.0
+    ],
+    [
+     "Canalización en Trinchera",
+     36.0
+    ],
+    [
+     "Montaje de antena GPS",
+     18.0
+    ],
+    [
+     "Montaje de equipos 3 PMU + 1 Switch + 1 GPS",
+     27.0
+    ],
+    [
+     "Conexionado de Cables de alimentación",
+     27.0
+    ],
+    [
+     "Conexionado de Cables de comunicaciones",
+     27.0
+    ],
+    [
+     "Tendido de canalización",
+     108.0
+    ]
+   ],
+   "PRUEBAS": [
+    [
+     "Traslado de personal a sitio",
+     9.0
+    ],
+    [
+     "Pruebas Pre SAT",
+     18.0
+    ],
+    [
+     "Pruebas SAT Locales",
+     9.0
+    ],
+    [
+     "Pruebas SAT con Tercero o Coordinador",
+     9.0
+    ]
+   ],
+   "CAPACITACIÓN": [
+    [
+     "Preparación Capacitación",
+     4.0
+    ],
+    [
+     "Capacitación remota",
+     9.0
+    ]
+   ],
+   "CIERRE TÉCNICO": [
+    [
+     "Generación Documentación AS-BUILT",
+     18.0
+    ],
+    [
+     "Reunión de cierre técnico con el cliente",
+     2.0
+    ],
+    [
+     "Armado de Carpeta TOP",
+     5.0
+    ]
+   ]
+  }
+ },
+ {
+  "ot": "OT 5222-00 - Enlight - integracion de PMU",
+  "archivo": "260205 - Implementacion de PMU - SEL para Enlight Rev 1.xlsm",
+  "hh_total": 298.5,
+  "fases": {
+   "PLANIFICACIÓN": [
+    [
+     "Kick-off Meeting",
+     3.0
+    ],
+    [
+     "Coordinación de Reuniones y Actividades",
+     11.0
+    ],
+    [
+     "Cronograma de Trabajo (Carta Gantt)",
+     2.0
+    ]
+   ],
+   "LEVANTAMIENTO": [
+    [
+     "Traslado a sitio",
+     9.0
+    ],
+    [
+     "Visita de Levantamiento",
+     9.0
+    ],
+    [
+     "Informe de Levantamiento",
+     6.0
+    ]
+   ],
+   "INGENIERÍA BÁSICA": [
+    [
+     "Filisofia de solución",
+     12.0
+    ],
+    [
+     "Arquitectura de solución",
+     12.0
+    ]
+   ],
+   "INGENIERÍA DE DETALLE": [
+    [
+     "Planos Vendor",
+     27.0
+    ],
+    [
+     "Modificación de Planos de cliente",
+     27.0
+    ],
+    [
+     "Protocolo de Pruebas FAT",
+     9.0
+    ],
+    [
+     "Protocolo de Pruebas SAT",
+     9.0
+    ]
+   ],
+   "IMPLEMENTACIÓN": [
+    [
+     "Gestión de Compras Nacionales",
+     9.0
+    ],
+    [
+     "Gestión de Compras Internacionales",
+     3.0
+    ],
+    [
+     "Configuración de PMU",
+     12.0
+    ]
+   ],
+   "PRUEBAS FAT": [
+    [
+     "Pruebas Pre - FAT",
+     9.0
+    ],
+    [
+     "Configurar ELPOS CONECTA",
+     4.5
+    ]
+   ],
+   "MONTAJE": [
+    [
+     "Traslado de personal a Sitio",
+     18.0
+    ],
+    [
+     "Traslado de Armario y Montaje de GPS",
+     18.0
+    ],
+    [
+     "Cableado de Alimentación + COM y GPS",
+     18.0
+    ],
+    [
+     "Cableado de Señales TC y TP",
+     18.0
+    ],
+    [
+     "PRE-SAT",
+     18.0
+    ],
+    [
+     "SAT con el coordinador",
+     18.0
+    ]
+   ],
+   "PRUEBAS": [],
+   "CAPACITACIÓN": [],
+   "CIERRE TÉCNICO": [
+    [
+     "Generación Documentación AS-BUILT",
+     12.0
+    ],
+    [
+     "Reunión de cierre técnico con el cliente",
+     2.0
+    ],
+    [
+     "Armado de Carpeta TOP",
+     3.0
+    ]
+   ]
+  }
+ },
+ {
+  "ot": "OT 5222-00 - Enlight - integracion de PMU",
+  "archivo": "260205 - Implementacion de PMU para Enlight Rev 1.xlsm",
+  "hh_total": 298.5,
+  "fases": {
+   "PLANIFICACIÓN": [
+    [
+     "Kick-off Meeting",
+     3.0
+    ],
+    [
+     "Coordinación de Reuniones y Actividades",
+     11.0
+    ],
+    [
+     "Cronograma de Trabajo (Carta Gantt)",
+     2.0
+    ]
+   ],
+   "LEVANTAMIENTO": [
+    [
+     "Traslado a sitio",
+     9.0
+    ],
+    [
+     "Visita de Levantamiento",
+     9.0
+    ],
+    [
+     "Informe de Levantamiento",
+     6.0
+    ]
+   ],
+   "INGENIERÍA BÁSICA": [
+    [
+     "Filisofia de solución",
+     12.0
+    ],
+    [
+     "Arquitectura de solución",
+     12.0
+    ]
+   ],
+   "INGENIERÍA DE DETALLE": [
+    [
+     "Planos Vendor",
+     27.0
+    ],
+    [
+     "Modificación de Planos de cliente",
+     27.0
+    ],
+    [
+     "Protocolo de Pruebas FAT",
+     9.0
+    ],
+    [
+     "Protocolo de Pruebas SAT",
+     9.0
+    ]
+   ],
+   "IMPLEMENTACIÓN": [
+    [
+     "Gestión de Compras Nacionales",
+     9.0
+    ],
+    [
+     "Gestión de Compras Internacionales",
+     3.0
+    ],
+    [
+     "Configuración de PMU",
+     12.0
+    ]
+   ],
+   "PRUEBAS FAT": [
+    [
+     "Pruebas Pre - FAT",
+     9.0
+    ],
+    [
+     "Configurar ELPOS CONECTA",
+     4.5
+    ]
+   ],
+   "MONTAJE": [
+    [
+     "Traslado de personal a Sitio",
+     18.0
+    ],
+    [
+     "Traslado de Armario y Montaje de GPS",
+     18.0
+    ],
+    [
+     "Cableado de Alimentación + COM y GPS",
+     18.0
+    ],
+    [
+     "Cableado de Señales TC y TP",
+     18.0
+    ],
+    [
+     "PRE-SAT",
+     18.0
+    ],
+    [
+     "SAT con el coordinador",
+     18.0
+    ]
+   ],
+   "PRUEBAS": [],
+   "CAPACITACIÓN": [],
+   "CIERRE TÉCNICO": [
+    [
+     "Generación Documentación AS-BUILT",
+     12.0
+    ],
+    [
+     "Reunión de cierre técnico con el cliente",
+     2.0
+    ],
+    [
+     "Armado de Carpeta TOP",
+     3.0
+    ]
+   ]
+  }
+ },
+ {
+  "ot": "OT 5223-00 - Barrick - PMUs SE Punta colorada",
+  "archivo": "260303 - Barrick - Cableado desde patio Rev 0.xlsm",
+  "hh_total": 63.0,
+  "fases": {
+   "PLANIFICACIÓN": [
+    [
+     "Coordinación de Reuniones y Actividades",
+     9.0
+    ]
+   ],
+   "LEVANTAMIENTO": [],
+   "INGENIERÍA BÁSICA": [],
+   "INGENIERÍA DE DETALLE": [],
+   "IMPLEMENTACIÓN": [],
+   "PRUEBAS FAT": [],
+   "MONTAJE": [
+    [
+     "traslado personal",
+     18.0
+    ],
+    [
+     "Cableado TC y TP",
+     36.0
+    ]
+   ],
+   "PRUEBAS": [],
+   "CAPACITACIÓN": [],
+   "CIERRE TÉCNICO": []
+  }
+ },
+ {
+  "ot": "OT 5223-00 - Barrick - PMUs SE Punta colorada",
+  "archivo": "260303 - Barrick - Licitación PMUs Punta Colorada Rev 0.xlsm",
+  "hh_total": 284.0,
+  "fases": {
+   "PLANIFICACIÓN": [
+    [
+     "Kick-off Meeting",
+     2.0
+    ],
+    [
+     "Coordinación de Reuniones y Actividades",
+     27.0
+    ],
+    [
+     "Cronograma de Trabajo (Carta Gantt)",
+     3.0
+    ]
+   ],
+   "LEVANTAMIENTO": [
+    [
+     "Traslado personal",
+     9.0
+    ],
+    [
+     "Levantamiento Punta Colorada",
+     9.0
+    ]
+   ],
+   "INGENIERÍA BÁSICA": [
+    [
+     "Filisofia de solución",
+     4.5
+    ],
+    [
+     "Arquitectura de solución",
+     4.5
+    ]
+   ],
+   "INGENIERÍA DE DETALLE": [
+    [
+     "modificacion de planos",
+     36.0
+    ],
+    [
+     "Elaboración de Protocolos FAT",
+     9.0
+    ],
+    [
+     "Elaboración de Protocolos SAT",
+     9.0
+    ],
+    [
+     "procedimiento de trabajo",
+     4.5
+    ]
+   ],
+   "IMPLEMENTACIÓN": [
+    [
+     "Gestión de Compras Nacionales",
+     9.0
+    ],
+    [
+     "Gestión de Compras Internacionales",
+     3.0
+    ],
+    [
+     "Configuración de PMU",
+     18.0
+    ],
+    [
+     "Preparación Materiales de Montaje",
+     4.5
+    ]
+   ],
+   "PRUEBAS FAT": [
+    [
+     "Pruebas Pre - FAT",
+     9.0
+    ]
+   ],
+   "MONTAJE": [
+    [
+     "Traslado de personal",
+     4.5
+    ],
+    [
+     "montaje antena GPS",
+     4.5
+    ],
+    [
+     "Montaje Armario existente PMU",
+     18.0
+    ],
+    [
+     "cableado alimentacion y sincronización",
+     18.0
+    ],
+    [
+     "Vinculación de señales TC y TP",
+     18.0
+    ],
+    [
+     "cableado de comunicación + SAT locales",
+     18.0
+    ]
+   ],
+   "PRUEBAS": [
+    [
+     "Pruebas SAT Coordinador",
+     36.0
+    ]
+   ],
+   "CAPACITACIÓN": [],
+   "CIERRE TÉCNICO": [
+    [
+     "Generación Documentación AS-BUILT",
+     3.0
+    ],
+    [
+     "Reunión de cierre técnico con el cliente",
+     1.0
+    ],
+    [
+     "Armado de Carpeta TOP",
+     2.0
+    ]
+   ]
+  }
+ }
+]

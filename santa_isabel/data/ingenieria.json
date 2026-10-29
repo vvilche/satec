@@ -1,0 +1,760 @@
+{
+ "casos": [
+  {
+   "ot": "OT 5223-00 - Barrick - PMUs SE Punta colorada",
+   "archivo": "260303 - Barrick - Licitación PMUs Punta Colorada Rev 0.xlsm",
+   "hh": 284.0,
+   "n_fases": 9
+  },
+  {
+   "ot": "OT 5221-00 - Guacolda - Implementación PMU",
+   "archivo": "250823 - Guacolda PMUs Rev (Vizimax) 4.xlsm",
+   "hh": 663.0,
+   "n_fases": 10
+  },
+  {
+   "ot": "OT 5209 -00 - COMASA - Implementacion PMU",
+   "archivo": "250918 COMASA PMU TER Lautaro Rev 1.xlsm",
+   "hh": 424.0,
+   "n_fases": 9
+  },
+  {
+   "ot": "OT 5222-00 - Enlight - integracion de PMU",
+   "archivo": "260205 - Implementacion de PMU para Enlight Rev 1.xlsm",
+   "hh": 298.5,
+   "n_fases": 8
+  },
+  {
+   "ot": "OT 5217-00 Arauco - PMU",
+   "archivo": "250838 - Cholguan Rev 2.xlsm",
+   "hh": 218.0,
+   "n_fases": 9
+  },
+  {
+   "ot": "OT 5194-00 AES - EDAG Arenales",
+   "archivo": "250609 - EDAG Arenales Rev 1.xlsm",
+   "hh": 775.0,
+   "n_fases": 9
+  }
+ ],
+ "excluidas": [
+  [
+   "OT 5223-00",
+   "260303 - Barrick - Cableado desde patio Rev 0.xlsm",
+   "Adicional: solo cableado (63 h)."
+  ],
+  [
+   "OT 5217-00",
+   "250838 - Arauco Linea 3 Gab existente - Rev 2.xlsm",
+   "Variante 'gabinete existente' del mismo cliente: sin montaje."
+  ],
+  [
+   "OT 5217-00",
+   "250838 - Nueva Aldea Gab 1 - 2 PMU - Rev 2.xlsm",
+   "Duplicado Rev 2/Rev C del mismo alcance."
+  ],
+  [
+   "OT 5217-00",
+   "250838 - Nueva Aldea Gab 1 - 2 PMU - Rev C.xlsm",
+   "Duplicado Rev 2/Rev C del mismo alcance."
+  ],
+  [
+   "OT 5217-00",
+   "250838 - Planilla de Valorización Rev B.xlsm",
+   "Planilla vacía (0 h)."
+  ],
+  [
+   "OT 5194-01",
+   "Suministro e integración tarjetas",
+   "Adicional: suministro de módulos (48 h)."
+  ]
+ ],
+ "fases": [
+  {
+   "fase": "MONTAJE",
+   "n": 5,
+   "mediana": 162.0,
+   "min": 81.0,
+   "max": 270.0,
+   "de_los_6": 6,
+   "tareas": [
+    {
+     "tarea": "Tendido de canalización",
+     "mediana": 108.0
+    },
+    {
+     "tarea": "Cableado de Señales TC y TP",
+     "mediana": 45.0
+    },
+    {
+     "tarea": "Canalización en Trinchera",
+     "mediana": 36.0
+    },
+    {
+     "tarea": "Montaje de Armario Arenales",
+     "mediana": 36.0
+    },
+    {
+     "tarea": "Montaje de Armario Chochrane",
+     "mediana": 36.0
+    },
+    {
+     "tarea": "Montaje de Armario Encuentro",
+     "mediana": 36.0
+    },
+    {
+     "tarea": "Vinculación de señales",
+     "mediana": 36.0
+    },
+    {
+     "tarea": "Traslado de personal a Sitio",
+     "mediana": 31.5
+    },
+    {
+     "tarea": "Montaje de equipos 3 PMU + 1 Switch + 1 GPS",
+     "mediana": 27.0
+    },
+    {
+     "tarea": "Conexionado de Cables de alimentación",
+     "mediana": 27.0
+    },
+    {
+     "tarea": "Conexionado de Cables de comunicaciones",
+     "mediana": 27.0
+    },
+    {
+     "tarea": "Montaje Armario existente PMU",
+     "mediana": 18.0
+    },
+    {
+     "tarea": "cableado alimentacion y sincronización",
+     "mediana": 18.0
+    },
+    {
+     "tarea": "Vinculación de señales TC y TP",
+     "mediana": 18.0
+    },
+    {
+     "tarea": "cableado de comunicación + SAT locales",
+     "mediana": 18.0
+    },
+    {
+     "tarea": "Montaje de antena GPS",
+     "mediana": 18.0
+    },
+    {
+     "tarea": "Traslado de Armario y Montaje de GPS",
+     "mediana": 18.0
+    },
+    {
+     "tarea": "Cableado de Alimentación + COM y GPS",
+     "mediana": 18.0
+    },
+    {
+     "tarea": "PRE-SAT",
+     "mediana": 18.0
+    },
+    {
+     "tarea": "SAT con el coordinador",
+     "mediana": 18.0
+    },
+    {
+     "tarea": "Traslado de personal",
+     "mediana": 4.5
+    },
+    {
+     "tarea": "montaje antena GPS",
+     "mediana": 4.5
+    }
+   ]
+  },
+  {
+   "fase": "IMPLEMENTACION",
+   "n": 6,
+   "mediana": 68.0,
+   "min": 24.0,
+   "max": 300.0,
+   "de_los_6": 6,
+   "tareas": [
+    {
+     "tarea": "Programación de Equipos y Logicas",
+     "mediana": 180.0
+    },
+    {
+     "tarea": "Integración de Armarios x 3",
+     "mediana": 108.0
+    },
+    {
+     "tarea": "Montaje de Equipos en Gabinete",
+     "mediana": 36.0
+    },
+    {
+     "tarea": "Estudio Equipo ALSTON",
+     "mediana": 27.0
+    },
+    {
+     "tarea": "Armado de Gabinete",
+     "mediana": 22.5
+    },
+    {
+     "tarea": "Configurción de PMU",
+     "mediana": 18.0
+    },
+    {
+     "tarea": "Gestión de Compras",
+     "mediana": 12.0
+    },
+    {
+     "tarea": "Configuración de PMU",
+     "mediana": 10.5
+    },
+    {
+     "tarea": "Gestión de Compras Nacionales",
+     "mediana": 9.0
+    },
+    {
+     "tarea": "Configuración de Equipos de Comunicación",
+     "mediana": 9.0
+    },
+    {
+     "tarea": "Configuracion de GPS",
+     "mediana": 9.0
+    },
+    {
+     "tarea": "Configuración de GPS",
+     "mediana": 6.5
+    },
+    {
+     "tarea": "Preparación Materiales de Montaje",
+     "mediana": 4.5
+    },
+    {
+     "tarea": "Gestión de Compras Internacionales",
+     "mediana": 3.0
+    }
+   ]
+  },
+  {
+   "fase": "INGENIERIA DE DETALLE",
+   "n": 6,
+   "mediana": 56.2,
+   "min": 30.0,
+   "max": 84.0,
+   "de_los_6": 6,
+   "tareas": [
+    {
+     "tarea": "modificacion de planos",
+     "mediana": 36.0
+    },
+    {
+     "tarea": "Modificación de Planos de cliente",
+     "mediana": 27.0
+    },
+    {
+     "tarea": "Planos Vendor",
+     "mediana": 21.0
+    },
+    {
+     "tarea": "Planos",
+     "mediana": 18.0
+    },
+    {
+     "tarea": "Protocolos de Pruebas",
+     "mediana": 12.0
+    },
+    {
+     "tarea": "Elaboración de Protocolos FAT",
+     "mediana": 9.0
+    },
+    {
+     "tarea": "Elaboración de Protocolos SAT",
+     "mediana": 9.0
+    },
+    {
+     "tarea": "Protocolo de Pruebas FAT",
+     "mediana": 9.0
+    },
+    {
+     "tarea": "Protocolo de Pruebas SAT",
+     "mediana": 9.0
+    },
+    {
+     "tarea": "Protocolo de Pruebas SAT 5  PMU",
+     "mediana": 9.0
+    },
+    {
+     "tarea": "Modificación de Planos Cliente",
+     "mediana": 9.0
+    },
+    {
+     "tarea": "Manual de Operación",
+     "mediana": 9.0
+    },
+    {
+     "tarea": "Protocolo FAT",
+     "mediana": 6.0
+    },
+    {
+     "tarea": "Protocolo SAT",
+     "mediana": 6.0
+    },
+    {
+     "tarea": "Material de capacitación",
+     "mediana": 6.0
+    },
+    {
+     "tarea": "procedimiento de trabajo",
+     "mediana": 4.5
+    }
+   ]
+  },
+  {
+   "fase": "PRUEBAS",
+   "n": 5,
+   "mediana": 36.0,
+   "min": 18.0,
+   "max": 90.0,
+   "de_los_6": 6,
+   "tareas": [
+    {
+     "tarea": "Pruebas en Sitio",
+     "mediana": 90.0
+    },
+    {
+     "tarea": "Pruebas SAT Coordinador",
+     "mediana": 36.0
+    },
+    {
+     "tarea": "Pruebas Pre SAT",
+     "mediana": 18.0
+    },
+    {
+     "tarea": "Traslado de personal a sitio",
+     "mediana": 9.0
+    },
+    {
+     "tarea": "Pruebas SAT Locales",
+     "mediana": 9.0
+    },
+    {
+     "tarea": "Pruebas SAT con Tercero o Coordinador",
+     "mediana": 9.0
+    },
+    {
+     "tarea": "Pruebas SAT Local en PDC Transelec",
+     "mediana": 9.0
+    }
+   ]
+  },
+  {
+   "fase": "PLANIFICACION",
+   "n": 6,
+   "mediana": 33.5,
+   "min": 16.0,
+   "max": 72.0,
+   "de_los_6": 6,
+   "tareas": [
+    {
+     "tarea": "Coordinación de Reuniones y Actividades",
+     "mediana": 26.5
+    },
+    {
+     "tarea": "Acreditactiones e Inducciones",
+     "mediana": 18.0
+    },
+    {
+     "tarea": "Kick-off Meeting",
+     "mediana": 3.0
+    },
+    {
+     "tarea": "Cronograma de Trabajo (Carta Gantt)",
+     "mediana": 3.0
+    }
+   ]
+  },
+  {
+   "fase": "LEVANTAMIENTO",
+   "n": 6,
+   "mediana": 24.0,
+   "min": 18.0,
+   "max": 78.0,
+   "de_los_6": 6,
+   "tareas": [
+    {
+     "tarea": "Levantamiento en sitio",
+     "mediana": 72.0
+    },
+    {
+     "tarea": "Traslado personal",
+     "mediana": 9.0
+    },
+    {
+     "tarea": "Levantamiento Punta Colorada",
+     "mediana": 9.0
+    },
+    {
+     "tarea": "Traslado a sitio",
+     "mediana": 9.0
+    },
+    {
+     "tarea": "Visita de Levantamiento",
+     "mediana": 9.0
+    },
+    {
+     "tarea": "Informe de Levantamiento",
+     "mediana": 6.0
+    }
+   ]
+  },
+  {
+   "fase": "INGENIERIA BASICA",
+   "n": 5,
+   "mediana": 18.0,
+   "min": 9.0,
+   "max": 27.0,
+   "de_los_6": 6,
+   "tareas": [
+    {
+     "tarea": "Filisofia de solución + estudio de solución",
+     "mediana": 18.0
+    },
+    {
+     "tarea": "Arquitectura de solución",
+     "mediana": 9.0
+    },
+    {
+     "tarea": "Filisofia de solución",
+     "mediana": 7.5
+    }
+   ]
+  },
+  {
+   "fase": "CIERRE TECNICO",
+   "n": 6,
+   "mediana": 16.5,
+   "min": 6.0,
+   "max": 25.0,
+   "de_los_6": 6,
+   "tareas": [
+    {
+     "tarea": "Generación Documentación AS-BUILT",
+     "mediana": 12.0
+    },
+    {
+     "tarea": "Armado de Carpeta TOP",
+     "mediana": 3.0
+    },
+    {
+     "tarea": "Reunión de cierre técnico con el cliente",
+     "mediana": 1.5
+    }
+   ]
+  },
+  {
+   "fase": "PRUEBAS FAT",
+   "n": 6,
+   "mediana": 12.0,
+   "min": 9.0,
+   "max": 27.0,
+   "de_los_6": 6,
+   "tareas": [
+    {
+     "tarea": "Pruebas Pre - FAT",
+     "mediana": 9.0
+    },
+    {
+     "tarea": "Configuración de Elpros",
+     "mediana": 6.0
+    },
+    {
+     "tarea": "Configurar ELPOS CONECTA",
+     "mediana": 5.2
+    }
+   ]
+  },
+  {
+   "fase": "CAPACITACION",
+   "n": 3,
+   "mediana": 9.0,
+   "min": 6.0,
+   "max": 13.0,
+   "de_los_6": 6,
+   "tareas": [
+    {
+     "tarea": "Capacitación remota",
+     "mediana": 9.0
+    },
+    {
+     "tarea": "Preparación Capacitación",
+     "mediana": 4.0
+    }
+   ]
+  }
+ ],
+ "roles": [
+  {
+   "rol": "Técnico Eléctrico",
+   "fases": [
+    "MONTAJE"
+   ],
+   "hh_medido": 162.0,
+   "criterio": "Trabajo en terreno: montaje, cableado y vinculación de TC/TP."
+  },
+  {
+   "rol": "Ingeniero de proyecto",
+   "fases": [
+    "IMPLEMENTACION",
+    "INGENIERIA DE DETALLE",
+    "PRUEBAS",
+    "LEVANTAMIENTO",
+    "CIERRE TECNICO",
+    "PRUEBAS FAT",
+    "CAPACITACION"
+   ],
+   "hh_medido": 221.7,
+   "criterio": "Configuración de equipos y gestión de compras."
+  },
+  {
+   "rol": "Jefe de Proyecto / PM",
+   "fases": [
+    "PLANIFICACION"
+   ],
+   "hh_medido": 33.5,
+   "criterio": "La casuística PMU (n=117) da 33 h de PO/PM de 324 h totales."
+  },
+  {
+   "rol": "Ingeniero Senior",
+   "fases": [
+    "INGENIERIA BASICA"
+   ],
+   "hh_medido": 18.0,
+   "criterio": "Filosofía y arquitectura de solución: decisión técnica."
+  }
+ ],
+ "tareas_nuevas": [
+  {
+   "tarea": "Diagnóstico SSCC con expediente (4 SSCC + 5 gaps)",
+   "hh": 64.0,
+   "rol": "Ingeniero Senior",
+   "base": "Igual a la línea 'Otros' del tarifario (n=102, mediana 64 h): es una pega de diagnóstico corta.",
+   "fidelidad": "MEDIDO (ancla de línea, no de tarea)"
+  },
+  {
+   "tarea": "Protocolos CPF, CSF, tensión, Qnight, AGC y ED (6 protocolos)",
+   "hh": 54.0,
+   "rol": "Ingeniero de proyecto",
+   "base": "La casuística mediana dedica 54 h a protocolos FAT+SAT de PMU. Acá son 6 servicios, pero el formato base es el mismo protocolo de ensayo del CEN.",
+   "fidelidad": "DERIVADO (1× la línea de protocolos de la muestra)"
+  },
+  {
+   "tarea": "Matriz art. 3-8 e IBR (art. 7.5) con respaldo OEM",
+   "hh": 40.0,
+   "rol": "Ingeniero Senior",
+   "base": "SUPUESTO propio: 5 jornadas de ingeniero senior. No hay casuística de este documento en los BOMs.",
+   "fidelidad": "SUPUESTO"
+  },
+  {
+   "tarea": "Análisis de registros: curvas P-Q y Qnight nocturna",
+   "hh": 80.0,
+   "rol": "Ingeniero Senior",
+   "base": "SUPUESTO propio: 10 jornadas. La planta tiene 26 inversores y el estudio P-Q previo (doc 262443, 62 págs.) ya definió los escenarios; el análisis es sobre registros, no modelación.",
+   "fidelidad": "SUPUESTO"
+  },
+  {
+   "tarea": "Integración AGC/SCADA/ED: configuración y acompañamiento",
+   "hh": 131.0,
+   "rol": "Ingeniero de proyecto",
+   "base": "Línea SCADA del tarifario (n=23, mediana 131 h), que es exactamente esta pega.",
+   "fidelidad": "MEDIDO (ancla de línea)"
+  }
+ ],
+ "hh": {
+  "medido": 435.2,
+  "nuevo": 369.0,
+  "total": 804.2,
+  "logistica": 64,
+  "total_con_logistica": 868.2
+ },
+ "logistica": {
+  "items": [
+   {
+    "etiqueta": "Vuelos ida/vuelta",
+    "cantidad": 2,
+    "hh": 16
+   },
+   {
+    "etiqueta": "Montajes en sitio",
+    "cantidad": 2,
+    "hh": 16
+   },
+   {
+    "etiqueta": "Instalaciones (puesta en servicio)",
+    "cantidad": 2,
+    "hh": 16
+   },
+   {
+    "etiqueta": "Transportes de equipo",
+    "cantidad": 1,
+    "hh": 8
+   },
+   {
+    "etiqueta": "Prevencionista (jornadas)",
+    "cantidad": 1,
+    "hh": 8
+   }
+  ],
+  "referencia": "PMU zona Norte, n=37"
+ },
+ "equipos": [
+  {
+   "item": "PMU Vizimax PMU502",
+   "cant": 1,
+   "usd": 3710,
+   "n": 114,
+   "linea": "PMU",
+   "para": "Sincronofasores en el punto de conexión (S/E Ana María) y en bornes del generador fotovoltaico.",
+   "fuente": "costos_hardware.json PMU/usd 3.710 (n=114). Verificado en 8 BOMs 2026: OT 5221, 5219, 5218, 5226, 5216, 5207, 5222."
+  },
+  {
+   "item": "GPS Kronos 2R",
+   "cant": 1,
+   "usd": 1875,
+   "n": 45,
+   "linea": "PMU",
+   "para": "Referencia de tiempo y sincronización IRIG-B de la PMU.",
+   "fuente": "costos_hardware.json PMU/GPS Kronos (n=45, US$1.875). Los BOMs 2026 lo cotizan entre US$2.023 (OT 5221) y US$2.031 (OT 5223): la mediana del tarifario es más baja que esas dos compras puntuales."
+  },
+  {
+   "item": "Medidor de calidad de suministro clase 0,2S (SATEC PM180 o equivalente)",
+   "cant": 1,
+   "usd": 3000,
+   "n": null,
+   "linea": "—",
+   "para": "Medición de referencia para CPF/CSF, frecuencia alta resolución (±10 mHz) y ensayos de tensión.",
+   "fuente": "SIN MUESTRA en costos_hardware.json: precio de referencia de la skill satec-products, no medido en BOM."
+  },
+  {
+   "item": "RTU Orion LX+",
+   "cant": 1,
+   "usd": 11115,
+   "n": 8,
+   "linea": "RTU",
+   "para": "Interfaz de campo entre la planta y el Centro de Control / CEN (AGC, señales de estado).",
+   "fuente": "costos_hardware.json RTU (n=8)."
+  },
+  {
+   "item": "Switch industrial administrable (IEC 61850 / IEEE C37.118)",
+   "cant": 1,
+   "usd": 3243,
+   "n": 22,
+   "linea": "PMU",
+   "para": "Red de la PMU con segregación de tráfico y VLAN de sincronofasores.",
+   "fuente": "costos_hardware.json PMU/Switch industrial (n=22, US$3.243). Los BOMs 2026 lo cotizan entre US$4.000 (Guacolda) y US$4.339 (Tinguiririca): el tarifario va por debajo de esas compras."
+  },
+  {
+   "item": "Gabinete Rittal 800×800×2000 con bornera y protecciones",
+   "cant": 1,
+   "usd": 2850,
+   "n": 70,
+   "linea": "PMU",
+   "para": "Aloja PMU, GPS, switch y medidor, con protecciones y bornera de TC/TP.",
+   "fuente": "costos_hardware.json PMU (n=70). Idéntico en OT 5216, 5207, 5219."
+  },
+  {
+   "item": "Importación (flete + internación)",
+   "cant": 1,
+   "usd": 742,
+   "n": 166,
+   "linea": "PMU",
+   "para": "Internación del equipamiento importado.",
+   "fuente": "costos_hardware.json PMU (n=166). OT 5216 y 5222 usan el mismo valor."
+  },
+  {
+   "item": "Maleta de ensayo (Omicron CMC-356) — ARRIENDO, no compra",
+   "cant": 1,
+   "usd": 2386,
+   "n": null,
+   "linea": "—",
+   "arriendo": true,
+   "para": "Inyección de señales para ensayos de frecuencia y tensión en terreno.",
+   "fuente": "DERIVADO del BOM de Guacolda (OT 5221): 5 días × 7,5 UF/día. Es arriendo, se cobra una vez."
+  }
+ ],
+ "equipos_totales": {
+  "usd": 28921,
+  "uf": 723.0,
+  "uf_usd": 40.0,
+  "venta_uf": 1300.4,
+  "margen_pct": 44.4
+ },
+ "arquitectura": {
+  "capas": [
+   {
+    "n": "1",
+    "nombre": "Campo",
+    "items": [
+     "TC/TP existentes clase 0,2 (1600/1 A) — NO se reemplazan: ya cumplen la NTSSCC.",
+     "Medidor clase 0,2S con registro de frecuencia alta resolución.",
+     "PMU en bornes del transformador de poder T27."
+    ]
+   },
+   {
+    "n": "2",
+    "nombre": "Sincronización",
+    "items": [
+     "GPS Kronos 2R con antena en azotea del gabinete.",
+     "IRIG-B / PPS a PMU y medidor."
+    ]
+   },
+   {
+    "n": "3",
+    "nombre": "Transporte",
+    "items": [
+     "Switch industrial con VLAN separada: C37.118 a CEN, IEC-61850 de planta, gestión.",
+     "RTU Orion LX+ para señales de estado y consignas AGC (DNP3/ICCP)."
+    ]
+   },
+   {
+    "n": "4",
+    "nombre": "Control y despacho",
+    "items": [
+     "PPC existente (documentado en doc 344920, SCADA a 1 s): se configura, no se reemplaza.",
+     "SCADA de planta: lectura de consignas y telemetría.",
+     "Herramienta ED del CEN: integración por el canal que habilite el Coordinador."
+    ]
+   },
+   {
+    "n": "5",
+    "nombre": "Evidencia",
+    "items": [
+     "Captura C37.118 de la misma ventana de tiempo en PMU y medidor.",
+     "Archivos COMTRADE y bitácoras de ensayo.",
+     "Respaldos de configuración, licencias y archivos nativos (exigido en Bases, §Pruebas y aceptación)."
+    ]
+   }
+  ],
+  "flujo": [
+   "Planta FV (26 inversores)",
+   "PPC",
+   "SCADA",
+   "Switch",
+   "RTU/PMU",
+   "Centro de Control",
+   "CEN (AGC / ED)",
+   "Informe"
+  ],
+  "decisiones": [
+   "El PPC NO se reemplaza: existe y registra a 1 s (doc 344920). Se configura y se valida.",
+   "Los TC clase 0,2 del plano YA sirven para la medición: el equipo se agrega sin intervenir el patio.",
+   "El RTU Orion es necesario solo si el canal al CEN no está habilitado por el SCADA existente: si lo está, es un ítem de reserva.",
+   "La puerta crítica es externa: sin ventana del Coordinador y modelo del OEM, ningún ensayo se ejecuta."
+  ]
+ },
+ "fuentes": {
+  "hh_fases": "hh_fases_medido.json — hoja 'Calculo HH' de 6 BOMs de implementación PMU/EDAG",
+  "tarifario": "prellenado_config_v2.json — 435 BOMs únicos por OT",
+  "hardware": "costos_hardware.json — BOMs reales por ZIP+XML, sept 2026",
+  "bases": "Bases Licitación SSCC Central Santa Isabel Rev 0 (7 págs.)"
+ },
+ "uf_hoy": 41237.01
+}
