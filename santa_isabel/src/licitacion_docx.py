@@ -227,7 +227,9 @@ def main():
         ap.page_width, ap.page_height = Cm(29.7), Cm(21.0)
         ap.left_margin = ap.right_margin = Cm(1.6)
         ap.top_margin, ap.bottom_margin = Cm(1.8), Cm(1.6)
-        doc.add_picture(svg_png, width=Cm(29.7 - 3.2))
+        # 29.7-3.2 = 26.5 cm de ancho; a ratio 1.5 son 17.7 cm de alto, que con el
+        # pie de figura no entra en 17.6 cm utiles. Se limita por altura.
+        doc.add_picture(svg_png, height=Cm(15.4))
         texto(doc.add_paragraph(),
               "Figura 1 — Los tres frentes sobre la arquitectura: arriba lo instalado (gris, no se "
               "cotiza), al centro la última milla (azul, se implementa), abajo el resultado.",
@@ -253,44 +255,30 @@ def main():
             [3.0, 4.6, 8.4])
         m += 1
 
-    # 6. Equipos y costos
-    titulo(doc, "6", "Equipos y origen de los costos")
+    # 6. Equipos — sin precios: es un documento tecnico de la empresa
+    titulo(doc, "6", "Equipos del despliegue")
     texto(doc.add_paragraph(),
-          "Cada precio declara su calidad de dato. Los marcados MEDIDO vienen de BOMs reales con su "
-          "cantidad de muestras; los marcados REFERENCIA no tienen tarifa del distribuidor y deben "
-          "confirmarse antes de ofertar.", 9.5, False, GRIS,
+          "El listado separa tres naturalezas que no se deben mezclar: equipos que ya están "
+          "instalados y se reutilizan, equipos que se suministran, y funciones que son trabajo "
+          "de ingeniería. Las cantidades son las del despliegue mínimo verificable.", 10,
           alineacion=WD_ALIGN_PARAGRAPH.JUSTIFY)
-    pie_de_tabla(doc, 8, "Equipos a suministrar, con calidad de dato del precio.")
-    tabla_datos(doc, ["Tag", "Equipo", "Cant.", "USD unit.", "Calidad", "Origen"],
-                [[e["tag"], e["modelo"], str(e["cant"]), f"{e['usd']:,.0f}".replace(",", "."),
-                  f"{e['fuente']} (n={e['n']})" if e["n"] else e["fuente"], e["nota"]]
-                 for e in D["equipos"]], [2.4, 3.6, 1.1, 1.8, 2.4, 4.7], centro_cols=(2, 3))
-    costo = sum(e["cant"] * e["usd"] for e in D["equipos"])
+    pie_de_tabla(doc, 8, "Equipos y funciones del despliegue, por naturaleza.")
+    tabla_datos(doc, ["Tag", "Equipo o función", "Cant.", "Marca", "Naturaleza", "Función en el servicio"],
+                [[e["tag"], e["modelo"], str(e["cant"]), e["marca"], e["fuente"],
+                  e["nota"] if len(e["nota"]) < 90 else "Suministro e integración"]
+                 for e in D["equipos"]], [2.6, 3.8, 1.1, 1.9, 2.2, 4.4], centro_cols=(2,))
 
-    def cl(numero, dec=0):
-        """Formato es-CL: miles con punto, decimales con coma."""
-        return (f"{numero:,.{dec}f}".replace(",", "\x00")
-                .replace(".", ",").replace("\x00", "."))
-
-    texto(doc.add_paragraph(),
-          f"Costo de equipos: USD {cl(costo)} ≈ UF {cl(costo / UF['uf_usd'], 1)} "
-          f"(UF/USD = {UF['uf_usd']:.0f}). Es costo de partida, no precio de venta.",
-          9.5, True, AZUL, alineacion=WD_ALIGN_PARAGRAPH.RIGHT)
-
-    # 7. Servicios de ingeniería
+    # 7. Servicios de ingeniería — alcance, no valorización
     titulo(doc, "7", "Servicios de ingeniería")
     S = D["servicios"]
-    hh = sum(s["hh"] for s in S)
     texto(doc.add_paragraph(),
-          f"{hh:,.1f}".replace(",", "X").replace(".", ",").replace("X", ".")
-          + " HH de ingeniería, valorizadas sobre la casuística de CONECTA. La fila de "
-          "ensayos en terreno tiene muestra baja y así se declara.",
-          10, alineacion=WD_ALIGN_PARAGRAPH.JUSTIFY)
-    pie_de_tabla(doc, 9, "Servicios de ingeniería y su fiabilidad.")
-    tabla_datos(doc, ["Servicio", "Base", "HH", "Venta UF", "Fiabilidad"],
-                [[s["nombre"], s["base"], f"{s['hh']:.1f}".replace(".", ","),
-                  f"{s['venta_uf']:.1f}".replace(".", ","), s["fiable"]] for s in S],
-                [4.4, 6.0, 1.5, 2.0, 2.1], centro_cols=(2, 3, 4))
+          "Las actividades de ingeniería se declaran por alcance y método de cálculo de esfuerzo. "
+          "La valorización económica no forma parte de este documento técnico.", 10,
+          alineacion=WD_ALIGN_PARAGRAPH.JUSTIFY)
+    pie_de_tabla(doc, 9, "Servicios de ingeniería y su base de dimensionamiento.")
+    tabla_datos(doc, ["Servicio", "Alcance", "Base del esfuerzo", "Fiabilidad"],
+                [[s["nombre"], s["base"], s["metodo"], s["fiable"]] for s in S],
+                [3.8, 5.6, 4.4, 2.2], centro_cols=(3,))
 
     # 8. Entregables
     titulo(doc, "8", "Entregables y criterios de aceptación")

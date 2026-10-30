@@ -95,17 +95,18 @@ ck("cita el precedente No Verificable", "No Verificable" in TXT)
 ck("atribuye el precedente a una carta", D["precedente"]["carta"].split()[0] in TXT)
 
 # --- 5. las cifras cuadran con la fuente (una cifra, un solo origen)
+# Es un documento TECNICO de la empresa: no lleva precios ni valorizacion.
+SIN_PRECIOS = ["USD", "UF ", "venta UF", "Costo de equipos", "Venta UF", "USD unit"]
+presentes = [p for p in SIN_PRECIOS if p in TXT]
+ck("el documento no tiene precios", not presentes, str(presentes))
+ck("declara que la valorizacion no va en este documento",
+   "valorización económica no forma parte" in TXT or "no forma parte de este documento" in TXT)
 eq = D["equipos"]
-costo = sum(e["cant"] * e["usd"] for e in eq)
-# El documento usa formato es-CL: miles con punto, decimales con coma.
-esperado = f"{costo:,.0f}".replace(",", ".")
-ck(f"costo de equipos USD {esperado} aparece en el doc", esperado in TXT, esperado)
 n_eq = sum(e["cant"] for e in eq)
-ck(f"los {n_eq} equipos están listados",
-   all(e["modelo"].split("·")[0].strip()[:12] in TXT for e in eq if e["modelo"] != "Switch industrial Hermes"))
-hh = sum(s["hh"] for s in D["servicios"])
-hh_txt = f"{hh:,.1f}".replace(",", "X").replace(".", ",").replace("X", ".")  # es-CL: 885,4
-ck(f"HH de servicio {hh_txt} están en el doc", hh_txt in TXT, hh_txt)
+ck(f"los {n_eq} equipos están listados", all(e["tag"] in TXT for e in eq),
+   str([e["tag"] for e in eq if e["tag"] not in TXT]))
+ck("los equipos se clasifican por naturaleza (MEDIDO/REFERENCIA)",
+   "MEDIDO" in TXT or "Naturaleza" in TXT)
 
 # --- 6. honestidad del precio: REFERENCIA tiene que estar marcado
 ck("marca los precios REFERENCIA", "REFERENCIA" in TXT)
