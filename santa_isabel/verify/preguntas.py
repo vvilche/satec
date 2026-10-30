@@ -45,7 +45,7 @@ h1 = open(HTML).read()
 #      no se permite que el verificador reescriba el dato que acaba de leer.
 _tmp = tempfile.mkdtemp(prefix="verif-preguntas-")
 try:
-    for f in ("preguntas.py", "preguntas_html.py", "paths.py"):
+    for f in ("preguntas.py", "preguntas_html.py", "paths.py", "estilo.py"):
         shutil.copy(os.path.join(BASE_DIR, "src", f), os.path.join(_tmp, f))
     # paths.py del tmp apunta a un data/ y out/ propios
     open(os.path.join(_tmp, "paths.py"), "w").write(
@@ -119,8 +119,16 @@ ck("sin placeholders __X__", not re.findall(r"__[A-Z]+__", h1))
 ck("sin undefined ni NaN", "undefined" not in h1 and "NaN" not in h1)
 faltantes = [p["n"] for p in QS if p["n"] not in h1]
 ck("todas las preguntas están en el HTML", not faltantes, str(faltantes[:6]))
-for f in ("data-f=\"todas\"", "data-f=\"bloq\"", "id=\"lista\"", "id=\"cobertura\""):
-    ck(f"HTML tiene {f}", f in h1)
+# el artefacto es un documento, no un panel con filtros: se comprueban sus partes
+for etiqueta, patron in (
+        ("portada con banda azul", 'class="hoja portada"'),
+        ("encabezado de tres casillas", 'class="encabezado"'),
+        ("Código de documento en portada", "CT-SI-SSCC-CON-001"),
+        ("tabla de cobertura", "Cobertura de los gaps"),
+        ("sección de uso del documento", "Uso del documento"),
+        ("hoja de estilo inyectada", "--azul: #1F3864"),
+        ("pie de página", 'class="pie-pagina"')):
+    ck(f"HTML tiene {etiqueta}", patron in h1)
 
 # --- 9. no se inventaron fuentes: los documentos que cita la columna fuente existen
 FUENTES_REALES = ("Bases", "262443", "344920", "251424", "DE05186-26", "DE06777-26",

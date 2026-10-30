@@ -191,6 +191,24 @@ El incumbente **ya modeló esta planta en DIgSILENT**.
 
 ---
 
+## 7.tris Hoja de estilo de propuesta — HECHO (en las preguntas)
+
+`src/estilo.py` replica el design system de las memorias de cálculo del proyecto
+SE Automática (`FelipeSaesa/herramienta/equipos_patio/estilo/paleta.py`): azul marino
+`#1F3864` de títulos, celeste `#3FA9BE` de acento, tablas con filete grueso arriba y
+abajo sin líneas verticales, encabezado azul con texto blanco y filas alternas tenues.
+Arial, hoja A4, portada con bandas.
+
+Se reproduce en HTML y NO se importa desde ese repo: la propuesta tiene que armar
+aunque el otro proyecto no esté en disco.
+
+**Aplicado a `preguntas.html`**: ahora es un documento con portada, encabezado de tres
+casillas, títulos numerados (1, 1.1, 2.1…) y pie de página.
+
+**PENDIENTE:** `matriz.html`, `cotizacion.html` e `ingenieria.html` siguen con el diseño
+oscuro anterior. No es cambiar la hoja de estilo: cada uno tiene su propio CSS con clases
+distintas (`.kpi`, `.card`, `.badge`, `.f`) y hay que rehacer su estructura. Va por bloques.
+
 ## 7.bis Set de preguntas al Mandante — HECHO
 
 `src/preguntas.py` → `data/preguntas.json` → `src/preguntas_html.py` → `out/preguntas.html`.
