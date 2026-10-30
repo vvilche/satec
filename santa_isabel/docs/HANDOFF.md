@@ -209,6 +209,24 @@ casillas, títulos numerados (1, 1.1, 2.1…) y pie de página.
 oscuro anterior. No es cambiar la hoja de estilo: cada uno tiene su propio CSS con clases
 distintas (`.kpi`, `.card`, `.badge`, `.f`) y hay que rehacer su estructura. Va por bloques.
 
+## 7.quinquies RFI genérica de SSCC — HECHO
+
+`out/RFI_SSCC_CONECTA.docx` — plantilla reutilizable para cualquier instalación sujeta a
+verificación de SSCC. **31 preguntas en 6 bloques**, con los logos CONECTA.
+
+- `src/rfi.py` → `data/rfi_sscc.json`: los datos y las 31 preguntas.
+- `src/rfi_docx.py` → el .docx. **Reutiliza la maquinaria de `preguntas_docx.py`** (bandas,
+  logos, tablas, encabezado, pie): la importa, no la copia.
+- `verify/rfi.py`: la compuerta. Falla si aparece Santa Isabel, TSGF, Saturn, un número del
+  expediente o cualquier Gap numerado. Probado por mutación.
+
+**Cobertura elegida con el corpus, no a ojo.** De las 2.356 cartas SSCC (349 empresas), los
+temas con más peso son control de tensión (396 menciones), BESS (277), solar (110) y eólico (64).
+Por eso el cuestionario cubre CPF, CSF-AGC, control de tensión y modelos —y pregunta por
+almacenamiento— en vez de ser un formulario de planta solar.
+
+**El mandante y la instalación quedan como campo a completar** en portada y encabezado.
+
 ## 7.quater Documento para el cliente — HECHO
 
 Hay DOS artefactos y no se deben confundir:
