@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preguntas para el levantamiento de información — TSGF SpA — Central Santa Isabel</title>
+<style>
+
+:root {
+  --azul: #1F3864;
+  --azul-oscuro: #16264A;
+  --texto: #1F3050;
+  --celeste: #3FA9BE;
+  --gris: #595959;
+  --linea: #BFBFBF;
+  --tenue: #E9EEF5;
+  --claro: #F4F7FB;
+  --verde: #1E7B34;
+  --rojo: #B02418;
+  --ambar: #B07000;
+}
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #e8ecf2;
+  color: var(--texto);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 10pt;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* La hoja: como una página de la memoria, centrada sobre gris. */
+.hoja {
+  width: 21cm;
+  min-height: 29.7cm;
+  margin: 0 auto;
+  background: var(--blanco, #fff);
+  padding: 2.6cm 2.5cm 2.2cm;
+  box-shadow: 0 2px 18px rgba(22, 38, 74, .14);
+}
+
+/* ---------- Portada: bandas azul oscuro arriba y abajo, título centrado ----- */
+.portada {
+  background: #fff;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 29.7cm;
+}
+.banda-top { height: .9cm; background: var(--azul-oscuro); }
+.banda-filete { height: .12cm; background: var(--celeste); }
+.portada-cuerpo {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 2cm 2.5cm;
+  gap: .3cm;
+}
+.portada .mandante { font-size: 12pt; font-weight: 700; color: var(--gris); letter-spacing: .02em; }
+.portada .proyecto { font-size: 11pt; color: var(--gris); }
+.portada .tipo {
+  font-size: 26pt; font-weight: 800; color: var(--azul);
+  letter-spacing: -.01em; margin: .8cm 0 .2cm;
+}
+.portada .titulo { font-size: 15pt; font-weight: 700; color: var(--texto); max-width: 15cm; }
+.portada .sub { font-size: 12pt; color: var(--gris); margin-top: .3cm; }
+.portada .codigo {
+  margin-top: 1.2cm; font-size: 11pt; font-weight: 700; color: var(--azul);
+  border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea);
+  padding: .25cm 1cm;
+}
+.portada .meta { width: 100%; max-width: 15cm; margin-top: 1.4cm; }
+
+/* ---------- Encabezado de tres casillas (en pantalla), filete al pie ------- */
+.encabezado {
+  display: grid;
+  grid-template-columns: 1fr 1.9fr 1fr;
+  border: 1px solid var(--linea);
+  font-size: 8pt;
+  margin-bottom: .7cm;
+}
+.encabezado > div { padding: 6pt 8pt; border-right: 1px solid var(--linea); }
+.encabezado > div:last-child { border-right: none; text-align: center; }
+.encabezado .e-mandante { font-weight: 700; color: var(--azul); }
+.encabezado .e-tipo { color: var(--gris); text-transform: uppercase; letter-spacing: .04em; font-size: 7.5pt; }
+.encabezado .e-titulo { font-weight: 700; color: var(--azul); font-size: 9pt; }
+.encabezado .e-codigo { color: var(--gris); }
+.encabezado .e-proyectista { font-weight: 700; color: var(--azul); }
+
+/* ---------- Títulos numerados, con filete de acento ------------------------ */
+h1, h2, h3 { color: var(--azul); margin: 0; line-height: 1.25; }
+h1 {
+  font-size: 13pt; font-weight: 700;
+  border-bottom: 2px solid var(--celeste);
+  padding-bottom: 4pt; margin: 1.1cm 0 .35cm;
+}
+h2 {
+  font-size: 11.5pt; font-weight: 700;
+  border-bottom: 1px solid var(--linea);
+  padding-bottom: 3pt; margin: .8cm 0 .25cm;
+}
+h3 { font-size: 10.5pt; font-weight: 700; margin: .55cm 0 .15cm; }
+h1:first-child, h2:first-child { margin-top: 0; }
+h1 .num, h2 .num, h3 .num { color: var(--azul); margin-right: .35em; }
+h1 .glosa, h2 .glosa { color: var(--gris); font-weight: 400; font-size: 9.5pt; }
+
+p { margin: 0 0 .22cm; text-align: justify; }
+.lead { color: var(--gris); font-size: 9.5pt; margin-bottom: .3cm; }
+
+/* ---------- Tablas: filete grueso arriba y abajo, sin verticales ----------- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 8.5pt;
+  margin: .25cm 0 .35cm;
+  border-top: 2px solid var(--azul);
+  border-bottom: 2px solid var(--azul);
+}
+th {
+  background: var(--azul); color: #fff; font-weight: 700;
+  text-align: left; padding: 5pt 6pt; font-size: 8.5pt;
+  letter-spacing: .02em;
+}
+td { padding: 5pt 6pt; border-bottom: 1px solid #d6dbe3; vertical-align: top; }
+tbody tr:nth-child(even) td { background: var(--tenue); }
+tbody tr:last-child td { border-bottom: none; }
+.num, .mono { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+td.num { font-family: Arial, Helvetica, sans-serif; }
+.tot td { background: #dde5f0 !important; font-weight: 700; color: var(--azul); border-top: 1px solid var(--azul); }
+td.bloque, th.bloque { text-align: center; }
+.pie-tabla { font-size: 8pt; color: var(--gris); font-style: italic; margin: -.2cm 0 .5cm; }
+
+/* ---------- Cajas: resultado, nota, pregunta ------------------------------- */
+.caja {
+  background: var(--claro);
+  border-left: 3px solid var(--celeste);
+  padding: .3cm .4cm;
+  margin: .3cm 0;
+  font-size: 9.5pt;
+}
+.caja b { color: var(--azul); }
+.note { background: #fdf6e8; border-left: 3px solid var(--ambar); padding: .3cm .4cm; margin: .3cm 0; font-size: 9.5pt; }
+.note b { color: var(--ambar); }
+
+/* ---------- Fichas: pregunta, gap, evidencia ------------------------------ */
+.q {
+  border: 1px solid var(--linea);
+  border-left: 3px solid var(--linea);
+  padding: .3cm .4cm;
+  margin-bottom: .28cm;
+  background: #fff;
+  page-break-inside: avoid;
+}
+.q.bloq { border-left: 3px solid var(--rojo); }
+.q .qh { display: grid; grid-template-columns: 2.2em 1fr; gap: .4em; align-items: baseline; }
+.q .qn { font-weight: 700; color: var(--azul); }
+.q .qt { font-weight: 700; color: var(--texto); }
+.q .qb { display: grid; grid-template-columns: 1fr 1fr; gap: .5cm; margin-top: .18cm; padding-left: 2.6em; }
+.q .lbl { font-size: 7.5pt; text-transform: uppercase; letter-spacing: .06em; color: var(--gris); font-weight: 700; }
+.q .txt { font-size: 9pt; }
+.q .riesgo .txt { color: var(--ambar); }
+.q .src { font-size: 8pt; color: var(--gris); font-style: italic; margin-top: 2pt; }
+
+.tag {
+  display: inline-block; font-size: 7.5pt; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .05em;
+  padding: 1pt 6pt; border-radius: 2px; margin-right: 3pt;
+}
+.t-bloq { background: #f7e3e0; color: var(--rojo); border: 1px solid #e3b8b2; }
+.t-gap { background: var(--claro); color: var(--azul); border: 1px solid #c9d6e8; }
+.t-si { background: #e5f2e9; color: var(--verde); border: 1px solid #b7d8c3; }
+.t-no { background: #f1f3f7; color: var(--gris); border: 1px solid var(--linea); }
+
+/* ---------- Sello de no apto / pie de página ------------------------------ */
+.pie-pagina {
+  border-top: 1px solid var(--celeste);
+  margin-top: .7cm; padding-top: 4pt;
+  font-size: 8pt; color: var(--gris);
+  display: grid; grid-template-columns: 1fr auto 1fr;
+}
+.pie-pagina .der { text-align: right; }
+
+/* ---------- Impresión: hoja limpia, sin el gris de fondo ------------------- */
+@media print {
+  @page { size: A4; margin: 0; }
+  body { background: #fff; }
+  .hoja { box-shadow: none; margin: 0; page-break-after: always; }
+}
+
+/* --- membrete de carta --- */
+.carta { display: grid; grid-template-columns: 1fr 1fr; gap: .6cm; align-items: start;
+  padding-bottom: .3cm; margin-bottom: .3cm; border-bottom: 1px solid var(--linea); }
+.destinatario { font-size: 9.5pt; line-height: 1.5; }
+.destinatario b { color: var(--azul); }
+.carta .ref { font-size: 9.5pt; margin: 0; }
+.carta .ref b { color: var(--azul); }
+/* --- lo propio de la tabla de preguntas --- */
+table.preg th { font-size: 8pt; }
+table.preg td { padding: 7pt 6pt; }
+td.mono { font-size: 8pt; color: var(--azul); font-weight: 700; white-space: nowrap; }
+</style></head>
+<body>
+
+<!-- =========================== PORTADA =========================== -->
+<div class="hoja portada">
+  <div class="banda-top"></div>
+  <div class="banda-filete"></div>
+  <div class="portada-cuerpo">
+    <div class="mandante">TSGF SpA — Central Santa Isabel</div>
+    <div class="proyecto">Verificación de Servicios Complementarios — Licitación SSCC</div>
+    <div class="tipo">Preguntas para el levantamiento de información</div>
+    <div class="titulo">Set de 26 preguntas técnicas para el cierre del alcance</div>
+    <div class="sub">Solicitud de información al Mandante · referencias al proceso de licitación</div>
+    <div class="codigo">CT-SI-SSCC-CON-001 · Rev. A</div>
+    <table class="meta">
+      <tbody>
+        <tr><td style="width:38%">Dirigido a</td><td>TSGF SpA — Central Santa Isabel</td></tr>
+        <tr><td>Preparado por</td><td>CONECTA Ingeniería S.A.</td></tr>
+        <tr><td>Documento</td><td>Consulta Técnica</td></tr>
+        <tr><td>Código</td><td>CT-SI-SSCC-CON-001</td></tr>
+        <tr><td>Revisión</td><td>A</td></tr>
+        <tr><td>Fecha</td><td>29 de octubre de 2026</td></tr>
+        <tr><td>Respuesta requerida</td><td>Por confirmar con el Mandante</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="banda-filete"></div>
+  <div class="banda-top" style="height:.45cm"></div>
+</div>
+
+<!-- =========================== CUERPO ============================ -->
+<div class="hoja">
+  <div class="encabezado">
+    <div><div class="e-mandante">TSGF SpA</div><div class="e-codigo">Central Santa Isabel</div></div>
+    <div>
+      <div class="e-tipo">CONSULTA TÉCNICA</div>
+      <div class="e-titulo">Preguntas para el levantamiento de información</div>
+      <div class="e-codigo">CT-SI-SSCC-CON-001 · Rev. A</div>
+    </div>
+    <div><div class="e-proyectista">CONECTA</div><div class="e-codigo">Ingeniería S.A.</div></div>
+  </div>
+
+  <h1><span class="num">1</span>Presentación</h1>
+  <div class="carta">
+    <div class="destinatario">
+      <b>Señores</b><br>
+      TSGF SpA — Central Santa Isabel<br>
+      Atn.: Interlocutor técnico del proyecto
+    </div>
+    <p class="ref"><b>Ref.:</b> Verificación de Servicios Complementarios — solicitud de
+    información técnica previa a la propuesta.</p>
+  </div>
+  <p>De nuestra consideración: en el marco del proceso de verificación de Servicios
+  Complementarios de Central Santa Isabel, ponemos a su disposición el siguiente set de
+  <b>26 preguntas</b>, cuyo objetivo es levantar la información necesaria para el
+  correcto dimensionamiento del servicio.</p>
+  <p>Las preguntas se agrupan por tema y cada una indica la referencia al proceso que la
+  origina. Las marcadas como <b>prioritarias</b> (15) condicionan el alcance,
+  el plazo o la valorización de la propuesta; las demás pueden responderse durante el
+  levantamiento en terreno.</p>
+
+  <div class="caja">
+    <b>Solicitud.</b> Agradecemos su respuesta a la brevedad posible. Si alguna información
+    no está disponible, indicarlo: es igual de útil saber que el dato no existe.
+  </div>
+
+  <h2><span class="num">1.1</span>Temas del cuestionario</h2>
+  <table>
+    <thead><tr><th>Tema</th><th class="num" style="width:14%">Preguntas</th>
+    <th class="bloque" style="width:10%">Bloque</th></tr></thead>
+    <tbody>
+<tr><td><b>Alcance y proceso</b></td><td class='num'>5</td><td class='bloque'>A</td></tr><tr><td><b>Gap 8 — Qnight y capacidad reactiva</b></td><td class='num'>3</td><td class='bloque'>B</td></tr><tr><td><b>Gap 9 — CSF-AGC e integración al Despacho Económico</b></td><td class='num'>5</td><td class='bloque'>C</td></tr><tr><td><b>Gap 10 y 14 — Art. 3-8 y Anexo Técnico IBR</b></td><td class='num'>4</td><td class='bloque'>D</td></tr><tr><td><b>Ventanas, acceso y terreno</b></td><td class='num'>5</td><td class='bloque'>E</td></tr><tr><td><b>Requisitos del expediente y del contrato</b></td><td class='num'>4</td><td class='bloque'>F</td></tr>
+    </tbody>
+  </table>
+
+  <h1><span class="num">2</span>Preguntas</h1>
+<h2><span class='num'>2.1</span>Alcance y proceso</h2>
+<p class='lead'>Lo primero, porque cambia el resto: si el proceso está en curso o detenido, y qué parte del alcance es realmente nuestra.</p>
+<table class='preg'><thead><tr><th style='width:8%'>N°</th><th>Pregunta</th><th style='width:14%'>Referencia</th></tr></thead><tbody>
+<tr><td class='mono'>A1</td><td>¿Cuál es la fecha y hora de cierre vigente del proceso, y dónde fue comunicada? <span class='tag t-bloq'>Prioritaria</span></td><td class='mono'>Cierre</td></tr>
+<tr><td class='mono'>A2</td><td>¿Existe un antecedente técnico previo de esta planta —estudios de flujo de carga, capacidad reactiva o informes de partida y detención— que se pueda entregar como insumo? <span class='tag t-bloq'>Prioritaria</span></td><td class='mono'>Estrategia</td></tr>
+<tr><td class='mono'>A3</td><td>¿El estudio SCR/XR (Entregable 6) será adjudicado directamente a un tercero, o debe quedar incorporado en la oferta como subcontrato? <span class='tag t-bloq'>Prioritaria</span></td><td class='mono'>Gap 13</td></tr>
+<tr><td class='mono'>A4</td><td>¿Quién es el interlocutor técnico del Mandante y quién firma la aceptación de cada entregable?</td><td class='mono'>Proceso</td></tr>
+<tr><td class='mono'>A5</td><td>¿Los 45 días corridos del plazo objetivo corren desde el kickoff o desde la adjudicación? ¿Se detienen durante la revisión del CEN? <span class='tag t-bloq'>Prioritaria</span></td><td class='mono'>Plazo</td></tr>
+</tbody></table>
+<h2><span class='num'>2.2</span>Gap 8 — Qnight y capacidad reactiva</h2>
+<p class='lead'>El estudio P-Q recomienda un banco de ≥13 Mvar + OLTC de 17 pasos + setpoint 1,05 pu. Si se instaló, el gap se cierra distinto.</p>
+<table class='preg'><thead><tr><th style='width:8%'>N°</th><th>Pregunta</th><th style='width:14%'>Referencia</th></tr></thead><tbody>
+<tr><td class='mono'>B1</td><td>¿Se instaló el banco de condensadores de ≥13 Mvar que recomienda el estudio P-Q? ¿Con qué configuración (pasos, OLTC)? <span class='tag t-bloq'>Prioritaria</span></td><td class='mono'>Gap 8 / Gap 10</td></tr>
+<tr><td class='mono'>B2</td><td>¿Cuál es la capacidad reactiva real disponible en el punto de conexión de noche, con todos los inversores en cero? ¿Se midió alguna vez?</td><td class='mono'>Gap 8</td></tr>
+<tr><td class='mono'>B3</td><td>¿Los consumos auxiliares del parque y las limitaciones térmicas del transformador T27 están documentados y pueden entregarse?</td><td class='mono'>Gap 8</td></tr>
+</tbody></table>
+<h2><span class='num'>2.3</span>Gap 9 — CSF-AGC e integración al Despacho Económico</h2>
+<p class='lead'>Es el gap con carta de incumplimiento de plazo (DE05186-26) y el que define la urgencia.</p>
+<table class='preg'><thead><tr><th style='width:8%'>N°</th><th>Pregunta</th><th style='width:14%'>Referencia</th></tr></thead><tbody>
+<tr><td class='mono'>C1</td><td>¿Cuál es el protocolo y el canal real entre el Centro de Control y el CEN para el AGC y el Despacho Económico? ¿ICCP/TASE.2, DNP3, otro? <span class='tag t-bloq'>Prioritaria</span></td><td class='mono'>Gap 9</td></tr>
+<tr><td class='mono'>C2</td><td>¿El Mandante ya tiene habilitado el canal con el CEN o hay que tramitarlo? Si hay que tramitarlo, ¿cuánto demora? <span class='tag t-bloq'>Prioritaria</span></td><td class='mono'>Gap 9</td></tr>
+<tr><td class='mono'>C3</td><td>¿Quién modifica la lógica de control del PPC: el OEM, el Mandante o un tercero? ¿Está disponible el OEM para acompañar los ensayos? <span class='tag t-bloq'>Prioritaria</span></td><td class='mono'>Gap 9</td></tr>
+<tr><td class='mono'>C4</td><td>¿Cuál es el estado real de la carta DE05186-26 (incumplimiento de plazos)? ¿Hay un plazo conminatorio vigente? <span class='tag t-bloq'>Prioritaria</span></td><td class='mono'>Gap 9</td></tr>
+<tr><td class='mono'>C5</td><td>¿Qué consignas, rampas y límites son los exigidos para esta central y en qué rango debe responder el lazo cerrado?</td><td class='mono'>Gap 9</td></tr>
+</tbody></table>
+<h2><span class='num'>2.4</span>Gap 10 y 14 — Art. 3-8 y Anexo Técnico IBR</h2>
+<p class='lead'>Dependen de documentos del fabricante. Sin ellos no hay expediente completo, y ese es el riesgo declarado en la matriz.</p>
+<table class='preg'><thead><tr><th style='width:8%'>N°</th><th>Pregunta</th><th style='width:14%'>Referencia</th></tr></thead><tbody>
+<tr><td class='mono'>D1</td><td>¿El Mandante tiene los modelos validados del fabricante de inversores (RMS y EMT) y la carta de respaldo del OEM para el art. 3-8? <span class='tag t-bloq'>Prioritaria</span></td><td class='mono'>Gap 10 / Gap 14</td></tr>
+<tr><td class='mono'>D2</td><td>¿Quién es el OEM de los 26 inversores y del PPC, y hay contacto técnico vigente? <span class='tag t-bloq'>Prioritaria</span></td><td class='mono'>Gap 10</td></tr>
+<tr><td class='mono'>D3</td><td>¿Ya presentaron el análisis de aplicabilidad del art. 7.5 del Anexo Técnico IBR, o se hace en este contrato?</td><td class='mono'>Gap 14</td></tr>
+<tr><td class='mono'>D4</td><td>¿La planta tiene el sistema controlador de planta (PPC) con registro propio, o los datos que menciona el informe PPyD (SCADA a 1 s) son del SCADA?</td><td class='mono'>Gap 10</td></tr>
+</tbody></table>
+<h2><span class='num'>2.5</span>Ventanas, acceso y terreno</h2>
+<p class='lead'>La puerta crítica del proyecto es externa: sin ventana y sin acceso, ningún ensayo se ejecuta. Las Bases exigen identificarlas en la oferta.</p>
+<table class='preg'><thead><tr><th style='width:8%'>N°</th><th>Pregunta</th><th style='width:14%'>Referencia</th></tr></thead><tbody>
+<tr><td class='mono'>E1</td><td>¿Qué ventanas de prueba hay disponibles y quién las autoriza? ¿Cuántos días de acceso a la planta se pueden comprometer? <span class='tag t-bloq'>Prioritaria</span></td><td class='mono'>Plazo</td></tr>
+<tr><td class='mono'>E2</td><td>¿Hay restricciones de acceso: acreditaciones, inducciones, curso de prevención, escolta? ¿Cuánto demora el trámite?</td><td class='mono'>Costo</td></tr>
+<tr><td class='mono'>E3</td><td>¿Se puede operar de noche para el ensayo de Qnight? ¿La planta queda en condición de hacerlo durante la ventana? <span class='tag t-bloq'>Prioritaria</span></td><td class='mono'>Gap 8</td></tr>
+<tr><td class='mono'>E4</td><td>¿El Mandante entrega los diagramas actualizados al estado real de la planta? Los del expediente son de 2019 (rev R1).</td><td class='mono'>Datos</td></tr>
+<tr><td class='mono'>E5</td><td>¿El Mandante dispone de una maleta de ensayo (Omicron o equivalente) para los ensayos en terreno, o el oferente debe incluir su arriendo?</td><td class='mono'>Costo</td></tr>
+</tbody></table>
+<h2><span class='num'>2.6</span>Requisitos del expediente y del contrato</h2>
+<p class='lead'>Cosas que no son técnicas pero que dejan la oferta inadmisible si faltan.</p>
+<table class='preg'><thead><tr><th style='width:8%'>N°</th><th>Pregunta</th><th style='width:14%'>Referencia</th></tr></thead><tbody>
+<tr><td class='mono'>F1</td><td>¿Qué documentos contractuales exigen: boleta de garantía, seguros, RUT de la empresa, declaración de subcontratos con porcentaje? <span class='tag t-bloq'>Prioritaria</span></td><td class='mono'>Admisibilidad</td></tr>
+<tr><td class='mono'>F2</td><td>¿Qué régimen de multas, retenciones o garantías por atraso establece el contrato, y con qué límite?</td><td class='mono'>Riesgo</td></tr>
+<tr><td class='mono'>F3</td><td>¿Requieren garantía de mantenimiento o soporte post-entrega más allá de los dos ciclos de observaciones del CEN?</td><td class='mono'>Alcance</td></tr>
+<tr><td class='mono'>F4</td><td>¿La aceptación de cada entregable es solo del Mandante o también requiere revisión y aprobación del Coordinador? <span class='tag t-bloq'>Prioritaria</span></td><td class='mono'>Plazo</td></tr>
+</tbody></table>
+
+  <p style="margin-top:.5cm">Quedamos atentos a sus comentarios. Sin otro particular, les
+  saluda atentamente,</p>
+  <p style="margin-top:.35cm"><b>CONECTA Ingeniería S.A.</b></p>
+
+  <div class="pie-pagina">
+    <div>CT-SI-SSCC-CON-001 · Rev. A</div>
+    <div>Consulta Técnica</div>
+    <div class="der">29 de octubre de 2026</div>
+  </div>
+</div>
+
+</body></html>

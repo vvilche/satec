@@ -209,6 +209,27 @@ casillas, títulos numerados (1, 1.1, 2.1…) y pie de página.
 oscuro anterior. No es cambiar la hoja de estilo: cada uno tiene su propio CSS con clases
 distintas (`.kpi`, `.card`, `.badge`, `.f`) y hay que rehacer su estructura. Va por bloques.
 
+## 7.quater Documento para el cliente — HECHO
+
+Hay DOS artefactos y no se deben confundir:
+
+| Archivo | Para quién | Qué trae |
+|---|---|---|
+| `out/preguntas.html` | **interno CONECTA** | análisis: por qué se pregunta y qué pasa si dicen «no» |
+| `out/preguntas_cliente.html` | **para enviar al Mandante** | carta con membrete, 26 preguntas y su referencia. Nada más |
+
+`src/preguntas_cliente.py` toma el interno y produce la versión que sale.
+`src/preguntas_cliente_html.py` la compone con la hoja de estilo de propuesta.
+
+**Lo que NO lleva el documento del cliente:** el efecto de una respuesta negativa, el
+nombre del incumbente (Saturn 2e / Estudios Eléctricos), el estado de la licitación, los
+supuestos de CONECTA, ni campos para que el cliente escriba (decisión de Victor: no
+responden por escrito sobre eso).
+
+**Cinco preguntas reformuladas** para no exponer el análisis: A1 (fecha), A2 (incumbente),
+A3, E5 y F2. El texto original queda en `data/preguntas.json` y `verify/preguntas_cliente.py`
+comprueba que la versión interna no se cuele en la del cliente.
+
 ## 7.bis Set de preguntas al Mandante — HECHO
 
 `src/preguntas.py` → `data/preguntas.json` → `src/preguntas_html.py` → `out/preguntas.html`.

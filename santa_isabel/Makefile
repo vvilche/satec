@@ -24,6 +24,8 @@ cotizacion:
 preguntas:
 	$(PY) $(SRC)/preguntas.py
 	$(PY) $(SRC)/preguntas_html.py
+	$(PY) $(SRC)/preguntas_cliente.py
+	$(PY) $(SRC)/preguntas_cliente_html.py
 
 ingenieria:
 	$(PY) $(SRC)/ingenieria.py
@@ -37,12 +39,14 @@ verify:
 	$(PY) $(VER)/ingenieria.py
 	$(PY) $(VER)/arquitectura.py
 	$(PY) $(VER)/preguntas.py
+	$(PY) $(VER)/preguntas_cliente.py
 
 abrir:
 	open -a "Google Chrome" "$(CURDIR)/$(OUT)/matriz.html"
 	open -a "Google Chrome" "$(CURDIR)/$(OUT)/cotizacion.html"
 	open -a "Google Chrome" "$(CURDIR)/$(OUT)/ingenieria.html"
 	open -a "Google Chrome" "$(CURDIR)/$(OUT)/preguntas.html"
+	open -a "Google Chrome" "$(CURDIR)/$(OUT)/preguntas_cliente.html"
 
 clean:
 	rm -f $(OUT)/*.html
