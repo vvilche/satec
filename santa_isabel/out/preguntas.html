@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preguntas al Mandante — SSCC Central Santa Isabel</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1020;--card:#111a2e;--card2:#131d34;--line:#1e2a47;--ink:#e6edf7;--mut:#8fa2c0;
+--ac:#2563eb;--am:#d97706;--ok:#10b981;--gy:#64748b;--rojo:#e05252}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:14px;line-height:1.6}
+.wrap{max-width:1180px;margin:0 auto;padding:32px 24px 90px}
+h1{font-size:26px;margin:0 0 6px;letter-spacing:-.5px;font-weight:800}
+.sub{color:var(--mut);font-size:13.5px;max-width:900px}
+h2{font-size:15px;margin:36px 0 4px;font-weight:700}
+h2 span{color:var(--ac);font-weight:500;font-size:12.5px}
+.lead{color:var(--mut);font-size:12.5px;margin-bottom:14px;max-width:900px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:26px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 18px}
+.kpi .n{font-family:'IBM Plex Mono',monospace;font-size:26px;font-weight:600;color:#fff}
+.kpi .l{font-size:10.5px;color:var(--mut);margin-top:2px;text-transform:uppercase;letter-spacing:.5px}
+.kpi.r{border-color:#5c2323}.kpi.r .n{color:#f09090}
+.filtro{display:flex;gap:8px;margin:18px 0 6px;flex-wrap:wrap}
+.filtro button{background:var(--card2);border:1px solid var(--line);color:var(--mut);border-radius:100px;
+padding:7px 16px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit}
+.filtro button.on{background:#1d3a6b;border-color:var(--ac);color:#fff}
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0;margin-bottom:12px;overflow:hidden}
+.q.bloq{border-left:3px solid var(--rojo)}
+.qh{padding:14px 18px;display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:start}
+.qn{font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;color:var(--ac);padding-top:2px}
+.qt{font-size:14px;font-weight:600;color:#fff}
+.tags{margin-top:7px;display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:9.5px;font-weight:700;padding:3px 9px;border-radius:100px;text-transform:uppercase;letter-spacing:.4px}
+.t-bloq{background:#3a1414;border:1px solid #6b2020;color:#f09090}
+.t-gap{background:#0f1a2e;border:1px solid #2d4a8a;color:#9dc0ff}
+.t-no{background:#1e2433;border:1px solid #334155;color:#94a3b8}
+.qb{padding:0 18px 16px 86px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:820px){.qb{grid-template-columns:1fr;padding-left:18px}.qh{grid-template-columns:42px 1fr}}
+.lbl{font-size:9.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--mut);font-weight:600;margin-bottom:3px}
+.txt{font-size:12.5px;color:#c3cfe2}
+.riesgo .txt{color:#e0b073}
+.src{font-size:10.5px;color:#5f7194;font-style:italic;margin-top:5px}
+.oculto{display:none}
+.resumen{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:18px 0}
+.resumen table{width:100%;border-collapse:collapse;font-size:12.5px}
+.resumen td{padding:6px 8px;border-bottom:1px solid rgba(30,42,71,.6)}
+.resumen tr:last-child td{border-bottom:none}
+.resumen td:last-child{text-align:right;font-family:'IBM Plex Mono',monospace;color:#fff}
+.note{background:#1a1408;border:1px solid #5c431f;border-radius:14px;padding:14px 18px;font-size:12.5px;color:#e0c9a8;margin:18px 0}
+.note b{color:var(--am)}
+.note.blue{background:#0f1a2e;border-color:#2d4a8a;color:#a8bde0}
+.note.blue b{color:#9dc0ff}
+.foot{margin-top:34px;border-top:1px solid var(--line);padding-top:15px;color:#5f7194;font-size:11.5px;line-height:1.8}
+</style></head><body><div class="wrap">
+
+<h1>Preguntas al Mandante — Central Santa Isabel</h1>
+<div class="sub">Lo que hay que preguntar antes de firmar, y por qué cada pregunta importa. Cada una declara el gap que
+cierra, qué fuente la respalda, y <b>qué pasa si la respuesta es «no» o «no sabemos»</b> — porque ese es el escenario
+que cambia el precio o el plazo.</div>
+
+<div class="kpis" id="kpis"></div>
+
+<div class="filtro" id="filtro">
+  <button class="on" data-f="todas">Todas</button>
+  <button data-f="bloq">Solo bloqueantes</button>
+  <button data-f="A">A · Alcance</button>
+  <button data-f="B">B · Gap 8</button>
+  <button data-f="C">C · Gap 9</button>
+  <button data-f="D">D · Gaps 10 y 14</button>
+  <button data-f="E">E · Terreno</button>
+  <button data-f="F">F · Contrato</button>
+</div>
+
+<div id="lista"></div>
+
+<h2>Cobertura de los gaps <span>— ninguna pregunta sin gap, ningún gap sin pregunta</span></h2>
+<div class="resumen" id="cobertura"></div>
+
+<div class="note blue"><b>Cómo usarlas.</b> Las bloqueantes van en un solo correo, numeradas, con la fecha en que se
+necesitan las respuestas. Las demás se llevan al levantamiento: preguntarlas antes hace que la oferta parezca
+suposición; preguntarlas en terreno las convierte en hallazgo. El set completo se adjunta a la oferta como
+<section>«supuestos y dependencias del Mandante», que es lo que las Bases piden declarar.</div>
+
+<div class="note"><b>Lo que estas preguntas NO resuelven.</b> Ninguna pregunta cierra el gap 9 por sí sola: la carta
+DE05186-26 ya imputa incumplimiento de plazo. Si el CEN fijó un plazo conminatorio, la urgencia se gestiona con el
+Mandante antes de discutir precio, no después.</div>
+
+<div class="foot" id="foot"></div>
+</div>
+
+<script>
+const B = [{"id": "A", "nombre": "Alcance y proceso", "lead": "Lo primero, porque cambia el resto: si el proceso está en curso o detenido, y qué parte del alcance es realmente nuestra.", "preguntas": [{"n": "A1", "q": "¿Cuál es la fecha de cierre vigente de la licitación?", "gap": "Cierre", "bloqueante": true, "por_que": "Las Bases dicen 16-oct-2026 18:00, siete días después de emitidas, y hoy es 29-oct. El PDF es idéntico al original, así que la prórroga no está por escrito.", "si_no": "Sin fecha por escrito no se comprometen recursos ni se reserva agenda de terreno.", "fuente": "Bases Rev 0, §Programa y plazo"}, {"n": "A2", "q": "¿Ya adjudicaron o hay un proveedor en proceso? Los documentos del expediente (estudio P-Q y informe PPyD) los firma Estudios Eléctricos, dueña de Saturn 2e.", "gap": "Estrategia", "bloqueante": true, "por_que": "El incumbente ya modeló esta planta en DIgSILENT. Eso cambia el argumento y el precio.", "si_no": "Si Saturn 2e está dentro, el diferencial es CSF-AGC, que su producto no cubre.", "fuente": "docs 262443 y 344920"}, {"n": "A3", "q": "¿El estudio SCR/XR (Entregable 6) lo adjudicarán directo a USACH o debe ir dentro de nuestra oferta como subcontrato?", "gap": "Gap 13", "bloqueante": true, "por_que": "Las Bases exigen declarar subcontrato con empresa, actividad y porcentaje.", "si_no": "Si va dentro, hay que definir la figura contractual (entidad, spinoff u honorarios) y eso es un riesgo de admisibilidad.", "fuente": "Bases §Contenido obligatorio; E6 de la matriz"}, {"n": "A4", "q": "¿Quién es el interlocutor técnico del Mandante y quién firma la aceptación de cada entregable?", "gap": "Proceso", "bloqueante": false, "por_que": "Cada entregable tiene como criterio 'aprobado por Mandante'. Sin nombre, el criterio no es verificable.", "si_no": "Se asume un solo interlocutor y se declara como supuesto.", "fuente": "Bases §Entregables"}, {"n": "A5", "q": "¿Los 45 días corridos del plazo objetivo corren desde el kickoff o desde la adjudicación? ¿Se detienen durante la revisión del CEN?", "gap": "Plazo", "bloqueante": true, "por_que": "Las Bases dicen 'sujeto a disponibilidad de ventanas de prueba y revisión del CEN', sin decir si eso suspende el plazo.", "si_no": "El riesgo de multa por atraso queda del lado del proveedor sin causa controlable.", "fuente": "Bases §Programa y plazo"}]}, {"id": "B", "nombre": "Gap 8 — Qnight y capacidad reactiva", "lead": "El estudio P-Q recomienda un banco de ≥13 Mvar + OLTC de 17 pasos + setpoint 1,05 pu. Si se instaló, el gap se cierra distinto.", "preguntas": [{"n": "B1", "q": "¿Se instaló el banco de condensadores de ≥13 Mvar que recomienda el estudio P-Q? ¿Con qué configuración (pasos, OLTC)?", "gap": "Gap 8 / Gap 10", "bloqueante": true, "por_que": "El documento 262443 (62 págs.) ya calculó el dimensionamiento. Si está instalado, el ensayo es de verificación; si no, hay que modelar y proponer medidas.", "si_no": "El alcance del Gap 10 se duplica y el entregable 7 cambia de documento a estudio.", "fuente": "doc 262443, §dimensionamiento de banco"}, {"n": "B2", "q": "¿Cuál es la capacidad reactiva real disponible en el punto de conexión de noche, con todos los inversores en cero? ¿Se midió alguna vez?", "gap": "Gap 8", "bloqueante": false, "por_que": "El estudio simula V máx = 1,00049 pu en operación nocturna, pero es simulación, no medición.", "si_no": "El ensayo de Qnight se diseña desde cero y necesita ventana nocturna adicional.", "fuente": "doc 262443"}, {"n": "B3", "q": "¿Los consumos auxiliares del parque y las limitaciones térmicas del transformador T27 están documentados y pueden entregarse?", "gap": "Gap 8", "bloqueante": false, "por_que": "Las Bases piden verificar Q nocturna considerando auxiliares y límites térmicos.", "si_no": "Se levanta en terreno y suma jornada.", "fuente": "Bases §Control de tensión y Qnight"}]}, {"id": "C", "nombre": "Gap 9 — CSF-AGC e integración al Despacho Económico", "lead": "Es el gap con carta de incumplimiento de plazo (DE05186-26) y el que define la urgencia.", "preguntas": [{"n": "C1", "q": "¿Cuál es el protocolo y el canal real entre el Centro de Control y el CEN para el AGC y el Despacho Económico? ¿ICCP/TASE.2, DNP3, otro?", "gap": "Gap 9", "bloqueante": true, "por_que": "El expediente NO declara el protocolo. Es el único enlace que queda sin definir en la arquitectura de señales.", "si_no": "No se puede dimensionar ni cotizar la integración; el entregable 3 queda como hora de levantamiento, no como configuración.", "fuente": "Arquitectura de señales, enlaces marcados en rojo"}, {"n": "C2", "q": "¿El Mandante ya tiene habilitado el canal con el CEN o hay que tramitarlo? Si hay que tramitarlo, ¿cuánto demora?", "gap": "Gap 9", "bloqueante": true, "por_que": "Determina si el RTU Orion es necesario o pasa a ítem de reserva.", "si_no": "Se cotiza el RTU y el plazo depende de un trámite que no controlamos.", "fuente": "Arquitectura de señales; E3 de la matriz"}, {"n": "C3", "q": "¿Quién modifica la lógica de control del PPC: el OEM, el Mandante o un tercero? ¿Está disponible el OEM para acompañar los ensayos?", "gap": "Gap 9", "bloqueante": true, "por_que": "El PPC no se reemplaza: se configura. Pero su lógica es del fabricante y sin él no se toca. El informe 344920 dice que se opera desde el PPC.", "si_no": "El alcance se declara sin modificación de control y eso condiciona el cumplimiento, que las Bases declaran inadmisible.", "fuente": "doc 344920; E3 de la matriz"}, {"n": "C4", "q": "¿Cuál es el estado real de la carta DE05186-26 (incumplimiento de plazos)? ¿Hay un plazo conminatorio vigente?", "gap": "Gap 9", "bloqueante": true, "por_que": "Si el CEN ya fijó plazo, el proyecto es urgente y eso cambia prioridad y precio.", "si_no": "Se oferta al plazo de Bases sin saber el riesgo real de multa para el Mandante.", "fuente": "carta DE05186-26, 04-ago-2026"}, {"n": "C5", "q": "¿Qué consignas, rampas y límites son los exigidos para esta central y en qué rango debe responder el lazo cerrado?", "gap": "Gap 9", "bloqueante": false, "por_que": "Las Bases piden documentar saturaciones, retardos y restricciones del lazo cerrado.", "si_no": "Los criterios de aceptación se proponen nosotros y quedan a observación del CEN.", "fuente": "Bases §Control de frecuencia y AGC"}]}, {"id": "D", "nombre": "Gap 10 y 14 — Art. 3-8 y Anexo Técnico IBR", "lead": "Dependen de documentos del fabricante. Sin ellos no hay expediente completo, y ese es el riesgo declarado en la matriz.", "preguntas": [{"n": "D1", "q": "¿El Mandante tiene los modelos validados del fabricante de inversores (RMS y EMT) y la carta de respaldo del OEM para el art. 3-8?", "gap": "Gap 10 / Gap 14", "bloqueante": true, "por_que": "El entregable 7 exige cumplimiento o exención CON respaldo del fabricante.", "si_no": "Hay que modelar desde cero y pedir cartas al OEM: semanas que no dependen de nosotros.", "fuente": "E7 de la matriz; Bases §Artículo 3-8 y recursos IBR"}, {"n": "D2", "q": "¿Quién es el OEM de los 26 inversores y del PPC, y hay contacto técnico vigente?", "gap": "Gap 10", "bloqueante": true, "por_que": "Las Bases exigen coordinar información y declaraciones del fabricante.", "si_no": "Se declara como dependencia del Mandante y el plazo queda condicionado.", "fuente": "Bases §Interfaces y coordinación"}, {"n": "D3", "q": "¿Ya presentaron el análisis de aplicabilidad del art. 7.5 del Anexo Técnico IBR, o se hace en este contrato?", "gap": "Gap 14", "bloqueante": false, "por_que": "Si ya existe un pronunciamiento, el entregable se reduce a actualizarlo.", "si_no": "Se cotiza completo, con escenarios de sensibilidad.", "fuente": "Bases §Artículo 3-8 y recursos IBR"}, {"n": "D4", "q": "¿La planta tiene el sistema controlador de planta (PPC) con registro propio, o los datos que menciona el informe PPyD (SCADA a 1 s) son del SCADA?", "gap": "Gap 10", "bloqueante": false, "por_que": "El informe 344920 dice 'datos del sistema controlador de planta adquiridos mediante el SCADA'. Es ambiguo y cambia de dónde se toman los registros.", "si_no": "Se levanta en terreno: se pierde una jornada pero no el alcance.", "fuente": "doc 344920"}]}, {"id": "E", "nombre": "Ventanas, acceso y terreno", "lead": "La puerta crítica del proyecto es externa: sin ventana y sin acceso, ningún ensayo se ejecuta. Las Bases exigen identificarlas en la oferta.", "preguntas": [{"n": "E1", "q": "¿Qué ventanas de prueba hay disponibles y quién las autoriza? ¿Cuántos días de acceso a la planta se pueden comprometer?", "gap": "Plazo", "bloqueante": true, "por_que": "El programa debe mostrar ruta crítica, holguras y ventanas de intervención.", "si_no": "El plazo se ofrece como estimación condicionada y no como compromiso.", "fuente": "Bases §Programa y plazo"}, {"n": "E2", "q": "¿Hay restricciones de acceso: acreditaciones, inducciones, curso de prevención, escolta? ¿Cuánto demora el trámite?", "gap": "Costo", "bloqueante": false, "por_que": "El BOM de Punta Colorada dedica horas explícitas a 'acreditaciones e inducciones'.", "si_no": "Se asume el estándar de faena minera y se carga al precio.", "fuente": "BOM OT 5223, fase Planificación"}, {"n": "E3", "q": "¿Se puede operar de noche para el ensayo de Qnight? ¿La planta queda en condición de hacerlo durante la ventana?", "gap": "Gap 8", "bloqueante": true, "por_que": "Qnight se verifica sin recurso primario: exige noche y planta disponible.", "si_no": "El ensayo no se puede ejecutar y el entregable 4 queda incompleto.", "fuente": "Bases §Control de tensión y Qnight"}, {"n": "E4", "q": "¿El Mandante entrega los diagramas actualizados al estado real de la planta? Los del expediente son de 2019 (rev R1).", "gap": "Datos", "bloqueante": false, "por_que": "Los datos de placa del unilineal son de 2019; la planta pudo cambiar.", "si_no": "Hay que levantar en sitio y validar contra lo construido.", "fuente": "plano ACSLD-201, rev R1 — 04.10.2019"}, {"n": "E5", "q": "¿Hay una maleta de ensayo (Omicron o similar) disponible en el Mandante, o la arrendamos nosotros?", "gap": "Costo", "bloqueante": false, "por_que": "El arriendo está en el BOM como ítem derivado (5 días × 7,5 UF).", "si_no": "Se incluye el arriendo, que es un costo real a trasladar.", "fuente": "BOM OT 5221 Guacolda"}]}, {"id": "F", "nombre": "Requisitos del expediente y del contrato", "lead": "Cosas que no son técnicas pero que dejan la oferta inadmisible si faltan.", "preguntas": [{"n": "F1", "q": "¿Qué documentos contractuales exigen: boleta de garantía, seguros, RUT de la empresa, declaración de subcontratos con porcentaje?", "gap": "Admisibilidad", "bloqueante": true, "por_que": "Las Bases exigen declarar subcontratos con empresa, actividad y porcentaje.", "si_no": "La oferta se presenta incompleta y queda inadmisible.", "fuente": "Bases §Contenido obligatorio"}, {"n": "F2", "q": "¿Cobran alguna multa o retención por atraso? ¿Con qué tope?", "gap": "Riesgo", "bloqueante": false, "por_que": "El riesgo de plazo depende de ventanas y del CEN, que no controlamos.", "si_no": "Se reserva contingencia en el precio.", "fuente": "Bases §Programa y plazo"}, {"n": "F3", "q": "¿Requieren garantía de mantenimiento o soporte post-entrega más allá de los dos ciclos de observaciones del CEN?", "gap": "Alcance", "bloqueante": false, "por_que": "Las Bases incluyen dos ciclos en el precio base; lo adicional se cotiza aparte.", "si_no": "Se asume 2 ciclos y el resto se cotiza por hora adicional.", "fuente": "Bases §Garantía, mantenimiento y soporte"}, {"n": "F4", "q": "¿La aceptación de cada entregable es solo del Mandante o también requiere revisión y aprobación del Coordinador?", "gap": "Plazo", "bloqueante": true, "por_que": "Las Bases dicen que la aceptación interna no reemplaza la aprobación del Coordinador.", "si_no": "El cierre del contrato queda atado a un tercero sin plazo definido.", "fuente": "Bases §Pruebas y aceptación"}]}], R = {"total": 26, "bloqueantes": 15, "no_bloqueantes": 11, "bloques": 6, "por_gap": {"Admisibilidad": 1, "Alcance": 1, "Cierre": 1, "Costo": 2, "Datos": 1, "Estrategia": 1, "Gap 10": 4, "Gap 13": 1, "Gap 14": 2, "Gap 8": 4, "Gap 9": 5, "Plazo": 3, "Proceso": 1, "Riesgo": 1}};
+const esc = s => String(s==null?'':s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+document.getElementById('kpis').innerHTML = [
+  {n:R.total, l:'preguntas en total', c:''},
+  {n:R.bloqueantes, l:'bloqueantes (sin respuesta no se cierra)', c:'r'},
+  {n:R.no_bloqueantes, l:'para el levantamiento', c:''},
+  {n:R.bloques, l:'bloques temáticos', c:''},
+  {n:Object.keys(R.por_gap).length, l:'temas cubiertos', c:''}
+].map(x=>`<div class="kpi ${x.c}"><div class="n">${x.n}</div><div class="l">${x.l}</div></div>`).join('');
+
+function render(filtro){
+  const out = [];
+  B.forEach(b => {
+    const qs = b.preguntas.filter(p => filtro==='todas' || (filtro==='bloq' ? p.bloqueante : b.id===filtro));
+    if (!qs.length) return;
+    out.push(`<h2>${esc(b.id)} · ${esc(b.nombre)} <span>— ${qs.length} de ${b.preguntas.length}</span></h2>`);
+    out.push(`<div class="lead">${esc(b.lead)}</div>`);
+    qs.forEach(p => {
+      out.push(`<div class="q ${p.bloqueante?'bloq':''}">
+        <div class="qh"><div class="qn">${esc(p.n)}</div><div>
+          <div class="qt">${esc(p.q)}</div>
+          <div class="tags">
+            ${p.bloqueante?'<span class="tag t-bloq">Bloqueante</span>':''}
+            <span class="tag t-gap">${esc(p.gap)}</span>
+          </div>
+        </div></div>
+        <div class="qb">
+          <div><div class="lbl">Por qué se pregunta</div><div class="txt">${esc(p.por_que)}</div>
+            <div class="src">Fuente: ${esc(p.fuente)}</div></div>
+          <div class="riesgo"><div class="lbl">Si la respuesta es «no» o «no sabemos»</div>
+            <div class="txt">${esc(p.si_no)}</div></div>
+        </div>
+      </div>`);
+    });
+  });
+  document.getElementById('lista').innerHTML = out.join('');
+}
+render('todas');
+
+document.querySelectorAll('#filtro button').forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll('#filtro button').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');
+    render(b.dataset.f);
+  };
+});
+
+document.getElementById('cobertura').innerHTML =
+  '<table><tbody>' +
+  Object.entries(R.por_gap).sort((a,b)=>b[1]-a[1]).map(([g,n])=>
+    `<tr><td>${esc(g)}</td><td>${n} ${n===1?'pregunta':'preguntas'}</td></tr>`).join('') +
+  '</tbody></table>';
+
+document.getElementById('foot').innerHTML =
+ 'Fuentes de cada pregunta: <b>Bases de Licitación SSCC Central Santa Isabel Rev 0</b> · expediente del Coordinador '+
+ '(docs 262443 estudio P-Q, 344920 informe PPyD, 251424 unilineal, cartas DE05186-26 y DE06777-26) · '+
+ 'arquitectura de señales (enlaces sin definir) · BOMs reales de CONECTA.<br>'+
+ 'Uso interno CONECTA.';
+</script></body></html>

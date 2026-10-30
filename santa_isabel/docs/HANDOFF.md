@@ -191,6 +191,16 @@ El incumbente **ya modeló esta planta en DIgSILENT**.
 
 ---
 
+## 7.bis Set de preguntas al Mandante — HECHO
+
+`src/preguntas.py` → `data/preguntas.json` → `src/preguntas_html.py` → `out/preguntas.html`.
+**26 preguntas en 6 bloques; 15 bloqueantes** (sin respuesta no se puede cerrar la oferta).
+Cada una declara el gap que cierra, su fuente y qué pasa si la respuesta es «no».
+
+Cobertura verificada por `verify/preguntas.py`: Gap 8 (4), Gap 9 (5), Gap 10 (4), Gap 13 (1),
+Gap 14 (2), más plazo, ventanas, contrato y admisibilidad. El verificador **falla** si un gap
+de las Bases queda sin pregunta —probado por mutación, no solo asumido.
+
 ## 8. Lo que NO está hecho
 
 - Oferta técnica redactada (metodología, alcance por fase, exclusiones, matriz de cumplimiento formal).
@@ -219,8 +229,9 @@ make            # construye los 4 artefactos y corre los 5 verificadores
 make abrir      # abre los tres HTML en Chrome
 ```
 
-Artefactos en `out/`: `matriz.html`, `cotizacion.html`, `ingenieria.html`, `arquitectura.svg`.
-Los cinco verificadores (31 / 33 / 25 / 87 / 19 chequeos) viven en `verify/`. Última corrida: TODO OK.
+Artefactos en `out/`: `matriz.html`, `cotizacion.html`, `ingenieria.html`, `arquitectura.svg`,
+`preguntas.html`.
+Los seis verificadores (31 / 33 / 25 / 87 / 19 / 28 chequeos) viven en `verify/`. Última corrida: TODO OK.
 
 Lo más importante: **decisión 1** (banco de 13 Mvar), porque define el alcance.
 Pendiente de contenido: Carta Gantt con ruta crítica (las Bases la exigen) y la oferta técnica redactada.

@@ -19,6 +19,8 @@ Propuesta para la licitación de Servicios Complementarios de la Central Santa I
         ingenieria.py     HH por fase × rol, arquitectura, equipos
         arquitectura_svg.py  diagrama de señales (SVG)
         ingenieria_html.py   HTML de ingeniería
+        preguntas.py       set de preguntas al Mandante, por gap
+        preguntas_html.py  HTML de las preguntas
       data/             JSON intermedios (incluye el crudo de los BOMs)
       out/              HTML y SVG publicados
       verify/           un verificador por artefacto

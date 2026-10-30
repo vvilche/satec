@@ -9,7 +9,7 @@ OUT = out
 
 all: build verify        ## construye y verifica
 
-build: hh matriz cotizacion ingenieria
+build: hh matriz cotizacion ingenieria preguntas
 
 hh:                              ## crudo de los BOMs → data/hh_fases_crudo.json
 	$(PY) $(SRC)/extraer_hh_fases.py 5223 5217 5209 5221 5194 5222
@@ -20,6 +20,10 @@ matriz:
 cotizacion:
 	$(PY) $(SRC)/cotizar.py
 	$(PY) $(SRC)/cotizacion_html.py
+
+preguntas:
+	$(PY) $(SRC)/preguntas.py
+	$(PY) $(SRC)/preguntas_html.py
 
 ingenieria:
 	$(PY) $(SRC)/ingenieria.py
@@ -32,11 +36,13 @@ verify:
 	$(PY) $(VER)/cotizacion_html.py
 	$(PY) $(VER)/ingenieria.py
 	$(PY) $(VER)/arquitectura.py
+	$(PY) $(VER)/preguntas.py
 
 abrir:
 	open -a "Google Chrome" "$(CURDIR)/$(OUT)/matriz.html"
 	open -a "Google Chrome" "$(CURDIR)/$(OUT)/cotizacion.html"
 	open -a "Google Chrome" "$(CURDIR)/$(OUT)/ingenieria.html"
+	open -a "Google Chrome" "$(CURDIR)/$(OUT)/preguntas.html"
 
 clean:
 	rm -f $(OUT)/*.html
