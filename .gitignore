@@ -1,3 +1,6 @@
 __pycache__/
 *.pyc
 .DS_Store
+
+# Bloqueos de LibreOffice al abrir un .docx del paquete
+.~lock.*#
