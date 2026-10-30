@@ -26,6 +26,7 @@ preguntas:
 	$(PY) $(SRC)/preguntas_html.py
 	$(PY) $(SRC)/preguntas_cliente.py
 	$(PY) $(SRC)/preguntas_cliente_html.py
+	$(PY) $(SRC)/preguntas_docx.py
 
 ingenieria:
 	$(PY) $(SRC)/ingenieria.py
@@ -47,6 +48,7 @@ abrir:
 	open -a "Google Chrome" "$(CURDIR)/$(OUT)/ingenieria.html"
 	open -a "Google Chrome" "$(CURDIR)/$(OUT)/preguntas.html"
 	open -a "Google Chrome" "$(CURDIR)/$(OUT)/preguntas_cliente.html"
+	open -a "LibreOffice" "$(CURDIR)/$(OUT)/preguntas_cliente.docx"
 
 clean:
 	rm -f $(OUT)/*.html
