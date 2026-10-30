@@ -1,0 +1,392 @@
+{
+ "ctx": {
+  "documento": "Licitación de Servicios Complementarios",
+  "subtitulo": "Cierre de los tres frentes abiertos",
+  "codigo": "CT-CG-SSCC-LIC-001",
+  "revision": "A",
+  "fecha": "30 de octubre de 2026",
+  "mandante": "ContourGlobal Chile",
+  "bases": "Estructura de Bases de Licitación SSCC (formato de referencia, Rev 0)",
+  "oferente": "CONECTA Ingeniería S.A.",
+  "activos": "PFV Nuevo Quillagua I y II (NUP 4364 / 4637) · PFV + BESS Víctor Jara (NUP 2139e2)",
+  "centro_control": "ENORCHILE S.A."
+ },
+ "uf": {
+  "uf_hoy": 41237.01,
+  "uf_usd": 40.0
+ },
+ "frentes": [
+  {
+   "id": "Frente 1",
+   "nombre": "PMU → PDC: la última milla",
+   "estado": "Equipos instalados, sin canal operativo. Reprogramado a diciembre 2026.",
+   "evidencia": "DE02883-26 (19-mar-2026) declara las PMU «instaladas físicamente en terreno» y promete operación en mayo 2026. DE07291-26 (28-ago-2026) atribuye el atraso a la migración de enlaces ENEA ejecutada por Movistar y reprograma a diciembre 2026. DE05315-26 (21-ago-2026) es circular por incumplimiento.",
+   "causa": "Integración y terceros: enlace ENEA/Movistar y configuración con el Centro de Control Enor.",
+   "no_es": "No es falta de equipos. Los cuatro puntos de monitoreo ya están en terreno.",
+   "conecta_aporta": "Configuración y puesta en servicio del canal PMU→PDC, con Orion como pasarela y Kronos como referencia temporal común. Si el enlace es el problema, se resuelve el enlace; si el problema es el PDC, se configura el PDC.",
+   "hito": "Canal operativo y fasores llegando al Coordinador",
+   "plazo": "120 días corridos desde el kickoff",
+   "riesgo": "La migración ENEA depende de Movistar y de Enor: es un tercero fuera del control del oferente. Se declara como dependencia, no como excusa."
+  },
+  {
+   "id": "Frente 2",
+   "nombre": "Control de Tensión: rehacer lo observado",
+   "estado": "CEN devolvió observaciones el 23-sep-2026 (plazo 15-oct). Sin fecha: evaluando ofertas de un nuevo consultor.",
+   "evidencia": "DE08679-26 (15-oct-2026): «el consultor que participó en la ejecución de las pruebas originalmente presentadas ya no se encuentra disponible... ha sido necesario iniciar un nuevo proceso de contratación especializado... nos encontramos en la etapa final de evaluación de las ofertas recibidas».",
+   "causa": "Perdieron al proveedor técnico original y hay que rehacer las pruebas.",
+   "no_es": "No es falta de medidores: la planta tiene ION 8650 y SICAM P855 por paño.",
+   "conecta_aporta": "Rehacer las pruebas de control de tensión con criterio de aceptación declarado desde el protocolo, para que la segunda presentación no vuelva con observaciones. Es la segunda vez que se presenta: la evidencia tiene que ser inequívoca.",
+   "hito": "Informe de Control de Tensión sin observaciones",
+   "plazo": "90 días corridos desde el kickoff",
+   "riesgo": "Las ventanas de ensayo compiten con generación. Se separan los ensayos nocturnos, que no cuestan producción."
+  },
+  {
+   "id": "Frente 3",
+   "nombre": "EDAG / ROCOF: el plan de defensa",
+   "estado": "Reprogramado a nov-dic 2026. Contratista actual: Sistemas Electrónicos Ingeniería y Servicios S.A.",
+   "evidencia": "DE05854-26 (02-sep-2026) el CEN pide antecedentes técnicos de relés con función ROCOF para el esquema PDCE Zona Norte. DE07975-26 (21-sep, Quillagua) y DE07976-26 (17-sep, GR Chañar) responden pidiendo 3 semanas. DE08725-26 (16-oct-2026) es el seguimiento posterior.",
+   "causa": "Documentación técnica de relés y coordinación del esquema de desconexión.",
+   "no_es": "No es un estudio de papel: exige verificar el ajuste real de los relés en terreno.",
+   "conecta_aporta": "Inventario y verificación de las funciones ROCOF efectivamente habilitadas, con lectura por protocolo desde la red de protecciones, más la coordinación del esquema con el Coordinador.",
+   "hito": "Expediente EDAG/ROCOF aceptado",
+   "plazo": "75 días corridos desde el kickoff",
+   "riesgo": "Requiere acceso a la red de protecciones y a los ajustes vigentes de cada relé."
+  }
+ ],
+ "precedente": {
+  "carta": "DE01640-26 y DE05352-26",
+  "cita": "«Pese a no contar con las señales necesarias para evaluar el desempeño en la prestación, la CRCA quedará habilitada para prestar el SC de CPF... En dicho caso, la evaluación de estas instrucciones será \"No Verificable\".»",
+  "lectura": "El Coordinador habilitó el servicio sin poder evaluarlo. Eso no es una victoria: es un servicio que se cobra bajo una condición que se puede revertir en cuanto haya señales para evaluarlo. Quillagua I estuvo en esa condición hasta el 13-ago-2026 para CPF/CTF y el CSF recién se habilitó el 15-oct-2026.",
+  "conclusion": "Mientras el canal no exista, el servicio se presta a ciegas y la exposición es del cliente. Cerrar el canal no mejora un indicador: convierte un ingreso condicional en un ingreso estable."
+ },
+ "inventario": [
+  {
+   "instalacion": "PFV Nuevo Quillagua I",
+   "plano": "chl0035a-...-unil-105-l001-4/-5AB",
+   "equipos": "ION 8650 + SEL 735 Adv. (facturación) · controlador GE C30",
+   "observacion": "Sin PMU ni SICAM en el DUF"
+  },
+  {
+   "instalacion": "PFV Nuevo Quillagua II",
+   "plano": "NUP 4637 · ...-unil-205-L001-5 / L002-5",
+   "equipos": "SIEMENS SICAM 7KG95D1",
+   "observacion": "Nota impresa en el plano: «medición interna sin envío de información al CEN»"
+  },
+  {
+   "instalacion": "PFV + BESS Víctor Jara",
+   "plano": "NUP 2139e2 · ...-UNIL-101-R7",
+   "equipos": "ION 8650 + SIEMENS SICAM P855 por paño · PPC · RTU/SCADA",
+   "observacion": "Único de los tres con PMU declarada en simbología"
+  }
+ ],
+ "arquitectura": [
+  {
+   "capa": "1 · Lo que ya existe (no se vende)",
+   "funcion": "El punto de partida. Se inventaría en el diagnóstico y se reutiliza.",
+   "equipos": [
+    {
+     "tag": "PMU existente",
+     "modelo": "PMU instalada en las 3 plantas",
+     "marca": "Existente",
+     "funcion": "Los cuatro puntos de monitoreo ya están físicamente en terreno (DE02883-26). No se cotiza reemplazo."
+    },
+    {
+     "tag": "MED-FAC",
+     "modelo": "ION 8650 · SEL 735 · SICAM P855 / 7KG95D1",
+     "marca": "Existente",
+     "funcion": "Medición de facturación y de control. El SICAM de Quillagua II es explícitamente interno, sin envío al CEN."
+    },
+    {
+     "tag": "CC ENOR",
+     "modelo": "Centro de Control Enorchile",
+     "marca": "Existente",
+     "funcion": "El destino de las señales y el otro extremo del enlace que hay que cerrar."
+    }
+   ]
+  },
+  {
+   "capa": "2 · Lo que falta y se implementa",
+   "funcion": "La última milla: transporte, sincronismo y concentración.",
+   "equipos": [
+    {
+     "tag": "RTU-PDC-01A/B",
+     "modelo": "NovaTech Orion LX+",
+     "marca": "NovaTech",
+     "funcion": "Pasarela hacia el PDC, redundante. Publica DNP3/IEC 104 y lee los IED por protocolo sin gastar I/O. Es la pieza que convierte «equipo instalado» en «dato en el Coordinador»."
+    },
+    {
+     "tag": "GPS-01/02",
+     "modelo": "NovaTech Kronos 3R",
+     "marca": "NovaTech",
+     "funcion": "PTP IEEE 1588 + IRIG-B. Sin referencia común entre planta y Centro de Control no hay sincrofasor válido ni prueba reproducible."
+    },
+    {
+     "tag": "PDC-01",
+     "modelo": "Concentrador C37.118.2",
+     "marca": "Abierto",
+     "funcion": "SATEC no fabrica PDC. El vínculo C37.118.2 es estándar abierto: el cliente puede cambiarlo sin tocar un solo equipo instalado."
+    },
+    {
+     "tag": "MED-VER-01",
+     "modelo": "SATEC PM180",
+     "marca": "SATEC",
+     "funcion": "Solo donde haga falta una referencia de medición para validar los ensayos de tensión y frecuencia. No reemplaza el ION ni el SICAM: se suma para verificar."
+    }
+   ]
+  },
+  {
+   "capa": "3 · Lo que CONECTA ejecuta",
+   "funcion": "El trabajo que nadie está pudiendo terminar.",
+   "equipos": [
+    {
+     "tag": "VER-01",
+     "modelo": "CONECTA · Ingeniería de integración y verificación",
+     "marca": "CONECTA",
+     "funcion": "Protocolos, gestión con Movistar/Enor, rehacer pruebas de tensión, inventario ROCOF y expediente CEN. Es un servicio, no un equipo."
+    }
+   ]
+  },
+  {
+   "capa": "4 · Resultado — SSCC que se cobran sin condición",
+   "funcion": "De «No Verificable» a evaluable.",
+   "equipos": [
+    {
+     "tag": "SSCC-CPF",
+     "modelo": "CPF / CTF",
+     "marca": "—",
+     "funcion": "Habilitado y evaluable: el Coordinador puede medir el desempeño."
+    },
+    {
+     "tag": "SSCC-CSF",
+     "modelo": "CSF + AGC",
+     "marca": "—",
+     "funcion": "Sostiene el certificado de disponibilidad (99,95 %)."
+    },
+    {
+     "tag": "SSCC-CT",
+     "modelo": "Control de Tensión",
+     "marca": "—",
+     "funcion": "Sin observaciones pendientes."
+    },
+    {
+     "tag": "EDAG-ROCOF",
+     "modelo": "EDAG / ROCOF",
+     "marca": "—",
+     "funcion": "Expediente aceptado por el Coordinador."
+    }
+   ]
+  }
+ ],
+ "equipos": [
+  {
+   "tag": "RTU-PDC-01A/B",
+   "modelo": "NovaTech Orion LX+",
+   "marca": "NovaTech",
+   "cant": 2,
+   "usd": 11115,
+   "n": 8,
+   "fuente": "MEDIDO",
+   "nota": "costos_hardware.json línea RTU, n=8."
+  },
+  {
+   "tag": "GPS-01/02",
+   "modelo": "NovaTech Kronos 3R",
+   "marca": "NovaTech",
+   "cant": 2,
+   "usd": 1875,
+   "n": 45,
+   "fuente": "MEDIDO",
+   "nota": "costos_hardware.json línea PMU 'GPS Kronos', n=45."
+  },
+  {
+   "tag": "PDC-01",
+   "modelo": "Licencia PDC",
+   "marca": "—",
+   "cant": 1,
+   "usd": 2320,
+   "n": 16,
+   "fuente": "MEDIDO",
+   "nota": "costos_hardware.json línea PDC, n=16."
+  },
+  {
+   "tag": "PDC-01",
+   "modelo": "Servidor PDC",
+   "marca": "—",
+   "cant": 1,
+   "usd": 9076,
+   "n": 6,
+   "fuente": "MEDIDO",
+   "nota": "costos_hardware.json línea PDC, n=6."
+  },
+  {
+   "tag": "MED-VER-01",
+   "modelo": "SATEC PM180",
+   "marca": "SATEC",
+   "cant": 1,
+   "usd": 3000,
+   "n": null,
+   "fuente": "REFERENCIA",
+   "nota": "Sin tarifa del distribuidor. Precio de referencia de la skill satec-products, no medido."
+  },
+  {
+   "tag": "SW-OT-01/02",
+   "modelo": "Switch industrial Hermes",
+   "marca": "NovaTech",
+   "cant": 2,
+   "usd": 3243,
+   "n": 22,
+   "fuente": "MEDIDO",
+   "nota": "costos_hardware.json línea PMU, n=22."
+  }
+ ],
+ "servicios": [
+  {
+   "nombre": "Diagnóstico SSCC",
+   "base": "Capacidades, brechas, datos, modelos y ruta de cierre",
+   "hh": 64.0,
+   "venta_uf": 76.8,
+   "fiable": "MEDIDO",
+   "metodo": "Anclado a Otros (n=102) × 1.0"
+  },
+  {
+   "nombre": "Protocolos de prueba",
+   "base": "Protocolos CPF, CSF, tensión, Qnight, AGC y ED",
+   "hh": 96.0,
+   "venta_uf": 115.2,
+   "fiable": "MEDIDO",
+   "metodo": "Anclado a Otros (n=102) × 1.5"
+  },
+  {
+   "nombre": "Integración AGC / SCADA / ED",
+   "base": "Configuración de señales y acompañamiento de pruebas",
+   "hh": 131.0,
+   "venta_uf": 144.1,
+   "fiable": "MEDIDO",
+   "metodo": "Anclado a SCADA (n=23) × 1.0"
+  },
+  {
+   "nombre": "Ensayos en terreno",
+   "base": "Registros de campo, bitácoras y evidencias",
+   "hh": 402.4,
+   "venta_uf": 402.4,
+   "fiable": "EXTRAÍDO (n bajo)",
+   "metodo": "Anclado a EDAG (n=12) × 0.75"
+  },
+  {
+   "nombre": "Informe SSCC",
+   "base": "Resultados, parámetros, curvas y conclusiones",
+   "hh": 64.0,
+   "venta_uf": 76.8,
+   "fiable": "MEDIDO",
+   "metodo": "Anclado a Otros (n=102) × 1.0"
+  },
+  {
+   "nombre": "Estudio SCR/XR y modelos",
+   "base": "Escenarios, modelos, sensibilidad y mínimo estable",
+   "hh": 0,
+   "venta_uf": 0,
+   "fiable": "FUERA",
+   "metodo": "Fuera de alcance — se cotiza aparte"
+  },
+  {
+   "nombre": "Matriz art. 3-8 e IBR",
+   "base": "Cumplimiento o exención con respaldo OEM",
+   "hh": 64.0,
+   "venta_uf": 76.8,
+   "fiable": "MEDIDO",
+   "metodo": "Anclado a Otros (n=102) × 1.0"
+  },
+  {
+   "nombre": "Soporte CEN — 2 ciclos",
+   "base": "Respuestas y versiones corregidas",
+   "hh": 64.0,
+   "venta_uf": 76.8,
+   "fiable": "MEDIDO",
+   "metodo": "Anclado a Otros (n=102) × 1.0"
+  }
+ ],
+ "entregables": [
+  {
+   "n": "1",
+   "entregable": "Diagnóstico de integración",
+   "aceptacion": "Aprobado por el Mandante",
+   "contenido": "Punto exacto donde se corta el enlace PMU→PDC, actores, contrato ENEA y plan de cierre.",
+   "frente": "Frente 1"
+  },
+  {
+   "n": "2",
+   "entregable": "Protocolos de prueba",
+   "aceptacion": "Aceptados para ejecución",
+   "contenido": "Control de tensión y ROCOF con criterios de aceptación y de aborto declarados antes de ensayar.",
+   "frente": "F2 · F3"
+  },
+  {
+   "n": "3",
+   "entregable": "Canal PMU → PDC operativo",
+   "aceptacion": "Fasores recibidos por el Coordinador",
+   "contenido": "Orion y Kronos configurados, evidencia de recepción en el PDC y en el Centro de Control.",
+   "frente": "Frente 1"
+  },
+  {
+   "n": "4",
+   "entregable": "Ensayos de Control de Tensión",
+   "aceptacion": "Sin observaciones del Coordinador",
+   "contenido": "Registros de campo, validación cruzada y respuesta punto por punto a las observaciones de sep-2026.",
+   "frente": "Frente 2"
+  },
+  {
+   "n": "5",
+   "entregable": "Expediente EDAG / ROCOF",
+   "aceptacion": "Aceptado por el Coordinador",
+   "contenido": "Inventario de funciones ROCOF efectivamente habilitadas y coordinación del PDCE Zona Norte.",
+   "frente": "Frente 3"
+  },
+  {
+   "n": "6",
+   "entregable": "Soporte al Coordinador",
+   "aceptacion": "Hasta el límite ofertado",
+   "contenido": "Dos ciclos de observaciones incluidos en el precio base, como piden las Bases.",
+   "frente": "Transversal"
+  }
+ ],
+ "riesgos": [
+  {
+   "riesgo": "El enlace ENEA depende de Movistar y Enor",
+   "impacto": "Alto",
+   "efecto": "Puede volver a mover el plazo",
+   "mitigacion": "El diagnóstico fija el responsable y la fecha por escrito antes de comprometer el canal."
+  },
+  {
+   "riesgo": "Perder otra vez al consultor de tensión",
+   "impacto": "Alto",
+   "efecto": "Repite la situación de oct-2026",
+   "mitigacion": "El equipo de tensión se asigna con nombre y respaldo desde la oferta, no se subcontrata a un tercero sin compromiso."
+  },
+  {
+   "riesgo": "Acceso a la red de protecciones",
+   "impacto": "Medio",
+   "efecto": "Bloquea el expediente ROCOF",
+   "mitigacion": "Se pide VPN y rango de direcciones en el kickoff: el inventario se hace desde oficina."
+  },
+  {
+   "riesgo": "Ventanas de ensayo vs generación",
+   "impacto": "Medio",
+   "efecto": "Afecta el plazo",
+   "mitigacion": "Ensayos nocturnos donde el servicio lo permita: no cuestan producción."
+  },
+  {
+   "riesgo": "PMU de Víctor Jara sin trámite propio",
+   "impacto": "Bajo",
+   "efecto": "Puede aparecer un gap no declarado",
+   "mitigacion": "Se verifica en el diagnóstico: en el corpus no hay carta de PMU a nombre de GR Chañar."
+  }
+ ],
+ "fuentes": [
+  "teardown_contourglobal_sscc.html rev.3 — 13.915 cartas CEN al 28-oct-2026",
+  "Cartas: DE02883-26, DE07291-26, DE05315-26, DE08679-26, DE01640-26, DE05352-26, DE06725-26",
+  "costos_hardware.json — BOMs reales sep-2026 (costo de partida)",
+  "cotizacion.json — cotizador CONECTA",
+  "Bases_Licitacion_SSCC_Santa_Isabel_Rev0 — usadas como FORMATO",
+  "skills satec-products, novatech-products, scada-tecnica-conecta"
+ ]
+}

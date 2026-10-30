@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1860" height="1120" viewBox="0 0 1860 1120" font-family="Helvetica, Arial, sans-serif">
+<rect width="1860" height="1120" fill="#FFFFFF"/>
+<text x="40" y="44" font-size="25" font-weight="bold" fill="#1F3864">Tres frentes, una causa: la última milla</text>
+<text x="40" y="72" font-size="14" fill="#64748B">ContourGlobal Chile · Quillagua I y II · Víctor Jara — lo que falta no es equipo</text>
+<text x="1820" y="44" font-size="13" text-anchor="end" fill="#64748B">CT-CG-SSCC-LIC-001 · Rev A</text>
+<rect x="40" y="108" width="1780" height="200" rx="10" fill="#F4F7FB" stroke="#C7D4E6" stroke-width="1.5"/>
+<rect x="40" y="108" width="8" height="200" rx="4" fill="#8A98AC"/>
+<text x="62" y="134" font-size="16" font-weight="bold" fill="#8A98AC">YA ESTÁ INSTALADO — no se vende</text>
+<text x="62" y="154" font-size="12" fill="#64748B">Inventariado de los planos y de las cartas. Se reutiliza.</text>
+<text x="1802" y="134" font-size="12" text-anchor="end" fill="#64748B" font-style="italic">Es donde está la mayor parte de la inversión del cliente</text>
+<rect x="40" y="340" width="1780" height="220" rx="10" fill="#F4F7FB" stroke="#C7D4E6" stroke-width="1.5"/>
+<rect x="40" y="340" width="8" height="220" rx="4" fill="#3FA9BE"/>
+<text x="62" y="366" font-size="16" font-weight="bold" fill="#3FA9BE">LO QUE FALTA — la última milla</text>
+<text x="62" y="386" font-size="12" fill="#64748B">Transporte, sincronismo y concentración, más el trabajo de CONECTA</text>
+<text x="1802" y="366" font-size="12" text-anchor="end" fill="#64748B" font-style="italic">Cerrar esto es lo que convierte un equipo instalado en un dato en el Coordinador</text>
+<rect x="40" y="592" width="1780" height="472" rx="10" fill="#F4F7FB" stroke="#C7D4E6" stroke-width="1.5"/>
+<rect x="40" y="592" width="8" height="472" rx="4" fill="#B8860B"/>
+<text x="62" y="618" font-size="16" font-weight="bold" fill="#B8860B">RESULTADO — SSCC que se cobran sin condición</text>
+<text x="62" y="638" font-size="12" fill="#64748B">De «No Verificable» a evaluable</text>
+<text x="1802" y="618" font-size="12" text-anchor="end" fill="#64748B" font-style="italic">Cada frente cerrado con su evidencia</text>
+<line x1="280" y1="290" x2="280" y2="400" stroke="#2E5C9A" stroke-width="2" marker-end="url(#f)"/>
+<text x="286.0" y="339.0" font-size="11" fill="#2E5C9A">C37.118.2</text>
+<line x1="700" y1="290" x2="470" y2="400" stroke="#2E5C9A" stroke-width="2" marker-end="url(#f)"/>
+<text x="591.0" y="339.0" font-size="11" fill="#2E5C9A">protocolo</text>
+<line x1="1180" y1="290" x2="1180" y2="400" stroke="#B8860B" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#f)"/>
+<text x="1186.0" y="339.0" font-size="11" fill="#B8860B">consulta</text>
+<line x1="1600" y1="290" x2="900" y2="400" stroke="#3FA9BE" stroke-width="2" marker-end="url(#f)"/>
+<line x1="555" y1="340" x2="780" y2="400" stroke="#3FA9BE" stroke-width="2" marker-end="url(#f)"/>
+<text x="673.5" y="364.0" font-size="11" fill="#3FA9BE">PTP</text>
+<line x1="300" y1="555" x2="1150" y2="555" stroke="#2E5C9A" stroke-width="2" marker-end="url(#f)"/>
+<text x="731.0" y="549.0" font-size="11" fill="#2E5C9A">DNP3 / IEC 104</text>
+<line x1="1450" y1="465" x2="1480" y2="465" stroke="#2E5C9A" stroke-width="2" marker-end="url(#f)"/>
+<text x="1471.0" y="459.0" font-size="11" fill="#2E5C9A">?</text>
+<line x1="200" y1="530" x2="200" y2="660" stroke="#2E5C9A" stroke-width="2" marker-end="url(#f)"/>
+<text x="206.0" y="589.0" font-size="11" fill="#2E5C9A">cierra</text>
+<line x1="1560" y1="530" x2="900" y2="660" stroke="#2E5C9A" stroke-width="2" marker-end="url(#f)"/>
+<text x="1236.0" y="589.0" font-size="11" fill="#2E5C9A">rehace</text>
+<line x1="1640" y1="530" x2="1560" y2="660" stroke="#2E5C9A" stroke-width="2" marker-end="url(#f)"/>
+<text x="1606.0" y="589.0" font-size="11" fill="#2E5C9A">verifica</text>
+<line x1="280" y1="860" x2="280" y2="920" stroke="#2E5C9A" stroke-width="2" marker-end="url(#f)"/>
+<line x1="900" y1="860" x2="1450" y2="920" stroke="#2E5C9A" stroke-width="2" marker-end="url(#f)"/>
+<line x1="1400" y1="860" x2="1560" y2="920" stroke="#2E5C9A" stroke-width="2" marker-end="url(#f)"/>
+<rect x="80" y="172" width="400" height="118" rx="8" fill="#FBFCFE" stroke="#8A98AC" stroke-width="1.8" stroke-dasharray="5 4"/>
+<text x="96" y="198" font-size="12" font-weight="bold" fill="#6B7280">PMU existente</text>
+<text x="96" y="222" font-size="13.5" fill="#111827">4 puntos de monitoreo</text>
+<text x="96" y="244" font-size="11.5" fill="#64748B">En terreno desde mar-2026 (DE02883-26)</text>
+<rect x="510" y="172" width="500" height="118" rx="8" fill="#FBFCFE" stroke="#8A98AC" stroke-width="1.8" stroke-dasharray="5 4"/>
+<text x="526" y="198" font-size="12" font-weight="bold" fill="#6B7280">Medición de facturación</text>
+<text x="526" y="222" font-size="13.5" fill="#111827">ION 8650 · SEL 735 · SICAM P855</text>
+<text x="526" y="244" font-size="11.5" fill="#64748B">SICAM 7KG95D1: interno, sin envío al CEN</text>
+<rect x="1040" y="172" width="360" height="118" rx="8" fill="#FBFCFE" stroke="#8A98AC" stroke-width="1.8" stroke-dasharray="5 4"/>
+<text x="1056" y="198" font-size="12" font-weight="bold" fill="#6B7280">Centro de Control</text>
+<text x="1056" y="222" font-size="13.5" fill="#111827">ENORCHILE S.A.</text>
+<text x="1056" y="244" font-size="11.5" fill="#64748B">El otro extremo del enlace</text>
+<rect x="1430" y="172" width="350" height="118" rx="8" fill="#FBFCFE" stroke="#8A98AC" stroke-width="1.8" stroke-dasharray="5 4"/>
+<text x="1446" y="198" font-size="12" font-weight="bold" fill="#6B7280">PPC y RTU/SCADA</text>
+<text x="1446" y="222" font-size="13.5" fill="#111827">Declarados en Víctor Jara</text>
+<text x="1446" y="244" font-size="11.5" fill="#64748B">No se reemplazan</text>
+<rect x="80" y="400" width="470" height="130" rx="8" fill="#FFFFFF" stroke="#2E5C9A" stroke-width="1.8"/>
+<text x="96" y="426" font-size="12" font-weight="bold" fill="#1F3864">RTU-PDC-01A/B</text>
+<text x="96" y="450" font-size="13.5" fill="#111827">NovaTech Orion LX+ · redundante</text>
+<text x="96" y="472" font-size="11.5" fill="#64748B">Pasarela al PDC · DNP3 / IEC 104</text>
+<rect x="580" y="400" width="440" height="130" rx="8" fill="#FFFFFF" stroke="#2E5C9A" stroke-width="1.8"/>
+<text x="596" y="426" font-size="12" font-weight="bold" fill="#1F3864">GPS-01/02</text>
+<text x="596" y="450" font-size="13.5" fill="#111827">NovaTech Kronos 3R · 60 ns</text>
+<text x="596" y="472" font-size="11.5" fill="#64748B">PTP IEEE 1588 + IRIG-B</text>
+<rect x="1050" y="400" width="400" height="130" rx="8" fill="#FFFFFF" stroke="#2E5C9A" stroke-width="1.8"/>
+<text x="1066" y="426" font-size="12" font-weight="bold" fill="#1F3864">PDC-01</text>
+<text x="1066" y="450" font-size="13.5" fill="#111827">Concentrador C37.118.2</text>
+<text x="1066" y="472" font-size="11.5" fill="#64748B">Abierto: el cliente puede cambiarlo</text>
+<rect x="1480" y="400" width="300" height="130" rx="8" fill="#FFFFFF" stroke="#2E5C9A" stroke-width="1.8"/>
+<text x="1496" y="426" font-size="12" font-weight="bold" fill="#1F3864">VER-01</text>
+<text x="1496" y="450" font-size="13.5" fill="#111827">CONECTA</text>
+<text x="1496" y="472" font-size="11.5" fill="#64748B">Integración y verificación</text>
+<rect x="80" y="660" width="540" height="200" rx="8" fill="#FFFFFF" stroke="#2E5C9A" stroke-width="1.8"/>
+<text x="96" y="686" font-size="12" font-weight="bold" fill="#1F3864">FRENTE 1 · PMU → PDC</text>
+<text x="96" y="710" font-size="13.5" fill="#111827">Canal operativo y fasores en el Coordinador</text>
+<text x="96" y="732" font-size="11.5" fill="#64748B">Reprogramado dic-2026 · DE07291-26</text>
+<rect x="660" y="660" width="540" height="200" rx="8" fill="#FFFFFF" stroke="#2E5C9A" stroke-width="1.8"/>
+<text x="676" y="686" font-size="12" font-weight="bold" fill="#1F3864">FRENTE 2 · Control de Tensión</text>
+<text x="676" y="710" font-size="13.5" fill="#111827">Informe sin observaciones</text>
+<text x="676" y="732" font-size="11.5" fill="#64748B">Observaciones 23-sep · DE08679-26</text>
+<rect x="1240" y="660" width="540" height="200" rx="8" fill="#FFFFFF" stroke="#2E5C9A" stroke-width="1.8"/>
+<text x="1256" y="686" font-size="12" font-weight="bold" fill="#1F3864">FRENTE 3 · EDAG / ROCOF</text>
+<text x="1256" y="710" font-size="13.5" fill="#111827">Expediente aceptado</text>
+<text x="1256" y="732" font-size="11.5" fill="#64748B">Reprogramado nov-dic · PDCE Zona Norte</text>
+<rect x="80" y="920" width="540" height="118" rx="8" fill="#FFFFFF" stroke="#2E5C9A" stroke-width="1.8"/>
+<text x="96" y="946" font-size="12" font-weight="bold" fill="#1F3864">SSCC-CPF / CTF</text>
+<text x="96" y="970" font-size="13.5" fill="#111827">Medible, no «No Verificable»</text>
+<text x="96" y="992" font-size="11.5" fill="#64748B">El Coordinador puede evaluar el desempeño</text>
+<rect x="660" y="920" width="540" height="118" rx="8" fill="#FFFFFF" stroke="#2E5C9A" stroke-width="1.8"/>
+<text x="676" y="946" font-size="12" font-weight="bold" fill="#1F3864">SSCC-CSF + AGC</text>
+<text x="676" y="970" font-size="13.5" fill="#111827">Sostiene el 99,95 % de disponibilidad</text>
+<text x="676" y="992" font-size="11.5" fill="#64748B">Certificado con vencimiento</text>
+<rect x="1240" y="920" width="540" height="118" rx="8" fill="#FFFFFF" stroke="#2E5C9A" stroke-width="1.8"/>
+<text x="1256" y="946" font-size="12" font-weight="bold" fill="#1F3864">Control de Tensión + EDAG</text>
+<text x="1256" y="970" font-size="13.5" fill="#111827">Sin observaciones ni plazos vencidos</text>
+<text x="1256" y="992" font-size="11.5" fill="#64748B">El frente queda cerrado, no reprogramado</text>
+<defs><marker id="f" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#2E5C9A"/></marker></defs>
+<text x="40" y="1090" font-size="11" fill="#64748B">Gris punteado = ya instalado en terreno, no se cotiza. Azul = lo que se implementa. El PDC no es de SATEC.</text>
+</svg>

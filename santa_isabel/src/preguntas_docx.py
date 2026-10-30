@@ -437,7 +437,8 @@ def pie_de_tabla(doc, numero, texto):
     return p
 
 
-def tabla_datos(doc, encabezados, filas, anchos, mono_cols=(), centro_cols=()):
+def tabla_datos(doc, encabezados, filas, anchos, mono_cols=(), centro_cols=(),
+                entera_en_una_pagina=False):
     tabla = doc.add_table(rows=len(filas) + 1, cols=len(encabezados))
     tabla.style = "Table Grid"
     sin_bordes(tabla)
@@ -473,6 +474,15 @@ def tabla_datos(doc, encabezados, filas, anchos, mono_cols=(), centro_cols=()):
             lados["bottom"] = ({"sz": SZ_GRUESO, "color": H_AZUL} if j == ultima - 1
                                else {"val": "none"})
             borde_celda(c, **lados)
+
+    # Una tabla de 8 filas que se parte deja 2 huérfanas en la página siguiente,
+    # que es peor que moverla entera. keepNext en todas las filas menos la última
+    # mantiene el bloque unido.
+    if entera_en_una_pagina:
+        for r in tabla.rows[:-1]:
+            for c in r.cells:
+                for p in c.paragraphs:
+                    p.paragraph_format.keep_with_next = True
     return tabla
 
 
