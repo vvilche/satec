@@ -5,11 +5,11 @@ SRC = src
 VER = verify
 OUT = out
 
-.PHONY: all build verify clean hh matriz cotizacion ingenieria abrir
+.PHONY: all build verify clean hh matriz cotizacion ingenieria rfi sscc abrir
 
 all: build verify        ## construye y verifica
 
-build: hh matriz cotizacion ingenieria preguntas rfi
+build: hh matriz cotizacion ingenieria preguntas rfi sscc
 
 hh:                              ## crudo de los BOMs → data/hh_fases_crudo.json
 	$(PY) $(SRC)/extraer_hh_fases.py 5223 5217 5209 5221 5194 5222
@@ -24,6 +24,13 @@ cotizacion:
 rfi:
 	$(PY) $(SRC)/rfi.py
 	$(PY) $(SRC)/rfi_docx.py
+
+sscc:                            ## academia + catalogo LEGO + arquitectura de servicio
+	$(PY) $(SRC)/analisis_sscc.py
+	$(PY) $(SRC)/lego.py
+	$(PY) $(SRC)/academia.py
+	$(PY) $(SRC)/servicio_svg.py
+	$(PY) $(SRC)/academia_docx.py
 
 preguntas:
 	$(PY) $(SRC)/preguntas.py
@@ -47,6 +54,8 @@ verify:
 	$(PY) $(VER)/preguntas_cliente.py
 	$(PY) $(VER)/preguntas_docx.py
 	$(PY) $(VER)/rfi.py
+	$(PY) $(VER)/lego_academia.py
+	$(PY) $(VER)/academia_docx.py
 
 abrir:
 	open -a "Google Chrome" "$(CURDIR)/$(OUT)/matriz.html"
@@ -56,6 +65,7 @@ abrir:
 	open -a "Google Chrome" "$(CURDIR)/$(OUT)/preguntas_cliente.html"
 	open -a "LibreOffice" "$(CURDIR)/$(OUT)/preguntas_cliente.docx"
 	open -a "LibreOffice" "$(CURDIR)/$(OUT)/RFI_SSCC_CONECTA.docx"
+	open -a "LibreOffice" "$(CURDIR)/$(OUT)/Academia_y_Catalogo_SSCC.docx"
 
 clean:
 	rm -f $(OUT)/*.html

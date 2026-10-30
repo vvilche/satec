@@ -1,0 +1,1258 @@
+{
+ "fuente": "cartas_cen_full_20261029.json",
+ "universo_total": 13915,
+ "universo_sscc": 2619,
+ "empresas": 206,
+ "criterio": "una carta puede tocar varios servicios; los conteos no suman el total",
+ "servicios": [
+  {
+   "clave": "tension",
+   "nombre": "Control de Tensión y potencia reactiva",
+   "cartas": 462,
+   "empresas": 105,
+   "por_anio": {
+    "2025": 186,
+    "2026": 276
+   },
+   "muestra": [
+    {
+     "correlativo": "DE07286-26",
+     "fecha": "28/08/2026",
+     "empresa": "Atacama Solar SpA",
+     "materia": "Informa sobre Proceso de Verificación de Control de Tensión de instalaciones asociadas a la instrucción de Control Dinámico de Tensión (CDT)"
+    },
+    {
+     "correlativo": "DE07267-26",
+     "fecha": "27/08/2026",
+     "empresa": "Enel Green Power Chile S.A.",
+     "materia": "Solicita corrección del modo de control aplicable al Servicio Complementario (SC) de Control de Tensión de la componente de almacenamiento de la Central Renovable con Cap"
+    },
+    {
+     "correlativo": "DE07226-26",
+     "fecha": "26/08/2026",
+     "empresa": "Chungungo S.A.",
+     "materia": "Respuesta a carta DE05418-26 – Aclaración de plazos y estado de la Verificación de Control de Tensión (CT), PFV Quilapilún."
+    },
+    {
+     "correlativo": "DE07225-26",
+     "fecha": "26/08/2026",
+     "empresa": "Parque Solar Fotovoltaico Sol del Desierto SpA",
+     "materia": "Respuesta a carta DE05418-26 – Envío de Informe de Verificación de Control de Tensión (CT), PFV Sol del Desierto."
+    },
+    {
+     "correlativo": "DE07223-26",
+     "fecha": "26/08/2026",
+     "empresa": "Engie Energía Chile S.A.",
+     "materia": "Responde a carta DE05418-26: “Incumplimiento asociado al Proceso de Verificación de Control de Tensión de instalaciones asociadas a la instrucción de Control Dinámico de "
+    },
+    {
+     "correlativo": "DE07203-26",
+     "fecha": "26/08/2026",
+     "empresa": "Cóndor Energía SpA",
+     "materia": "Informe Técnico de Verificación de Prestación de Servicios Complementarios, PE Cerro Tigre – Control de Tensión."
+    },
+    {
+     "correlativo": "DE05706-26",
+     "fecha": "26/08/2026",
+     "empresa": "Atlas Energía Dos SpA",
+     "materia": "Observaciones al Informe Técnico de Verificación de Servicio Complementario de Control de Tensión (CT) de la central CRCA PFV Estepa Solar. Responde a Ingreso DE06784-26."
+    },
+    {
+     "correlativo": "DE07150-26",
+     "fecha": "24/08/2026",
+     "empresa": "Transelec S.A.",
+     "materia": "Presentación Procedimiento de ensayos SSCC y Pruebas de validación de modelo dinámico (VMD) del equipo de compensación de S/E Lagunas, para verificación de Servicios comp"
+    }
+   ]
+  },
+  {
+   "clave": "ctf",
+   "nombre": "Control Terciario de Frecuencia (CTF)",
+   "cartas": 287,
+   "empresas": 84,
+   "por_anio": {
+    "2025": 130,
+    "2026": 157
+   },
+   "muestra": [
+    {
+     "correlativo": "DE07277-26",
+     "fecha": "27/08/2026",
+     "empresa": "Enel Green Power Chile S.A.",
+     "materia": "ENVÍO DE INFORMES DE ENSAYOS DE VERIFICACIÓN DE SERVICIOS COMPLEMENTARIOS CT Y CTF, PARQUE FOTOVOLTACO GUANCHOI."
+    },
+    {
+     "correlativo": "DE07247-26",
+     "fecha": "27/08/2026",
+     "empresa": "Cóndor Energía SpA",
+     "materia": "Informe Técnico de Verificación de Prestación de Servicios Complementarios, PE Cerro Tigre – Control Terciario de Frecuencia."
+    },
+    {
+     "correlativo": "DE07107-26",
+     "fecha": "21/08/2026",
+     "empresa": "Andes Generación SpA",
+     "materia": "Envío de procedimientos para ensayos correspondientes a las verificaciones de SS.CC. de Control de Tensión (CT) y de Control Terciario de Frecuencia (CTF)."
+    },
+    {
+     "correlativo": "DE07036-26",
+     "fecha": "19/08/2026",
+     "empresa": "Tamarugal Solar SpA",
+     "materia": "Informe de Verificación de Servicios Complementarios (CTF y CT) NUP 4848 BESS Estela Solar"
+    },
+    {
+     "correlativo": "DE07035-26",
+     "fecha": "19/08/2026",
+     "empresa": "Tamarugal Solar SpA",
+     "materia": "Informe de Verificación de Servicios Complementarios (CTF y CT) NUP 2977 PFV Estela Solar"
+    },
+    {
+     "correlativo": "DE07033-26",
+     "fecha": "19/08/2026",
+     "empresa": "Innovación Energía S.A.",
+     "materia": "Solicitud de revisión de Informes de Verificación de Prestación de Servicios Complementarios (CPF, CTF, CT) - NUP 4020."
+    },
+    {
+     "correlativo": "DE06998-26",
+     "fecha": "18/08/2026",
+     "empresa": "Tamarugal Solar SpA",
+     "materia": "Informe de Verificación de SSCC (CTF y CT) NUP 4848 BESS Estela Solar"
+    },
+    {
+     "correlativo": "DE06992-26",
+     "fecha": "18/08/2026",
+     "empresa": "Tamarugal Solar SpA",
+     "materia": "Informe de SSCC (CTF y CT) NUP 2977 PF Estela Solar"
+    }
+   ]
+  },
+  {
+   "clave": "cpf",
+   "nombre": "Control Primario de Frecuencia (CPF)",
+   "cartas": 264,
+   "empresas": 75,
+   "por_anio": {
+    "2025": 127,
+    "2026": 137
+   },
+   "muestra": [
+    {
+     "correlativo": "DE07043-26",
+     "fecha": "20/08/2026",
+     "empresa": "Engie Energía Chile S.A.",
+     "materia": "Envía Informe de CPF del Proyecto Reconversión a Gas IEM NUP 5706"
+    },
+    {
+     "correlativo": "DE07033-26",
+     "fecha": "19/08/2026",
+     "empresa": "Innovación Energía S.A.",
+     "materia": "Solicitud de revisión de Informes de Verificación de Prestación de Servicios Complementarios (CPF, CTF, CT) - NUP 4020."
+    },
+    {
+     "correlativo": "DE07022-26",
+     "fecha": "19/08/2026",
+     "empresa": "Energía Eólica Mesamávida SpA",
+     "materia": "Envío de informes de verificación de Control Primario de Frecuencia y Control de Tensión"
+    },
+    {
+     "correlativo": "DE06932-26",
+     "fecha": "14/08/2026",
+     "empresa": "Tamarugal Solar SpA",
+     "materia": "Informe de CPF – Verificación de Servicios Complementarios NUP 4848 PF Estela Solar"
+    },
+    {
+     "correlativo": "DE06930-26",
+     "fecha": "14/08/2026",
+     "empresa": "Tamarugal Solar SpA",
+     "materia": "Informe de CPF – Verificación de Servicios Complementarios NUP 2977 PF Estela Solar"
+    },
+    {
+     "correlativo": "DE05352-26",
+     "fecha": "12/08/2026",
+     "empresa": "Parque Fotovoltaico Nuevo Quillagua SpA",
+     "materia": "Resultado del Proceso de Verificación de Servicios Complementarios (SSCC) de Control Primario de Frecuencia y Control Terciario de Frecuencia de la Central Renovable con "
+    },
+    {
+     "correlativo": "DE06840-26",
+     "fecha": "11/08/2026",
+     "empresa": "Engie Energía Chile S.A.",
+     "materia": "Envía Informe de verificación SSCC de CPF del Proyecto PV+BESS Libélula NUP 1966"
+    },
+    {
+     "correlativo": "DE06796-26",
+     "fecha": "10/08/2026",
+     "empresa": "Engie Energía Chile S.A.",
+     "materia": "Envío de informes de pruebas de verificación de SSCC: CPF, CTF y CT, del Proyecto NUP 4877 BESS Lile."
+    }
+   ]
+  },
+  {
+   "clave": "csf",
+   "nombre": "Control Secundario de Frecuencia (CSF/AGC)",
+   "cartas": 134,
+   "empresas": 55,
+   "por_anio": {
+    "2025": 46,
+    "2026": 88
+   },
+   "muestra": [
+    {
+     "correlativo": "DE05683-26",
+     "fecha": "25/08/2026",
+     "empresa": "SonnediCoEnergy Chile SpA",
+     "materia": "Resultado del Proceso de Verificación de Control Secundario de Frecuencia e integración al Despacho Económico de la central PFV Meseta de los Andes."
+    },
+    {
+     "correlativo": "DE07166-26",
+     "fecha": "25/08/2026",
+     "empresa": "Atlas Energía Dos SpA",
+     "materia": "Solicitud de resultados verificación CSF del proyecto BESS Estepa II (NUP 5481)"
+    },
+    {
+     "correlativo": "DE07011-26",
+     "fecha": "19/08/2026",
+     "empresa": "Innovación Energía S.A.",
+     "materia": "Respuesta a Observaciones Informe de Análisis de Control Secundario de Frecuencia (CSF) de Central TER Teno Gas. COR-GO-DCO-SSCC-TER Teno Gas"
+    },
+    {
+     "correlativo": "DE06843-26",
+     "fecha": "12/08/2026",
+     "empresa": "COPEC Renovables SpA",
+     "materia": "Proceso de Verificación del Servicio Complementario (SC) de Control Secundario de Frecuencia (CSF-AGC) e incorporación a la herramienta de despacho económico (ED)"
+    },
+    {
+     "correlativo": "DE06815-26",
+     "fecha": "11/08/2026",
+     "empresa": "Fotovoltaica Norte Grande 5 SpA",
+     "materia": "Incumplimiento de plazos de Verificación del Servicio Complementario de Control Secundario de Frecuencia y de envío de información requerida."
+    },
+    {
+     "correlativo": "DE06793-26",
+     "fecha": "07/08/2026",
+     "empresa": "Generación Solar SpA",
+     "materia": "Circunstancias asociadas al proceso de Verificación de SSCC-CSF"
+    },
+    {
+     "correlativo": "DE06782-26",
+     "fecha": "07/08/2026",
+     "empresa": "OPDENERGY Generación SpA",
+     "materia": "Respuesta a carta DE 05186-26 \"Incumplimiento de plazos de Verificación del Servicio Complementario de Control Secundario de Frecuencia y de envío de información requerid"
+    },
+    {
+     "correlativo": "DE06777-26",
+     "fecha": "07/08/2026",
+     "empresa": "TSGF SpA",
+     "materia": "Proceso de Verificación del Servicio Complementario de Control Secundario de Frecuencia (CSF-AGC) e incorporación a la herramienta de Despacho Económico (ED), Central FV "
+    }
+   ]
+  },
+  {
+   "clave": "edag",
+   "nombre": "EDAG / ROCOF / deslastre",
+   "cartas": 51,
+   "empresas": 26,
+   "por_anio": {
+    "2025": 35,
+    "2026": 16
+   },
+   "muestra": [
+    {
+     "correlativo": "DE07056-26",
+     "fecha": "19/08/2026",
+     "empresa": "Vientos de Renaico SpA",
+     "materia": "Consultas sobre proceso de licitación EDAG para PE La Flor - Vientos de Renaico"
+    },
+    {
+     "correlativo": "DE05061-26",
+     "fecha": "28/05/2026",
+     "empresa": "Generación Solar SpA",
+     "materia": "Estado de implementación de EDAG y PMU"
+    },
+    {
+     "correlativo": "DE05060-26",
+     "fecha": "28/05/2026",
+     "empresa": "Planta Solar San Pedro III SpA",
+     "materia": "Estado de implementación de EDAG y PMU"
+    },
+    {
+     "correlativo": "DE05059-26",
+     "fecha": "28/05/2026",
+     "empresa": "Planta Solar San Pedro III SpA",
+     "materia": "Estado de implementación de EDAG y PMU"
+    },
+    {
+     "correlativo": "DE04680-26",
+     "fecha": "14/05/2026",
+     "empresa": "Acciona Energía Chile Holdings S.A.",
+     "materia": "Actualiza información referente a la integración de las centrales eólicas San Gabriel y Tolpán Sur al EDAG por Contingencia Específica de la Zona Centro Sur."
+    },
+    {
+     "correlativo": "DE04679-26",
+     "fecha": "14/05/2026",
+     "empresa": "Acciona Energía Chile Holdings S.A.",
+     "materia": "Actualiza información referente a la integración de las centrales fotovoltaicas Usya, Almeyda y Malgarida al EDAG por Contingencia Específica de la Zona Norte."
+    },
+    {
+     "correlativo": "DE04574-26",
+     "fecha": "11/05/2026",
+     "empresa": "Engie Energía Chile S.A.",
+     "materia": "Declara costos adicionales por modificaciones en la lógica del Controlador Central del EDAG Zona Norte por envío de disparos a celdas de media tensión de los controladore"
+    },
+    {
+     "correlativo": "DE02612-26",
+     "fecha": "13/03/2026",
+     "empresa": "Acciona Energía Chile Holdings S.A.",
+     "materia": "Actualiza información referente a la integración de las centrales eólicas San Gabriel y Tolpán Sur al EDAG por Contingencia Específica de la Zona Centro Sur"
+    }
+   ]
+  },
+  {
+   "clave": "comunicaciones",
+   "nombre": "Comunicaciones y enlaces (SITR/SLRP)",
+   "cartas": 35,
+   "empresas": 14,
+   "por_anio": {
+    "2025": 12,
+    "2026": 23
+   },
+   "muestra": [
+    {
+     "correlativo": "DE06972-26",
+     "fecha": "18/08/2026",
+     "empresa": "Acciona Energía Chile Holdings S.A.",
+     "materia": "Solicita atención a las comunicaciones ACC.ECH.089-26 y ACC.ECH.090-26."
+    },
+    {
+     "correlativo": "DE06190-26",
+     "fecha": "15/07/2026",
+     "empresa": "Statkraft Eolico S.A.",
+     "materia": "NUP 5697 BESS Cardonal – Comunicación de terna de Expertos Técnicos para la verificación de servicios complementarios."
+    },
+    {
+     "correlativo": "DE05848-26",
+     "fecha": "26/06/2026",
+     "empresa": "Alfa Transmisora de Energía S.A.",
+     "materia": "Comunicación de nuevas fechas de ejecución de ensayos de Verificación SSCC – Equipos de Vinculación SE Mulchén."
+    },
+    {
+     "correlativo": "DE05847-26",
+     "fecha": "26/06/2026",
+     "empresa": "Diego de Almagro Transmisora de Energía S.A.",
+     "materia": "Comunicación de nuevas fechas de ejecución de ensayos de Verificación SSCC – Equipos de Vinculación SE Illapa."
+    },
+    {
+     "correlativo": "DE05696-26",
+     "fecha": "19/06/2026",
+     "empresa": "Enel Green Power Chile S.A.",
+     "materia": "RESPUESTA CARTA DE04102-26: CUMPLIMIENTO DE EXIGENCIAS NORMATIVAS DE LAS SEÑALES SITR PARA LA PRESTACIÓN DE SSCC DE ENEL GENERACIÓN CHILE S.A. Y ENEL GREEN POWER S.A."
+    },
+    {
+     "correlativo": "DE05695-26",
+     "fecha": "19/06/2026",
+     "empresa": "Enel Generación Chile S.A.",
+     "materia": "RESPUESTA CARTA DE04102-26: CUMPLIMIENTO DE EXIGENCIAS NORMATIVAS DE LAS SEÑALES SITR PARA LA PRESTACIÓN DE SSCC DE ENEL GENERACIÓN CHILE S.A. Y ENEL GREEN POWER S.A."
+    },
+    {
+     "correlativo": "DE04102-26",
+     "fecha": "15/06/2026",
+     "empresa": "Enel Generación Chile S.A.",
+     "materia": "Cumplimiento de exigencias normativas de las señales SITR para la prestación de SSCC de Enel Generación Chile S.A. y Enel Green Power S.A."
+    },
+    {
+     "correlativo": "DE05213-26",
+     "fecha": "03/06/2026",
+     "empresa": "Alfa Transmisora de Energía S.A.",
+     "materia": "Responde a carta DE07730-25. Comunicación de ejecución de ensayos de Verificación SSCC – Equipos de Vinculación de S/E Candelaria."
+    }
+   ]
+  },
+  {
+   "clave": "ibr",
+   "nombre": "Anexo Técnico IBR / art. 7-5",
+   "cartas": 25,
+   "empresas": 22,
+   "por_anio": {
+    "2026": 25
+   },
+   "muestra": [
+    {
+     "correlativo": "DE05770-26",
+     "fecha": "23/06/2026",
+     "empresa": "Aela Generación S.A.",
+     "materia": "Responde carta DE03648-26 Aplicación del Art. 7-5 Anexo Técnico de Exigencias Mínimas de Instalaciones Basadas en Convertidores que se conectan al Sistema Eléctrico Nacio"
+    },
+    {
+     "correlativo": "DE05747-26",
+     "fecha": "23/06/2026",
+     "empresa": "Atlas Energía Dos SpA",
+     "materia": "Respuesta aplicación Art. 7-5 AT IBR"
+    },
+    {
+     "correlativo": "DE05748-26",
+     "fecha": "23/06/2026",
+     "empresa": "Atlas Energía Dos SpA",
+     "materia": "Respuesta aplicación Art. 7-5 AT IBR"
+    },
+    {
+     "correlativo": "OP01511-26",
+     "fecha": "22/06/2026",
+     "empresa": "Estepa Solar SpA",
+     "materia": "Respuesta aplicación Art. 7-5 AT IBR"
+    },
+    {
+     "correlativo": "OP01510-26",
+     "fecha": "22/06/2026",
+     "empresa": "Fotovoltaica Tarapacá SpA",
+     "materia": "Respuesta a carta DE 03648 26, relativa a la aplicación del Artículo 7-5 del Anexo Técnico de Exigencias Mínimas de Instalaciones Basadas en Convertidores que se conectan"
+    },
+    {
+     "correlativo": "DE05719-26",
+     "fecha": "22/06/2026",
+     "empresa": "GR Lenga SpA",
+     "materia": "Respuesta aplicación Art. 7-5 AT IBR"
+    },
+    {
+     "correlativo": "OP01508-26",
+     "fecha": "22/06/2026",
+     "empresa": "GR Pacama SpA",
+     "materia": "Respuesta aplicación Art. 7-5 AT IBR. Remisión de cronograma de trabajo."
+    },
+    {
+     "correlativo": "OP01507-26",
+     "fecha": "22/06/2026",
+     "empresa": "GR Rapanui SPA",
+     "materia": "Respuesta aplicación Art. 7-5 AT IBR. Remisión de cronograma de trabajo."
+    }
+   ]
+  },
+  {
+   "clave": "pmu",
+   "nombre": "PMU y medición fasorial",
+   "cartas": 3,
+   "empresas": 2,
+   "por_anio": {
+    "2026": 3
+   },
+   "muestra": [
+    {
+     "correlativo": "DE05061-26",
+     "fecha": "28/05/2026",
+     "empresa": "Generación Solar SpA",
+     "materia": "Estado de implementación de EDAG y PMU"
+    },
+    {
+     "correlativo": "DE05060-26",
+     "fecha": "28/05/2026",
+     "empresa": "Planta Solar San Pedro III SpA",
+     "materia": "Estado de implementación de EDAG y PMU"
+    },
+    {
+     "correlativo": "DE05059-26",
+     "fecha": "28/05/2026",
+     "empresa": "Planta Solar San Pedro III SpA",
+     "materia": "Estado de implementación de EDAG y PMU"
+    }
+   ]
+  },
+  {
+   "clave": "modelos",
+   "nombre": "Modelos de simulación (RMS/EMT)",
+   "cartas": 2,
+   "empresas": 2,
+   "por_anio": {
+    "2026": 2
+   },
+   "muestra": [
+    {
+     "correlativo": "DE07150-26",
+     "fecha": "24/08/2026",
+     "empresa": "Transelec S.A.",
+     "materia": "Presentación Procedimiento de ensayos SSCC y Pruebas de validación de modelo dinámico (VMD) del equipo de compensación de S/E Lagunas, para verificación de Servicios comp"
+    },
+    {
+     "correlativo": "DE07331-26",
+     "fecha": "29/08/2026",
+     "empresa": "Sol de los Andes SpA",
+     "materia": "Entrega de Informes de Verificación de Modelo... Ver más × Referencias Entrega de Informes de Verificación de Modelo Dinámico (VMD), Parámetros de Partida y Detención (PP"
+    }
+   ]
+  },
+  {
+   "clave": "art38",
+   "nombre": "Artículo 3-8 NTSyCS",
+   "cartas": 0,
+   "empresas": 0,
+   "por_anio": {},
+   "muestra": []
+  },
+  {
+   "clave": "scr",
+   "nombre": "SCR / X_R y estabilidad",
+   "cartas": 0,
+   "empresas": 0,
+   "por_anio": {},
+   "muestra": []
+  },
+  {
+   "clave": "medicion",
+   "nombre": "Medición y puntos de medida",
+   "cartas": 0,
+   "empresas": 0,
+   "por_anio": {},
+   "muestra": []
+  }
+ ],
+ "procesos": [
+  {
+   "clave": "verificacion",
+   "nombre": "Proceso de verificación",
+   "cartas": 2037,
+   "empresas": 171,
+   "por_anio": {
+    "2025": 1029,
+    "2026": 1008
+   },
+   "muestra": [
+    {
+     "correlativo": "DE07286-26",
+     "fecha": "28/08/2026",
+     "empresa": "Atacama Solar SpA",
+     "materia": "Informa sobre Proceso de Verificación de Control de Tensión de instalaciones asociadas a la instrucción de Control Dinámico de Tensión (CDT)"
+    },
+    {
+     "correlativo": "DE07285-26",
+     "fecha": "27/08/2026",
+     "empresa": "Ibereólica Cabo Leones II S.A.",
+     "materia": "Informes de Verificación de SSCC del PFV San Pedro"
+    },
+    {
+     "correlativo": "DE05739-26",
+     "fecha": "27/08/2026",
+     "empresa": "Ra Solar SpA",
+     "materia": "Observaciones a los Protocolos de Verificación de Servicios Complementarios del proyecto NUP 421 PFV Alcones."
+    },
+    {
+     "correlativo": "DE07277-26",
+     "fecha": "27/08/2026",
+     "empresa": "Enel Green Power Chile S.A.",
+     "materia": "ENVÍO DE INFORMES DE ENSAYOS DE VERIFICACIÓN DE SERVICIOS COMPLEMENTARIOS CT Y CTF, PARQUE FOTOVOLTACO GUANCHOI."
+    },
+    {
+     "correlativo": "DE07267-26",
+     "fecha": "27/08/2026",
+     "empresa": "Enel Green Power Chile S.A.",
+     "materia": "Solicita corrección del modo de control aplicable al Servicio Complementario (SC) de Control de Tensión de la componente de almacenamiento de la Central Renovable con Cap"
+    },
+    {
+     "correlativo": "DE07247-26",
+     "fecha": "27/08/2026",
+     "empresa": "Cóndor Energía SpA",
+     "materia": "Informe Técnico de Verificación de Prestación de Servicios Complementarios, PE Cerro Tigre – Control Terciario de Frecuencia."
+    },
+    {
+     "correlativo": "DE07246-26",
+     "fecha": "27/08/2026",
+     "empresa": "Empresa Eléctrica Carén S.A.",
+     "materia": "Respuesta a carta DE03702-26 por Incumplimiento de Verificación de SSCC y falta de respuesta a requerimientos del Coordinador."
+    },
+    {
+     "correlativo": "DE07244-26",
+     "fecha": "27/08/2026",
+     "empresa": "Enel Green Power Chile S.A.",
+     "materia": "RESPUESTA CARTA DE05418-26"
+    }
+   ]
+  },
+  {
+   "clave": "resultado",
+   "nombre": "Resultado del proceso: aprobado u observado",
+   "cartas": 897,
+   "empresas": 130,
+   "por_anio": {
+    "2025": 471,
+    "2026": 426
+   },
+   "muestra": [
+    {
+     "correlativo": "DE05739-26",
+     "fecha": "27/08/2026",
+     "empresa": "Ra Solar SpA",
+     "materia": "Observaciones a los Protocolos de Verificación de Servicios Complementarios del proyecto NUP 421 PFV Alcones."
+    },
+    {
+     "correlativo": "DE05754-26",
+     "fecha": "27/08/2026",
+     "empresa": "Engie Energía Chile S.A.",
+     "materia": "Aprueba Protocolos para las Pruebas de Verificación de Instalaciones para la prestación del Servicio Complementario de Equipamiento de Vinculación (EV) del paño J6 de la "
+    },
+    {
+     "correlativo": "DE05733-26",
+     "fecha": "27/08/2026",
+     "empresa": "GR Lenga SpA",
+     "materia": "Resultado del Proceso de Verificación de Servicios Complementarios (NUP 3849). Responde a Ingresos: DE06239-26 y DE06250-26."
+    },
+    {
+     "correlativo": "DE05725-26",
+     "fecha": "26/08/2026",
+     "empresa": "Sistema de Transmisión del Sur S.A.",
+     "materia": "Observaciones a los Protocolos de Verificación de SSCC de EV de S/E Pilauco paños B1, B2, B3, B4 y B5. Responde a Ingreso DE06791-26."
+    },
+    {
+     "correlativo": "DE05706-26",
+     "fecha": "26/08/2026",
+     "empresa": "Atlas Energía Dos SpA",
+     "materia": "Observaciones al Informe Técnico de Verificación de Servicio Complementario de Control de Tensión (CT) de la central CRCA PFV Estepa Solar. Responde a Ingreso DE06784-26."
+    },
+    {
+     "correlativo": "DE05683-26",
+     "fecha": "25/08/2026",
+     "empresa": "SonnediCoEnergy Chile SpA",
+     "materia": "Resultado del Proceso de Verificación de Control Secundario de Frecuencia e integración al Despacho Económico de la central PFV Meseta de los Andes."
+    },
+    {
+     "correlativo": "DE07077-26",
+     "fecha": "21/08/2026",
+     "empresa": "Central Cardones S.A.",
+     "materia": "Respuesta a observaciones al Informe Técnico de Verificación del Servicio Complementario de Control de Tensión – central TER Cardones"
+    },
+    {
+     "correlativo": "DE06978-26",
+     "fecha": "18/08/2026",
+     "empresa": "CI GMF II Arena ProjectCo SpA",
+     "materia": "Respuesta a Observaciones a los Informes Técnicos de Verificación de Servicios Complementarios (SSCC) de Control Terciario de Frecuencia (CTF) y Control de Tensión (CT) d"
+    }
+   ]
+  },
+  {
+   "clave": "protocolos",
+   "nombre": "Protocolos de verificación: envío y aprobación",
+   "cartas": 500,
+   "empresas": 91,
+   "por_anio": {
+    "2025": 289,
+    "2026": 211
+   },
+   "muestra": [
+    {
+     "correlativo": "DE05739-26",
+     "fecha": "27/08/2026",
+     "empresa": "Ra Solar SpA",
+     "materia": "Observaciones a los Protocolos de Verificación de Servicios Complementarios del proyecto NUP 421 PFV Alcones."
+    },
+    {
+     "correlativo": "DE05754-26",
+     "fecha": "27/08/2026",
+     "empresa": "Engie Energía Chile S.A.",
+     "materia": "Aprueba Protocolos para las Pruebas de Verificación de Instalaciones para la prestación del Servicio Complementario de Equipamiento de Vinculación (EV) del paño J6 de la "
+    },
+    {
+     "correlativo": "DE05725-26",
+     "fecha": "26/08/2026",
+     "empresa": "Sistema de Transmisión del Sur S.A.",
+     "materia": "Observaciones a los Protocolos de Verificación de SSCC de EV de S/E Pilauco paños B1, B2, B3, B4 y B5. Responde a Ingreso DE06791-26."
+    },
+    {
+     "correlativo": "DE07163-26",
+     "fecha": "25/08/2026",
+     "empresa": "Engie Energía Chile S.A.",
+     "materia": "Envío de protocolos para la verificación de SSCC del proyecto Parque Eólico Pampa Fidelia NUP 2754 Etapa 2"
+    },
+    {
+     "correlativo": "DE07099-26",
+     "fecha": "21/08/2026",
+     "empresa": "Engie Energía Chile S.A.",
+     "materia": "Envío de protocolos para la verificación de SSCC del proyecto Parque Eólico Chequenes NUP 2161 Etapa 2"
+    },
+    {
+     "correlativo": "DE07098-26",
+     "fecha": "21/08/2026",
+     "empresa": "Alfa Transmisora de Energía S.A.",
+     "materia": "Envío de protocolos de Verificación de Servicios Complementarios (SSCC) de Equipos de Vinculación (EV) de S/E Colbun, S/E Ancoa, S/E Alto Jahuel, S/E Quillota y S/E San L"
+    },
+    {
+     "correlativo": "DE05489-26",
+     "fecha": "17/08/2026",
+     "empresa": "Transelec S.A.",
+     "materia": "Observaciones a los Protocolos de Verificación de SSCC de EV de S/E Charrúa paños JT8 y KT8. [1] Carta OR-000217-2026 de Transelec S.A, Ref.: “Protocolos de Verificación "
+    },
+    {
+     "correlativo": "DE05474-26",
+     "fecha": "17/08/2026",
+     "empresa": "Transelec S.A.",
+     "materia": "Observaciones a los Protocolos de Verificación del Control de Tensión de Banco de Condensadores de S/E Charrúa. Responde a ingreso DE06523-26."
+    }
+   ]
+  },
+  {
+   "clave": "desempeno",
+   "nombre": "Desempeño e indicadores",
+   "cartas": 304,
+   "empresas": 64,
+   "por_anio": {
+    "2025": 121,
+    "2026": 183
+   },
+   "muestra": [
+    {
+     "correlativo": "DE07051-26",
+     "fecha": "20/08/2026",
+     "empresa": "Santiago Solar S.A.",
+     "materia": "Finalización de plan de acción - Desempeño SSCC de Control de Tensión en PFV Santiago Solar (Cartas DE 01221-26, DE 03364-26 y respuesta anterior)."
+    },
+    {
+     "correlativo": "DE06979-26",
+     "fecha": "18/08/2026",
+     "empresa": "Arcadia Generación Solar S.A.",
+     "materia": "Complementa respuesta a carta DE 01769-26 sobre el desempeño en la prestación de los SSCC de la central PFV Pampa Solar Norte."
+    },
+    {
+     "correlativo": "DE06972-26",
+     "fecha": "18/08/2026",
+     "empresa": "Acciona Energía Chile Holdings S.A.",
+     "materia": "Solicita atención a las comunicaciones ACC.ECH.089-26 y ACC.ECH.090-26."
+    },
+    {
+     "correlativo": "DE06882-26",
+     "fecha": "12/08/2026",
+     "empresa": "GM Holdings S.A.",
+     "materia": "Observaciones a Indicadores Desempeño Servicios Complementarios – Julio 2026"
+    },
+    {
+     "correlativo": "DE06881-26",
+     "fecha": "12/08/2026",
+     "empresa": "Energía Eólica Los Olmos SpA",
+     "materia": "Observaciones a Indicadores Desempeño Servicios Complementarios – julio 2026"
+    },
+    {
+     "correlativo": "DE06880-26",
+     "fecha": "12/08/2026",
+     "empresa": "Andes Solar III SpA",
+     "materia": "Observaciones a Indicadores Desempeño Servicios Complementarios – julio 2026"
+    },
+    {
+     "correlativo": "DE06879-26",
+     "fecha": "12/08/2026",
+     "empresa": "Energía Eólica San Matías SPA",
+     "materia": "Observaciones a Indicadores Desempeño Servicios Complementarios – julio 2026"
+    },
+    {
+     "correlativo": "DE06878-26",
+     "fecha": "12/08/2026",
+     "empresa": "Empresa Eléctrica Angamos SpA",
+     "materia": "Observaciones a Indicadores Desempeño Servicios Complementarios – julio 2026"
+    }
+   ]
+  },
+  {
+   "clave": "informes_pruebas",
+   "nombre": "Informes de verificación y de pruebas",
+   "cartas": 271,
+   "empresas": 59,
+   "por_anio": {
+    "2025": 106,
+    "2026": 165
+   },
+   "muestra": [
+    {
+     "correlativo": "DE07247-26",
+     "fecha": "27/08/2026",
+     "empresa": "Cóndor Energía SpA",
+     "materia": "Informe Técnico de Verificación de Prestación de Servicios Complementarios, PE Cerro Tigre – Control Terciario de Frecuencia."
+    },
+    {
+     "correlativo": "DE07225-26",
+     "fecha": "26/08/2026",
+     "empresa": "Parque Solar Fotovoltaico Sol del Desierto SpA",
+     "materia": "Respuesta a carta DE05418-26 – Envío de Informe de Verificación de Control de Tensión (CT), PFV Sol del Desierto."
+    },
+    {
+     "correlativo": "DE07203-26",
+     "fecha": "26/08/2026",
+     "empresa": "Cóndor Energía SpA",
+     "materia": "Informe Técnico de Verificación de Prestación de Servicios Complementarios, PE Cerro Tigre – Control de Tensión."
+    },
+    {
+     "correlativo": "DE07252-26",
+     "fecha": "26/08/2026",
+     "empresa": "Aela Generación S.A.",
+     "materia": "Envía Informes de pruebas de SSCC del proyecto BESS II Salvador NUP5785"
+    },
+    {
+     "correlativo": "DE05706-26",
+     "fecha": "26/08/2026",
+     "empresa": "Atlas Energía Dos SpA",
+     "materia": "Observaciones al Informe Técnico de Verificación de Servicio Complementario de Control de Tensión (CT) de la central CRCA PFV Estepa Solar. Responde a Ingreso DE06784-26."
+    },
+    {
+     "correlativo": "DE07097-26",
+     "fecha": "21/08/2026",
+     "empresa": "Colbún S.A.",
+     "materia": "Carta GO N°163 2026 - Informe de Verificación de SSCC de la HE Machicura."
+    },
+    {
+     "correlativo": "DE07077-26",
+     "fecha": "21/08/2026",
+     "empresa": "Central Cardones S.A.",
+     "materia": "Respuesta a observaciones al Informe Técnico de Verificación del Servicio Complementario de Control de Tensión – central TER Cardones"
+    },
+    {
+     "correlativo": "DE07036-26",
+     "fecha": "19/08/2026",
+     "empresa": "Tamarugal Solar SpA",
+     "materia": "Informe de Verificación de Servicios Complementarios (CTF y CT) NUP 4848 BESS Estela Solar"
+    }
+   ]
+  },
+  {
+   "clave": "actualizacion_estado",
+   "nombre": "Actualización de estado y antecedentes",
+   "cartas": 186,
+   "empresas": 53,
+   "por_anio": {
+    "2025": 63,
+    "2026": 123
+   },
+   "muestra": [
+    {
+     "correlativo": "DE05734-26",
+     "fecha": "26/08/2026",
+     "empresa": "Múltiples empresas",
+     "materia": "Actualización de Anexos de Instalaciones que prestan Servicios Complementarios, Informe SSCC 2026."
+    },
+    {
+     "correlativo": "DE07032-26",
+     "fecha": "19/08/2026",
+     "empresa": "Copiapó Energía Solar SpA",
+     "materia": "Entrega antecedentes y expertos técnicos para verificación de SSCC CRCA Copiapó Solar NUP 1301"
+    },
+    {
+     "correlativo": "DE05388-26",
+     "fecha": "12/08/2026",
+     "empresa": "Múltiples empresas",
+     "materia": "Actualización de Anexos de Instalaciones que prestan Servicios Complementarios, Informe SSCC 2026."
+    },
+    {
+     "correlativo": "DE06839-26",
+     "fecha": "11/08/2026",
+     "empresa": "Generadora del Pacífico SpA",
+     "materia": "Responde a Carta DE 05036-26. Cronograma actualizado y plan de evaluación de factibilidad de alternativas para levantar restricción de Partida Autónoma (PA) de Central TE"
+    },
+    {
+     "correlativo": "DE05235-26",
+     "fecha": "05/08/2026",
+     "empresa": "Múltiples empresas",
+     "materia": "Actualización de Anexos de Instalaciones que prestan Servicios Complementarios, Informe SSCC 2026. [1] Carta DE04917-26, de fecha 23 de julio de 2026, Ref.: “Actualizació"
+    },
+    {
+     "correlativo": "DE06676-26",
+     "fecha": "05/08/2026",
+     "empresa": "Enel Green Power Chile S.A.",
+     "materia": "INFORMA ACTUALIZACIÓN CRONOGRAMA DE ENSAYOS PARA VERIFICACIÓN DE SSCC DE CONTROL DINÁMICO DE TENSIÓN Y CONTROL TERCIARIO DE FRECUENCIA."
+    },
+    {
+     "correlativo": "DE06609-26",
+     "fecha": "31/07/2026",
+     "empresa": "Conejo Solar SpA",
+     "materia": "Actualización de estado y cronograma del proceso de Verificación de Instalaciones de Generación para la Prestación de Servicios Complementarios. Ref. Carta DE 05006-25."
+    },
+    {
+     "correlativo": "DE06552-26",
+     "fecha": "30/07/2026",
+     "empresa": "Arcadia Generación Solar S.A.",
+     "materia": "Actualización de estado del proceso de Verificación de Instalaciones de Generación para la Prestación de Servicios Complementarios. Ref. Carta DE 05006-25."
+    }
+   ]
+  },
+  {
+   "clave": "atraso",
+   "nombre": "Atraso y reprogramación",
+   "cartas": 98,
+   "empresas": 58,
+   "por_anio": {
+    "2025": 48,
+    "2026": 50
+   },
+   "muestra": [
+    {
+     "correlativo": "DE07094-26",
+     "fecha": "21/08/2026",
+     "empresa": "Alfa Transmisora de Energía S.A.",
+     "materia": "Respuesta carta DE02920-25: Reprogramación de fechas de implementación de Servicios Complementarios (SSCC)"
+    },
+    {
+     "correlativo": "DE07023-26",
+     "fecha": "19/08/2026",
+     "empresa": "Engie Energía Chile S.A.",
+     "materia": "Solicita Prórroga envío de informes de SSCC del BESS Libélula."
+    },
+    {
+     "correlativo": "DE06904-26",
+     "fecha": "14/08/2026",
+     "empresa": "Alfa Transmisora de Energía S.A.",
+     "materia": "Respuesta a carta DE 04167-26: Reprogramación de respuesta a observaciones de los Informes de Verificación de SSCC de EV de S/E Candelaria."
+    },
+    {
+     "correlativo": "DE05979-26",
+     "fecha": "06/07/2026",
+     "empresa": "COPEC Renovables SpA",
+     "materia": "Solicitud Prorroga entrega Plan de Trabajo para la Verificación de CSF"
+    },
+    {
+     "correlativo": "DE05971-26",
+     "fecha": "03/07/2026",
+     "empresa": "COPEC Renovables SpA",
+     "materia": "Solicitud de prórroga para entrega de cronograma de trabajo requerido mediante carta DE 03648-26"
+    },
+    {
+     "correlativo": "DE05698-26",
+     "fecha": "19/06/2026",
+     "empresa": "GM Energy SpA",
+     "materia": "Solicita prórroga para remitir cronograma de trabajo requerido mediante Carta DE 03648-26, de fecha 5 de junio de 2026 relacionada a los proyectos BESS DUNE NUP 5168 y CR"
+    },
+    {
+     "correlativo": "DE05043-26",
+     "fecha": "28/05/2026",
+     "empresa": "Los Guindos Generación SpA",
+     "materia": "Reitera solicitud de prórroga y modificación de cronograma para pruebas de Servicios Complementarios (SS.CC.) de la Central Los Guindos, unidades U1 y U2 que operan con c"
+    },
+    {
+     "correlativo": "DE03828-26",
+     "fecha": "16/04/2026",
+     "empresa": "OPDENERGY Generación SpA",
+     "materia": "Comunica atraso en el proceso de Verificación de Instalaciones de Generación para la Prestación de Servicios Complementarios de acuerdo con Cronograma Vigente”, de fecha "
+    }
+   ]
+  },
+  {
+   "clave": "anexos",
+   "nombre": "Anexos e Informe SSCC",
+   "cartas": 81,
+   "empresas": 22,
+   "por_anio": {
+    "2025": 26,
+    "2026": 55
+   },
+   "muestra": [
+    {
+     "correlativo": "DE05734-26",
+     "fecha": "26/08/2026",
+     "empresa": "Múltiples empresas",
+     "materia": "Actualización de Anexos de Instalaciones que prestan Servicios Complementarios, Informe SSCC 2026."
+    },
+    {
+     "correlativo": "DE05388-26",
+     "fecha": "12/08/2026",
+     "empresa": "Múltiples empresas",
+     "materia": "Actualización de Anexos de Instalaciones que prestan Servicios Complementarios, Informe SSCC 2026."
+    },
+    {
+     "correlativo": "DE06784-26",
+     "fecha": "07/08/2026",
+     "empresa": "Atlas Energía Dos SpA",
+     "materia": "Entrega informe y anexos CT CRCA Estepa Solar NUP 1515 y 4914"
+    },
+    {
+     "correlativo": "DE05235-26",
+     "fecha": "05/08/2026",
+     "empresa": "Múltiples empresas",
+     "materia": "Actualización de Anexos de Instalaciones que prestan Servicios Complementarios, Informe SSCC 2026. [1] Carta DE04917-26, de fecha 23 de julio de 2026, Ref.: “Actualizació"
+    },
+    {
+     "correlativo": "DE06443-26",
+     "fecha": "27/07/2026",
+     "empresa": "Atlas Energía Dos SpA",
+     "materia": "Entrega informe y anexos CTF CRCA Estepa Solar NUP 1515 y 4914"
+    },
+    {
+     "correlativo": "DE04917-26",
+     "fecha": "23/07/2026",
+     "empresa": "Múltiples empresas",
+     "materia": "Actualización Instalaciones que de Anexos prestan de Servicios Complementarios, Informe SSCC 2026."
+    },
+    {
+     "correlativo": "DE04620-26",
+     "fecha": "09/07/2026",
+     "empresa": "Múltiples empresas",
+     "materia": "Actualización de Anexos de Instalaciones que prestan Servicios Complementarios, Informe SSCC 2026."
+    },
+    {
+     "correlativo": "DE05770-26",
+     "fecha": "23/06/2026",
+     "empresa": "Aela Generación S.A.",
+     "materia": "Responde carta DE03648-26 Aplicación del Art. 7-5 Anexo Técnico de Exigencias Mínimas de Instalaciones Basadas en Convertidores que se conectan al Sistema Eléctrico Nacio"
+    }
+   ]
+  },
+  {
+   "clave": "incumplimiento",
+   "nombre": "Incumplimiento, multas y sanciones",
+   "cartas": 16,
+   "empresas": 8,
+   "por_anio": {
+    "2026": 16
+   },
+   "muestra": [
+    {
+     "correlativo": "DE07246-26",
+     "fecha": "27/08/2026",
+     "empresa": "Empresa Eléctrica Carén S.A.",
+     "materia": "Respuesta a carta DE03702-26 por Incumplimiento de Verificación de SSCC y falta de respuesta a requerimientos del Coordinador."
+    },
+    {
+     "correlativo": "DE07223-26",
+     "fecha": "26/08/2026",
+     "empresa": "Engie Energía Chile S.A.",
+     "materia": "Responde a carta DE05418-26: “Incumplimiento asociado al Proceso de Verificación de Control de Tensión de instalaciones asociadas a la instrucción de Control Dinámico de "
+    },
+    {
+     "correlativo": "DE05418-26",
+     "fecha": "21/08/2026",
+     "empresa": "Múltiples empresas",
+     "materia": "Incumplimiento asociado al Proceso de Verificación de Control de Tensión de instalaciones asociadas a la instrucción de Control Dinámico de Tensión (CDT)."
+    },
+    {
+     "correlativo": "DE05627-26",
+     "fecha": "21/08/2026",
+     "empresa": "AustrianSolar Chile Cuatro SpA",
+     "materia": "Incumplimiento en el envío de información requerida respecto de las limitaciones declaradas para la prestación del Control Dinámico de Tensión (CDT)."
+    },
+    {
+     "correlativo": "DE06815-26",
+     "fecha": "11/08/2026",
+     "empresa": "Fotovoltaica Norte Grande 5 SpA",
+     "materia": "Incumplimiento de plazos de Verificación del Servicio Complementario de Control Secundario de Frecuencia y de envío de información requerida."
+    },
+    {
+     "correlativo": "DE06782-26",
+     "fecha": "07/08/2026",
+     "empresa": "OPDENERGY Generación SpA",
+     "materia": "Respuesta a carta DE 05186-26 \"Incumplimiento de plazos de Verificación del Servicio Complementario de Control Secundario de Frecuencia y de envío de información requerid"
+    },
+    {
+     "correlativo": "DE05186-26",
+     "fecha": "04/08/2026",
+     "empresa": "Múltiples empresas",
+     "materia": "Incumplimiento de plazos de Verificación del Servicio Complementario de Control Secundario de Frecuencia y de envío de información requerida."
+    },
+    {
+     "correlativo": "DE03702-26",
+     "fecha": "03/06/2026",
+     "empresa": "El Pelícano Solar Company SpA",
+     "materia": "Incumplimiento de Verificación de SSCC y falta de respuesta a requerimientos del Coordinador."
+    }
+   ]
+  },
+  {
+   "clave": "economia",
+   "nombre": "Transferencias y remuneraciones",
+   "cartas": 15,
+   "empresas": 10,
+   "por_anio": {
+    "2025": 10,
+    "2026": 5
+   },
+   "muestra": [
+    {
+     "correlativo": "DE07056-26",
+     "fecha": "19/08/2026",
+     "empresa": "Vientos de Renaico SpA",
+     "materia": "Consultas sobre proceso de licitación EDAG para PE La Flor - Vientos de Renaico"
+    },
+    {
+     "correlativo": "DE00502-26",
+     "fecha": "26/01/2026",
+     "empresa": "Engie Energía Chile S.A.",
+     "materia": "Responde carta EGP 257-25. Consulta por revisión de antecedentes para justificación de costos por implementación del PDCE."
+    },
+    {
+     "correlativo": "DE00501-26",
+     "fecha": "26/01/2026",
+     "empresa": "Enel Green Power Chile S.A.",
+     "materia": "Responde a: DE12366-25 Responde carta EGP 257-25. Consulta por revisión de antecedentes para justificación de costos por implementación del PDCE."
+    },
+    {
+     "correlativo": "DE00665-26",
+     "fecha": "21/01/2026",
+     "empresa": "Faro Corona SpA",
+     "materia": "Solicitud de apertura de información de servicios complementarios BESS"
+    },
+    {
+     "correlativo": "DE12388-25",
+     "fecha": "16/12/2025",
+     "empresa": "Enlight Investments SpA",
+     "materia": "Responde carta DE07908-25 y reitera solicitud valorización EDAG"
+    },
+    {
+     "correlativo": "DE12366-25",
+     "fecha": "12/12/2025",
+     "empresa": "Enel Green Power Chile S.A.",
+     "materia": "CONSULTA POR REVISIÓN DE ANTECEDENTES PARA JUSTIFICACIÓN DE COSTOS POR IMPLEMENTACIÓN DE PDCE."
+    },
+    {
+     "correlativo": "DE05843-25",
+     "fecha": "17/09/2025",
+     "empresa": "Múltiples empresas",
+     "materia": "Instrucciones de pago de Inacal S.A., informe de reliquidaciones de energía segundo semestre 2022, publicado mediante carta DE 05484-25. [1] Carta DE03337-25, de fecha 05"
+    },
+    {
+     "correlativo": "DE03200-25",
+     "fecha": "28/05/2025",
+     "empresa": "ACENOR A.G.",
+     "materia": "Responde su carta ACN/2-2025"
+    }
+   ]
+  },
+  {
+   "clave": "limitacion",
+   "nombre": "Informes de Limitación (IL)",
+   "cartas": 6,
+   "empresas": 4,
+   "por_anio": {
+    "2025": 3,
+    "2026": 3
+   },
+   "muestra": [
+    {
+     "correlativo": "DE03008-26",
+     "fecha": "25/03/2026",
+     "empresa": "DOÑA ANTONIA SOLAR SPA",
+     "materia": "DAS-SSCC-001-26 Remite plan de trabajo para la limitación de potencia reactiva en la central Doña Antonia"
+    },
+    {
+     "correlativo": "DE03007-26",
+     "fecha": "25/03/2026",
+     "empresa": "Inversiones Fotovoltaicas SpA",
+     "materia": "Remite plan de trabajo para la limitación de potencia reactiva en la central Willka"
+    },
+    {
+     "correlativo": "DE07245-25",
+     "fecha": "12/11/2025",
+     "empresa": "DOÑA ANTONIA SOLAR SPA",
+     "materia": "Responde a Ingreso DE10586-25. Solicitud de cronograma de trabajo por limitación de generación de potencia reactiva de la central PFV Doña Antonia"
+    },
+    {
+     "correlativo": "DE07246-25",
+     "fecha": "12/11/2025",
+     "empresa": "Inversiones Fotovoltaicas SpA",
+     "materia": "Responde a Ingreso DE10585-25. Solicitud de cronograma de trabajo por limitación de generación de potencia reactiva de la central PFV Willka."
+    },
+    {
+     "correlativo": "DE00147-25",
+     "fecha": "08/01/2025",
+     "empresa": "Colbún S.A.",
+     "materia": "Limitación de Operación de las Unidades 3 y 4 de Central Carena."
+    },
+    {
+     "correlativo": "DE07821-26",
+     "fecha": "11/09/2026",
+     "empresa": "Ver x Empresas Cerrar",
+     "materia": "Respuesta Carta DE04209-26 – Informe de Limit... Ver más x Referencias Respuesta Carta DE04209-26 – Informe de Limitación y Plan de Acción para habilitación de Control Di"
+    }
+   ]
+  },
+  {
+   "clave": "subastas",
+   "nombre": "Subastas y plataformas SSCC",
+   "cartas": 5,
+   "empresas": 4,
+   "por_anio": {
+    "2025": 1,
+    "2026": 4
+   },
+   "muestra": [
+    {
+     "correlativo": "DE07194-26",
+     "fecha": "26/08/2026",
+     "empresa": "Innovación Energía S.A.",
+     "materia": "Requerimientos nuevos usuarios para la plataforma de Subastas SSCC - Innovación Energía S.A. (INERSA)"
+    },
+    {
+     "correlativo": "DE06913-26",
+     "fecha": "14/08/2026",
+     "empresa": "Innovación Energía S.A.",
+     "materia": "Habilitar nuevos usuarios dentro de la Plataforma de Transacciones de Servicios Complementarios (PTSSCC), e Innovación Energía S.A. (INERSA)."
+    },
+    {
+     "correlativo": "DE01077-26",
+     "fecha": "13/02/2026",
+     "empresa": "Múltiples empresas",
+     "materia": "Actualización de Bases Administrativas de las Subastas de SSCC."
+    },
+    {
+     "correlativo": "DE01105-26",
+     "fecha": "05/02/2026",
+     "empresa": "Acciona Energía Chile Holdings S.A.",
+     "materia": "Solicitud de información sobre implementación del mercado de subastas CPF subida."
+    },
+    {
+     "correlativo": "DE08264-25",
+     "fecha": "26/12/2025",
+     "empresa": "COMISION NACIONAL DE ENERGIA",
+     "materia": "Solicita valores máximos de las ofertas de las subastas del Servicio Complementario de Control Primario de Frecuencia por subfrecuencia (CPF+) [1] Carta DE 08198-25, del "
+    }
+   ]
+  }
+ ],
+ "cartas_sin_servicio_tecnico": 1593,
+ "muestra_sin_servicio": [
+  {
+   "correlativo": "DE07285-26",
+   "empresa": "Ibereólica Cabo Leones II S.A.",
+   "materia": "Informes de Verificación de SSCC del PFV San Pedro"
+  },
+  {
+   "correlativo": "DE05739-26",
+   "empresa": "Ra Solar SpA",
+   "materia": "Observaciones a los Protocolos de Verificación de Servicios Complementarios del proyecto NUP 421 PFV Alcones."
+  },
+  {
+   "correlativo": "DE07246-26",
+   "empresa": "Empresa Eléctrica Carén S.A.",
+   "materia": "Respuesta a carta DE03702-26 por Incumplimiento de Verificación de SSCC y falta de respuesta a requerimientos del Coordinador."
+  },
+  {
+   "correlativo": "DE07244-26",
+   "empresa": "Enel Green Power Chile S.A.",
+   "materia": "RESPUESTA CARTA DE05418-26"
+  },
+  {
+   "correlativo": "DE05754-26",
+   "empresa": "Engie Energía Chile S.A.",
+   "materia": "Aprueba Protocolos para las Pruebas de Verificación de Instalaciones para la prestación del Servicio Complementario de Equipamiento de Vinculación (EV"
+  },
+  {
+   "correlativo": "DE05733-26",
+   "empresa": "GR Lenga SpA",
+   "materia": "Resultado del Proceso de Verificación de Servicios Complementarios (NUP 3849). Responde a Ingresos: DE06239-26 y DE06250-26."
+  },
+  {
+   "correlativo": "DE05734-26",
+   "empresa": "Múltiples empresas",
+   "materia": "Actualización de Anexos de Instalaciones que prestan Servicios Complementarios, Informe SSCC 2026."
+  },
+  {
+   "correlativo": "DE05725-26",
+   "empresa": "Sistema de Transmisión del Sur S.A.",
+   "materia": "Observaciones a los Protocolos de Verificación de SSCC de EV de S/E Pilauco paños B1, B2, B3, B4 y B5. Responde a Ingreso DE06791-26."
+  },
+  {
+   "correlativo": "DE07215-26",
+   "empresa": "Cerro Dominador CSP S.A.",
+   "materia": "Respuesta a carta DE 05418-26"
+  },
+  {
+   "correlativo": "DE07194-26",
+   "empresa": "Innovación Energía S.A.",
+   "materia": "Requerimientos nuevos usuarios para la plataforma de Subastas SSCC - Innovación Energía S.A. (INERSA)"
+  },
+  {
+   "correlativo": "DE07252-26",
+   "empresa": "Aela Generación S.A.",
+   "materia": "Envía Informes de pruebas de SSCC del proyecto BESS II Salvador NUP5785"
+  },
+  {
+   "correlativo": "DE07163-26",
+   "empresa": "Engie Energía Chile S.A.",
+   "materia": "Envío de protocolos para la verificación de SSCC del proyecto Parque Eólico Pampa Fidelia NUP 2754 Etapa 2"
+  }
+ ]
+}

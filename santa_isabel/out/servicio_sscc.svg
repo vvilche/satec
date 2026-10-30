@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="1480" viewBox="0 0 2000 1480" font-family="Helvetica, Arial, sans-serif">
+<rect width="2000" height="1480" fill="#FFFFFF"/>
+<text x="40" y="44" font-size="25" font-weight="bold" fill="#1F3864">Arquitectura del servicio SSCC</text>
+<text x="40" y="72" font-size="14" fill="#64748B">De un dolor medido a una pieza contratable: conocimiento, diagnóstico, catálogo LEGO, ejecución y resultado</text>
+<text x="1960" y="44" font-size="12" text-anchor="end" fill="#64748B">CONECTA · arquitectura de servicio · Rev A</text>
+<rect x="40" y="96" width="1920" height="190" rx="12" fill="#FAFBFD" stroke="#C7D4E6" stroke-width="1.4"/>
+<rect x="40" y="96" width="8" height="190" rx="4" fill="#3FA9BE"/>
+<text x="62" y="124" font-size="15" font-weight="bold" fill="#3FA9BE">1 · CONOCIMIENTO</text>
+<text x="62" y="144" font-size="11.5" fill="#64748B">Lo que CONECTA sabe y el cliente no: el corpus, el padrón y la academia</text>
+<text x="1944" y="124" font-size="11" text-anchor="end" fill="#64748B" font-style="italic">2.619 cartas SSCC · 206 empresas · 48 unidades No Verificable medidas</text>
+<rect x="40" y="330" width="1920" height="170" rx="12" fill="#FAFBFD" stroke="#C7D4E6" stroke-width="1.4"/>
+<rect x="40" y="330" width="8" height="170" rx="4" fill="#2E5C9A"/>
+<text x="62" y="358" font-size="15" font-weight="bold" fill="#2E5C9A">2 · DIAGNÓSTICO</text>
+<text x="62" y="378" font-size="11.5" fill="#64748B">De qué pieza necesita este cliente, medido y no supuesto</text>
+<text x="1944" y="358" font-size="11" text-anchor="end" fill="#64748B" font-style="italic">Se entra por el dolor, no por el catálogo</text>
+<rect x="40" y="544" width="1920" height="260" rx="12" fill="#FAFBFD" stroke="#C7D4E6" stroke-width="1.4"/>
+<rect x="40" y="544" width="8" height="260" rx="4" fill="#6B4C9A"/>
+<text x="62" y="572" font-size="15" font-weight="bold" fill="#6B4C9A">3 · CATÁLOGO LEGO</text>
+<text x="62" y="592" font-size="11.5" fill="#64748B">16 piezas contratables, 6 sets, cada una con qué cierra y qué falla</text>
+<text x="1944" y="572" font-size="11" text-anchor="end" fill="#64748B" font-style="italic">El cliente arma su alcance; ninguna pieza se vende suelta sin diagnóstico</text>
+<rect x="40" y="848" width="1920" height="180" rx="12" fill="#FAFBFD" stroke="#C7D4E6" stroke-width="1.4"/>
+<rect x="40" y="848" width="8" height="180" rx="4" fill="#2F7D5B"/>
+<text x="62" y="876" font-size="15" font-weight="bold" fill="#2F7D5B">4 · EJECUCIÓN</text>
+<text x="62" y="896" font-size="11.5" fill="#64748B">Ingeniería, equipos, protocolo y expediente, con responsable por pieza</text>
+<text x="1944" y="876" font-size="11" text-anchor="end" fill="#64748B" font-style="italic">Lo que se entrega y quién responde</text>
+<rect x="40" y="1072" width="1920" height="130" rx="12" fill="#FAFBFD" stroke="#C7D4E6" stroke-width="1.4"/>
+<rect x="40" y="1072" width="8" height="130" rx="4" fill="#B8860B"/>
+<text x="62" y="1100" font-size="15" font-weight="bold" fill="#B8860B">5 · RESULTADO</text>
+<text x="62" y="1120" font-size="11.5" fill="#64748B">El cliente pasa de «No Verificable» a evaluable y cobra el servicio</text>
+<text x="1944" y="1100" font-size="11" text-anchor="end" fill="#64748B" font-style="italic">De costo regulatorio a ingreso</text>
+<polyline points="490,210 730,210" fill="none" stroke="#2E5C9A" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="571" y="194" width="77" height="13" rx="3" fill="#FFFFFF" opacity="0.95"/>
+<text x="610" y="204" font-size="9.5" fill="#2E5C9A" text-anchor="middle">se clasifica</text>
+<polyline points="970,210 730,210" fill="none" stroke="#2E5C9A" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="823" y="194" width="55" height="13" rx="3" fill="#FFFFFF" opacity="0.95"/>
+<text x="850" y="204" font-size="9.5" fill="#2E5C9A" text-anchor="middle">se cruza</text>
+<polyline points="940,210 1675,210" fill="none" stroke="#2E5C9A" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="1269" y="194" width="77" height="13" rx="3" fill="#FFFFFF" opacity="0.95"/>
+<text x="1308" y="204" font-size="9.5" fill="#2E5C9A" text-anchor="middle">se documenta</text>
+<polyline points="490,210 1675,210" fill="none" stroke="#2E5C9A" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="1058" y="194" width="49" height="13" rx="3" fill="#FFFFFF" opacity="0.95"/>
+<text x="1082" y="204" font-size="9.5" fill="#2E5C9A" text-anchor="middle">se cita</text>
+<polyline points="1675,260 1675,323 280,323 280,386" fill="none" stroke="#2E5C9A" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="953" y="307" width="49" height="13" rx="3" fill="#FFFFFF" opacity="0.95"/>
+<text x="978" y="317" font-size="9.5" fill="#2E5C9A" text-anchor="middle">prepara</text>
+<polyline points="490,434 730,434" fill="none" stroke="#2E5C9A" stroke-width="2" marker-end="url(#arr)"/>
+<polyline points="940,434 1180,434" fill="none" stroke="#2E5C9A" stroke-width="2" marker-end="url(#arr)"/>
+<polyline points="1390,434 1675,434" fill="none" stroke="#2E5C9A" stroke-width="2" marker-end="url(#arr)"/>
+<polyline points="1675,482 1675,544 1720,544 1720,606" fill="none" stroke="#2E5C9A" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="1656" y="528" width="83" height="13" rx="3" fill="#FFFFFF" opacity="0.95"/>
+<text x="1698" y="538" font-size="9.5" fill="#2E5C9A" text-anchor="middle">baja a piezas</text>
+<polyline points="1180,482 1180,544 295,544 295,606" fill="none" stroke="#2E5C9A" stroke-width="2" marker-end="url(#arr)"/>
+<polyline points="775,698 775,902" fill="none" stroke="#2E5C9A" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="742" y="784" width="66" height="13" rx="3" fill="#FFFFFF" opacity="0.95"/>
+<text x="775" y="794" font-size="9.5" fill="#2E5C9A" text-anchor="middle">se ejecuta</text>
+<polyline points="295,698 295,902" fill="none" stroke="#2E5C9A" stroke-width="2" marker-end="url(#arr)"/>
+<polyline points="1255,698 1255,902" fill="none" stroke="#2E5C9A" stroke-width="2" marker-end="url(#arr)"/>
+<polyline points="1720,698 1720,902" fill="none" stroke="#2E5C9A" stroke-width="2" marker-end="url(#arr)"/>
+<polyline points="295,998 295,1126" fill="none" stroke="#2E5C9A" stroke-width="2" marker-end="url(#arr)"/>
+<polyline points="775,998 775,1126" fill="none" stroke="#2E5C9A" stroke-width="2" marker-end="url(#arr)"/>
+<polyline points="1255,998 1255,1126" fill="none" stroke="#2E5C9A" stroke-width="2" marker-end="url(#arr)"/>
+<polyline points="1720,998 1720,1126" fill="none" stroke="#2E5C9A" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="70" y="160" width="420" height="100" rx="7" fill="#FFFFFF" stroke="#2E5C9A" stroke-width="1.6"/>
+<text x="82" y="180" font-size="10" font-weight="bold" fill="#1F3864">CORPUS</text>
+<text x="82" y="200" font-size="12.5" fill="#111827">Cartas del Coordinador</text>
+<text x="82" y="218" font-size="10" fill="#64748B">13.915 totales · 2.619 SSCC</text>
+<rect x="520" y="160" width="420" height="100" rx="7" fill="#FFFFFF" stroke="#2E5C9A" stroke-width="1.6"/>
+<text x="532" y="180" font-size="10" font-weight="bold" fill="#1F3864">PADRÓN DE DOLOR</text>
+<text x="532" y="200" font-size="12.5" fill="#111827">238 empresas clasificadas</text>
+<text x="532" y="218" font-size="10" fill="#64748B">132 con incumplimiento · 131 PMU</text>
+<rect x="970" y="160" width="420" height="100" rx="7" fill="#FFFFFF" stroke="#2E5C9A" stroke-width="1.6"/>
+<text x="982" y="180" font-size="10" font-weight="bold" fill="#1F3864">BALANCE SSCC</text>
+<text x="982" y="200" font-size="12.5" fill="#111827">Desempeño hora por hora</text>
+<text x="982" y="218" font-size="10" fill="#64748B">20 unidades 720 h sin verificar</text>
+<rect x="1420" y="160" width="510" height="100" rx="7" fill="#FFFFFF" stroke="#2E5C9A" stroke-width="1.6"/>
+<text x="1432" y="180" font-size="10" font-weight="bold" fill="#1F3864">ACADEMIA</text>
+<text x="1432" y="200" font-size="12.5" fill="#111827">Contenido educativo por pieza</text>
+<text x="1432" y="218" font-size="10" fill="#64748B">Qué exige · qué cierra · qué falla</text>
+<rect x="70" y="386" width="420" height="96" rx="7" fill="#FFFFFF" stroke="#2E5C9A" stroke-width="1.6"/>
+<text x="82" y="406" font-size="10" font-weight="bold" fill="#1F3864">ENTRADA</text>
+<text x="82" y="426" font-size="12.5" fill="#111827">El cliente llega con un dolor</text>
+<text x="82" y="444" font-size="10" fill="#64748B">Informe observado o servicio en 0</text>
+<rect x="520" y="386" width="420" height="96" rx="7" fill="#FFFFFF" stroke="#2E5C9A" stroke-width="1.6"/>
+<text x="532" y="406" font-size="10" font-weight="bold" fill="#1F3864">CRUCE</text>
+<text x="532" y="426" font-size="12.5" fill="#111827">Dolor → pieza</text>
+<text x="532" y="444" font-size="10" fill="#64748B">Qué pieza cierra este dolor</text>
+<rect x="970" y="386" width="420" height="96" rx="7" fill="#FFFFFF" stroke="#2E5C9A" stroke-width="1.6"/>
+<text x="982" y="406" font-size="10" font-weight="bold" fill="#1F3864">ALCANCE</text>
+<text x="982" y="426" font-size="12.5" fill="#111827">Piezas mínimas + dependencias</text>
+<text x="982" y="444" font-size="10" fill="#64748B">Qué bloquea qué</text>
+<rect x="1420" y="386" width="510" height="96" rx="7" fill="#FFFFFF" stroke="#2E5C9A" stroke-width="1.6"/>
+<text x="1432" y="406" font-size="10" font-weight="bold" fill="#1F3864">SET PROPUESTO</text>
+<text x="1432" y="426" font-size="12.5" fill="#111827">La combinación que se cotiza</text>
+<text x="1432" y="444" font-size="10" fill="#64748B">Comparte diagnóstico y ventana</text>
+<rect x="70" y="606" width="450" height="92" rx="7" fill="#FFFFFF" stroke="#2E5C9A" stroke-width="1.6"/>
+<text x="82" y="626" font-size="10" font-weight="bold" fill="#1F3864">F1</text>
+<text x="82" y="646" font-size="12.5" fill="#111827">Instrumentación y dato</text>
+<text x="82" y="664" font-size="10" fill="#64748B">P01 a P04</text>
+<rect x="550" y="606" width="450" height="92" rx="7" fill="#FFFFFF" stroke="#2E5C9A" stroke-width="1.6"/>
+<text x="562" y="626" font-size="10" font-weight="bold" fill="#1F3864">F2</text>
+<text x="562" y="646" font-size="12.5" fill="#111827">Servicios de frecuencia</text>
+<text x="562" y="664" font-size="10" fill="#64748B">P05 a P08</text>
+<rect x="1030" y="606" width="450" height="92" rx="7" fill="#FFFFFF" stroke="#2E5C9A" stroke-width="1.6"/>
+<text x="1042" y="626" font-size="10" font-weight="bold" fill="#1F3864">F3</text>
+<text x="1042" y="646" font-size="12.5" fill="#111827">Control de tensión</text>
+<text x="1042" y="664" font-size="10" fill="#64748B">P09 a P11</text>
+<rect x="1510" y="606" width="420" height="92" rx="7" fill="#FFFFFF" stroke="#2E5C9A" stroke-width="1.6"/>
+<text x="1522" y="626" font-size="10" font-weight="bold" fill="#1F3864">F4</text>
+<text x="1522" y="646" font-size="12.5" fill="#111827">Normativa y modelos</text>
+<text x="1522" y="664" font-size="10" fill="#64748B">P12 a P14</text>
+<rect x="310" y="720" width="450" height="70" rx="7" fill="#FFFFFF" stroke="#2E5C9A" stroke-width="1.6"/>
+<text x="322" y="740" font-size="10" font-weight="bold" fill="#1F3864">F5</text>
+<text x="322" y="760" font-size="12.5" fill="#111827">Integración y comunicaciones</text>
+<text x="322" y="778" font-size="10" fill="#64748B">P15 y P16</text>
+<rect x="1030" y="720" width="900" height="70" rx="7" fill="#FFFFFF" stroke="#2E5C9A" stroke-width="1.6"/>
+<text x="1042" y="740" font-size="10" font-weight="bold" fill="#1F3864">SETS</text>
+<text x="1042" y="760" font-size="12.5" fill="#111827">S1 Arranque · S2 Desbloqueo · S3 Frecuencia · S4 Tensión · S5 Expediente · S6 Completo</text>
+<text x="1042" y="778" font-size="10" fill="#64748B">El cliente arma su alcance</text>
+<rect x="70" y="902" width="450" height="96" rx="7" fill="#FFFFFF" stroke="#2E5C9A" stroke-width="1.6"/>
+<text x="82" y="922" font-size="10" font-weight="bold" fill="#1F3864">INGENIERÍA</text>
+<text x="82" y="942" font-size="12.5" fill="#111827">Protocolos y expediente</text>
+<text x="82" y="960" font-size="10" fill="#64748B">Servicio de CONECTA</text>
+<rect x="550" y="902" width="450" height="96" rx="7" fill="#FFFFFF" stroke="#2E5C9A" stroke-width="1.6"/>
+<text x="562" y="922" font-size="10" font-weight="bold" fill="#1F3864">EQUIPOS</text>
+<text x="562" y="942" font-size="12.5" fill="#111827">Medición, RTU, GPS</text>
+<text x="562" y="960" font-size="10" fill="#64748B">SATEC · NovaTech · PDC abierto</text>
+<rect x="1030" y="902" width="450" height="96" rx="7" fill="#FFFFFF" stroke="#2E5C9A" stroke-width="1.6"/>
+<text x="1042" y="922" font-size="10" font-weight="bold" fill="#1F3864">ENSAYOS</text>
+<text x="1042" y="942" font-size="12.5" fill="#111827">Ejecución en terreno</text>
+<text x="1042" y="960" font-size="10" fill="#64748B">Con ventana y criterio de aborto</text>
+<rect x="1510" y="902" width="420" height="96" rx="7" fill="#FFFFFF" stroke="#2E5C9A" stroke-width="1.6"/>
+<text x="1522" y="922" font-size="10" font-weight="bold" fill="#1F3864">EXPEDIENTE</text>
+<text x="1522" y="942" font-size="12.5" fill="#111827">Respuesta al Coordinador</text>
+<text x="1522" y="960" font-size="10" fill="#64748B">Dos ciclos incluidos</text>
+<rect x="70" y="1126" width="450" height="76" rx="7" fill="#FFFFFF" stroke="#2E5C9A" stroke-width="1.6"/>
+<text x="82" y="1146" font-size="10" font-weight="bold" fill="#1F3864">HABILITADO</text>
+<text x="82" y="1166" font-size="12.5" fill="#111827">El servicio se cobra</text>
+<text x="82" y="1184" font-size="10" fill="#64748B">Deja de ser No Verificable</text>
+<rect x="550" y="1126" width="450" height="76" rx="7" fill="#FFFFFF" stroke="#2E5C9A" stroke-width="1.6"/>
+<text x="562" y="1146" font-size="10" font-weight="bold" fill="#1F3864">EVALUABLE</text>
+<text x="562" y="1166" font-size="12.5" fill="#111827">El Coordinador puede medir</text>
+<text x="562" y="1184" font-size="10" fill="#64748B">El ingreso no es condicional</text>
+<rect x="1030" y="1126" width="450" height="76" rx="7" fill="#FFFFFF" stroke="#2E5C9A" stroke-width="1.6"/>
+<text x="1042" y="1146" font-size="10" font-weight="bold" fill="#1F3864">TRAZABLE</text>
+<text x="1042" y="1166" font-size="12.5" fill="#111827">Archivos y registros</text>
+<text x="1042" y="1184" font-size="10" fill="#64748B">Repetible si cambia el sistema</text>
+<rect x="1510" y="1126" width="420" height="76" rx="7" fill="#FFFFFF" stroke="#2E5C9A" stroke-width="1.6"/>
+<text x="1522" y="1146" font-size="10" font-weight="bold" fill="#1F3864">REUTILIZABLE</text>
+<text x="1522" y="1166" font-size="12.5" fill="#111827">La pieza sirve al próximo</text>
+<text x="1522" y="1184" font-size="10" fill="#64748B">Vuelve al corpus</text>
+<path d="M 1730,1202 L 1972,1202 L 1972,210 L 1932,210" fill="none" stroke="#B8860B" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrO)"/>
+<text x="1750" y="1222" font-size="10" fill="#B8860B">cada cliente y cada pieza vuelven al corpus</text>
+<defs><marker id="arr" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><path d="M0,0 L9,3.5 L0,7 z" fill="#2E5C9A"/></marker><marker id="arrO" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><path d="M0,0 L9,3.5 L0,7 z" fill="#B8860B"/></marker></defs>
+<text x="40" y="1430" font-size="11" fill="#64748B">La academia y el catálogo son dos productos distintos: la academia se vende sola; el catálogo se contrata por pieza o por set. Ninguna pieza se cotiza sin diagnóstico.</text>
+</svg>
