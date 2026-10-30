@@ -10,8 +10,10 @@ Uso: python verificar_preguntas.py     exit 0 = todo OK
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
+import tempfile
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(BASE_DIR, "src"))
@@ -41,9 +43,7 @@ h1 = open(HTML).read()
 
 # 1.b el generador corre y es idempotente, pero sobre una copia temporal:
 #      no se permite que el verificador reescriba el dato que acaba de leer.
-import tempfile, shutil
 _tmp = tempfile.mkdtemp(prefix="verif-preguntas-")
-_shutil_ok = True
 try:
     for f in ("preguntas.py", "preguntas_html.py", "paths.py"):
         shutil.copy(os.path.join(BASE_DIR, "src", f), os.path.join(_tmp, f))
