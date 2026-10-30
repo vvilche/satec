@@ -72,7 +72,7 @@ CTX = {
     "titulo": "Preguntas para el levantamiento de información",
     "codigo": "CT-SI-SSCC-CON-001",
     "revision": "A",
-    "fecha": "29 de octubre de 2026",
+    "fecha": "30 de octubre de 2026",
 }
 
 
@@ -162,6 +162,19 @@ def ancho_tabla_twips(tabla, anchos_cm):
     layout = OxmlElement("w:tblLayout")
     layout.set(qn("w:type"), "fixed")
     tbl_pr.append(layout)
+
+    # La tblGrid tiene que llevar los MISMOS anchos que las celdas. Sin esto
+    # Word reparte parejo (medido: 1512 twips por columna) y el nombre se parte
+    # en tres renglones aunque el tcW diga otra cosa.
+    grid = tbl.find(qn("w:tblGrid"))
+    if grid is not None:
+        tbl.remove(grid)
+    grid = OxmlElement("w:tblGrid")
+    for ancho in anchos_cm:
+        col = OxmlElement("w:gridCol")
+        col.set(qn("w:w"), str(int(round(ancho / 2.54 * 1440))))
+        grid.append(col)
+    tbl_pr.addnext(grid)
 
 
 def borde_parrafo(p, color: str, sz: int, espacio: int = 1):
@@ -398,9 +411,9 @@ def portada(doc, total, bloqueantes):
     texto(doc.add_paragraph(), "", 8, espacio_tras=2)
     texto(doc.add_paragraph(), "Control de revisiones", 10.5, True, AZUL, espacio_tras=4)
     tabla_datos(doc, ["Rev.", "Fecha", "Descripción", "Elaboró", "Revisó", "Aprobó"],
-                [[CTX["revision"], "29-10-2026", "Emisión para consulta al Mandante",
-                  "CONECTA", "—", "—"]],
-                [1.1, 2.4, 7.2, 2.0, 1.6, 1.6], centro_cols=(0, 1))
+                [[CTX["revision"], "30-10-2026", "Emisión para consulta al Mandante",
+                  "Kevin Fuentealba Cuevas", "—", "—"]],
+                [1.0, 2.2, 5.0, 4.4, 1.5, 1.5], centro_cols=(0, 1, 4, 5))
 
     texto(doc.add_paragraph(), "", 10, espacio_tras=0)
     banda(doc, H_CELESTE, 0.12)
@@ -535,9 +548,11 @@ def main():
                 prioridad[k] = True
         n_tabla += 1
         prioridades = sum(1 for p in b["preguntas"] if p["bloqueante"])
+        # concordancia: 1 prioritaria / N prioritarias
+        etiqueta = "prioritaria" if prioridades == 1 else "prioritarias"
         pie_de_tabla(doc, n_tabla,
                      f"{b['nombre']} — {len(b['preguntas'])} preguntas, "
-                     f"{prioridades} prioritarias.")
+                     f"{prioridades} {etiqueta}.")
         tabla_datos(doc, ["N°", "Pregunta", "Referencia"], filas, [1.6, 11.4, 3.0],
                     mono_cols=(0,))
         n += 1

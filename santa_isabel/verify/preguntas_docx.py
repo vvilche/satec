@@ -99,6 +99,7 @@ ck("el pie usa el campo NUMPAGES", "NUMPAGES" in footer_xml)
 ck("los campos van en fldChar (no texto fijo)", footer_xml.count("fldChar") >= 4)
 settings = z.read("word/settings.xml").decode("utf8")
 ck("Word actualiza los campos al abrir", "updateFields" in settings)
+ck("Elaboró con nombre, no la empresa", "Kevin Fuentealba Cuevas" in TEXTO)
 
 # --- 8. tablas: ancho declarado en twips y sin líneas verticales
 tablas = doc.tables
@@ -110,6 +111,17 @@ for i, t in enumerate(tablas):
     if w is None or w.get(qn("w:type")) != "dxa":
         sin_tblw.append(i)
 ck("todas las tablas declaran tblW en twips", not sin_tblw, str(sin_tblw))
+
+# La tblGrid manda en Word: si no coincide con los tcW, reparte parejo y parte
+# las palabras aunque el ancho de celda diga otra cosa.
+grilla_mal = []
+for i, t in enumerate(tablas):
+    claves = [int(x.get(qn("w:w"))) for x in t._tbl.tblGrid.findall(qn("w:gridCol"))]
+    celdas_w = [int(tc.find(qn("w:tcPr")).find(qn("w:tcW")).get(qn("w:w")))
+                for tc in t.rows[0]._tr.findall(qn("w:tc"))]
+    if claves != celdas_w:
+        grilla_mal.append(i)
+ck("la tblGrid coincide con los tcW", not grilla_mal, str(grilla_mal))
 # Toda celda real (w:tc) de toda fila debe declarar left y right en none.
 # Se recorre w:tc, no fila.cells: con combinaciones, fila.cells repite celdas.
 vg, revisadas = [], 0
