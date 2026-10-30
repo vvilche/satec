@@ -10,8 +10,10 @@ Uso: python verificar_preguntas_cliente.py     exit 0 = todo OK
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
+import tempfile
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(BASE_DIR, "src"))
@@ -32,10 +34,36 @@ INT = data_path("preguntas.json")
 HTML = out_path("preguntas_cliente.html")
 
 # --- 1. generadores y artefactos
-for gen in ("preguntas_cliente.py", "preguntas_cliente_html.py"):
-    r = subprocess.run([sys.executable, os.path.join(BASE_DIR, "src", gen)],
+# IMPORTANTE: los generadores se corren en una COPIA temporal, no sobre el árbol.
+# Si se corrieran acá, reconstruirían preguntas_cliente.json desde preguntas.json
+# y cualquier rastro interno inyectado desaparecería antes de que se lo busque:
+# el verificador estaría de acuerdo consigo mismo y nunca fallaría.
+_tmp = tempfile.mkdtemp(prefix="verif-cliente-")
+try:
+    for f in ("preguntas_cliente.py", "preguntas_cliente_html.py", "preguntas.py",
+              "preguntas_html.py", "estilo.py"):
+        shutil.copy(os.path.join(BASE_DIR, "src", f), os.path.join(_tmp, f))
+    open(os.path.join(_tmp, "paths.py"), "w").write(
+        f"import os\nDATA={os.path.join(_tmp, 'data')!r}\nOUT={_tmp!r}\n"
+        "def data(n): return os.path.join(DATA, n)\n"
+        "def out(n): return os.path.join(OUT, n)\n")
+    os.makedirs(os.path.join(_tmp, "data"), exist_ok=True)
+    # la copia parte del dato interno real, que es el origen de todo
+    shutil.copy(INT, os.path.join(_tmp, "data", "preguntas.json"))
+    r = subprocess.run([sys.executable, os.path.join(_tmp, "preguntas.py")],
                        capture_output=True, text=True)
-    ck(f"{gen} exit 0", r.returncode == 0, r.stderr[-300:])
+    ck("preguntas.py exit 0 (en copia)", r.returncode == 0, r.stderr[-250:])
+    for gen in ("preguntas_cliente.py", "preguntas_cliente_html.py"):
+        r = subprocess.run([sys.executable, os.path.join(_tmp, gen)],
+                           capture_output=True, text=True)
+        ck(f"{gen} exit 0 (en copia)", r.returncode == 0, r.stderr[-250:])
+    # el artefacto del árbol tiene que ser igual al que produce la copia limpia
+    limpio = open(os.path.join(_tmp, "preguntas_cliente.html")).read()
+    ck("out/preguntas_cliente.html coincide con su generador",
+       open(HTML).read() == limpio)
+finally:
+    shutil.rmtree(_tmp, ignore_errors=True)
+
 ck("existe data/preguntas_cliente.json", os.path.exists(INTC))
 ck("existe out/preguntas_cliente.html", os.path.exists(HTML))
 
