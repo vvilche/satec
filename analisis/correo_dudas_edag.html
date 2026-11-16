@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Correo EDAG — dudas del proceso</title>
+<style>
+  :root {
+    --tinta: #1b2430; --suave: #5b6878; --linea: #dfe4ea;
+    --papel: #ffffff; --fondo: #f2f4f7; --acento: #1f5c9e; --alerta: #b03a2e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 40px 20px; background: var(--fondo); color: var(--tinta);
+    font: 16px/1.65 -apple-system, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+  }
+  .hoja {
+    max-width: 780px; margin: 0 auto; background: var(--papel);
+    border: 1px solid var(--linea); border-radius: 10px;
+    box-shadow: 0 1px 3px rgba(0,0,0,.06);
+  }
+  .barra {
+    padding: 18px 40px; border-bottom: 1px solid var(--linea);
+    background: #fafbfc; border-radius: 10px 10px 0 0;
+  }
+  .barra .rotulo {
+    font-size: 11px; letter-spacing: .09em; text-transform: uppercase;
+    color: var(--suave); margin-bottom: 4px;
+  }
+  .barra .asunto { font-weight: 600; font-size: 17px; line-height: 1.4; }
+  .cuerpo-mail { padding: 34px 40px 40px; }
+  .contexto { color: var(--suave); font-size: 15px; }
+  .contexto p { margin: 0 0 14px; }
+  .saludo { margin: 22px 0 26px; font-size: 16px; }
+  .bloque {
+    margin: 0 0 30px; padding: 0 0 0 0;
+    border-top: 2px solid var(--linea); padding-top: 22px;
+  }
+  .cabecera-bloque { display: flex; align-items: baseline; gap: 12px; margin-bottom: 12px; }
+  .num {
+    flex: none; width: 26px; height: 26px; border-radius: 50%;
+    background: var(--acento); color: #fff; font-size: 14px; font-weight: 600;
+    display: inline-flex; align-items: center; justify-content: center;
+    transform: translateY(2px);
+  }
+  h3 {
+    margin: 0; font-size: 15px; letter-spacing: .05em; text-transform: uppercase;
+    color: var(--acento); font-weight: 650;
+  }
+  p { margin: 0 0 14px; }
+  ul { margin: 0 0 16px; padding-left: 22px; }
+  li { margin-bottom: 6px; }
+  .firma {
+    margin-top: 30px; padding-top: 18px; border-top: 1px solid var(--linea);
+    font-size: 15px; line-height: 1.5; color: var(--tinta);
+  }
+  .tarjetas {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    margin: 18px 0 20px;
+  }
+  .tarjeta {
+    display: flex; gap: 12px; padding: 12px 14px;
+    background: #f7f9fb; border: 1px solid var(--linea); border-radius: 8px;
+  }
+  .tarjeta .literal {
+    flex: none; width: 24px; height: 24px; border-radius: 6px;
+    background: var(--tinta); color: #fff; font-size: 13px; font-weight: 600;
+    display: flex; align-items: center; justify-content: center;
+    text-transform: uppercase;
+  }
+  .tarjeta .txt { display: flex; flex-direction: column; gap: 3px; }
+  .tarjeta strong { font-size: 14px; font-weight: 620; }
+  .tarjeta span { font-size: 13px; line-height: 1.45; color: var(--suave); }
+  @media (max-width: 620px) { .tarjetas { grid-template-columns: 1fr; } }
+  .nota {
+    margin: 26px 0 0; padding: 12px 16px; background: #fdf6f4;
+    border-left: 3px solid var(--alerta); border-radius: 4px;
+    font-size: 14px; color: #7b3a31;
+  }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .hoja { box-shadow: none; border: none; }
+  }
+</style>
+</head>
+<body>
+<div class="hoja">
+  <div class="barra">
+    <div class="rotulo">Correo para enviar · versión de lectura</div>
+    <div class="asunto">RFQ EDAG Norte – PFV Santa Isabel: solicitud de aclaración sobre el proceso</div>
+  </div>
+  <div class="cuerpo-mail">
+    <p class='contexto'>Estimada Aude:</p><p class='contexto'>Gracias por la conversación de ayer. Me quedaron algunas dudas y prefiero dejarlas por escrito, porque en la llamada se dijo que ambas partes tenemos claro lo que pasó, y en nuestro caso no es así: lo que tenemos son los antecedentes del proceso, y de ahí surgen diferencias que necesitamos despejar.</p><p class='contexto'>Un punto antes de entrar. Hasta ahora nadie nos ha comunicado nada formalmente. La información que tenemos la obtuvimos nosotros, leyendo las comunicaciones que TSGF envió al Coordinador Eléctrico Nacional. No recibimos una notificación de no adjudicación, ni el detalle de la evaluación, ni el resultado de la comparativa. Todo lo que sigue sale de esos documentos públicos y de lo que nosotros mismos enviamos en su momento.</p>
+    <p class="saludo">Con eso a la vista, hay tres hechos que no calzan.</p>
+    
+    <section class="bloque">
+      <div class="cabecera-bloque">
+        <span class="num">1</span>
+        <h3>NO SABEMOS SI NUESTRA PROPUESTA FUE EVALUADA, NI DÓNDE QUEDÓ</h3>
+      </div>
+      <p>El 9 de octubre enviamos nuestra oferta de EDAG, en respuesta a la RFQ que se nos cursó el 27 de agosto. Está en el hilo, adjunta, con copia a Pablo, a Israel y a Annelyd.</p>
+<p>El 19 de octubre enviamos además el certificado de cuenta bancaria que Pablo nos pidió. Un certificado de cuenta bancaria se pide a un proveedor con el que se va a emitir una orden de compra o pagar una factura, no a uno que está participando de una comparación.</p>
+<p>En la comunicación al Coordinador del 27 de octubre aparece una comparativa de dos líneas: SeisNRG, con la que se declara seleccionada, y una línea a nombre de Conecta Ingeniería S.A.</p>
+<p>Y el 22 de octubre se nos comunicó que la propuesta no continuaba.</p>
+<p>Entonces: si nuestra propuesta fue evaluada, quisiéramos saber con qué alcance se valorizó y de qué documento salió esa línea. Porque lo que nosotros enviamos el 9 de octubre no es lo que aparece reflejado ahí: la línea de la comparativa está dimensionada como un paquete con PMU, y nuestra oferta de EDAG no incluía la PMU. Nunca la cotizamos, en ese proceso no se nos pidió, y no forma parte de lo que entregamos.</p>
+<p>Si en cambio lo que figura en esa comparativa se armó con el presupuesto interno del tablero —que sí incluye PMU— entonces lo que se comparó no fue nuestra oferta, sino un número nuestro que no ofertamos. Y en ese caso necesitamos saberlo, porque cambia por completo la lectura del resultado.</p>
+    </section>
+    <section class="bloque">
+      <div class="cabecera-bloque">
+        <span class="num">2</span>
+        <h3>DOS PROCESOS QUE TERMINARON SIENDO UNO</h3>
+      </div>
+      <p>El 13 de octubre recibimos dos invitaciones separadas: la RFQ de EDAG y la RFQ de PMU. Eran dos procesos distintos, con dos alcances, dos plazos y dos evaluaciones.</p>
+<p>El 22 de octubre la RFQ de PMU se cerró indicando que el proyecto ya había sido contratado por otra vía. Ese cierre ocurrió sin que mediara una evaluación o un cierre de cotización que nos conste, y ocurrió en paralelo al proceso EDAG, que seguía abierto.</p>
+<p>El 27 de octubre, en la comunicación al Coordinador, los dos procesos aparecen como uno solo, adjudicado a un solo proveedor, con un alcance que incluye la PMU.</p>
+<p>La consulta es directa: si la PMU ya estaba comprometida antes del 13 de octubre, la RFQ de PMU no era una licitación sino una formalidad, y necesitamos saberlo para no volver a invertir tiempo en un proceso que no es competitivo. Y si la PMU se incorporó al alcance después, necesitamos saber en qué momento, porque entonces CONECTA compitió contra un paquete más grande que el que se nos entregó para cotizar.</p>
+    </section>
+    <section class="bloque">
+      <div class="cabecera-bloque">
+        <span class="num">3</span>
+        <h3>LA LLAMADA DEL 14 DE OCTUBRE</h3>
+      </div>
+      <p>El 14 de octubre recibimos una llamada en la que se nos comunicó que estábamos adjudicados en el EDAG. No la invocamos como un derecho adquirido: no hubo contrato ni orden de compra, y lo entendemos. La traemos porque no se explica con lo que vino después. Si el 14 se nos comunicó una cosa y el 22 la contraria, entre esas fechas se tomó una decisión que nos afecta y que no conocemos.</p>
+<p>¿Nos pueden confirmar cuál era el estado del proceso al 14 de octubre, y qué cambió entre esa fecha y el 22?</p>
+    </section>
+    <section class="bloque">
+      <div class="cabecera-bloque">
+        <span class="num">4</span>
+        <h3>LA RAZÓN DECLARADA NO CALZA CON EL ALCANCE ADJUDICADO</h3>
+      </div>
+      <p>La comunicación al Coordinador señala que se considera a SeisNRG &quot;debido a la integridad de los servicios solicitados por el CEN&quot;.</p>
+<p>Entendemos esa integridad como la suma de EDAG y PMU: los dos componentes que el CEN pide en ese punto. Es la lectura más razonable, y por eso mismo es la que hay que contrastar con el resto de la oferta.</p>
+<p>Porque el paquete EDAG más PMU se presenta como íntegro, pero la oferta del proveedor seleccionado excluye, por escrito, seis materias. Cuatro de ellas son parte de lo que el Coordinador exige para que el EDAG opere:</p>
+<ul><li>los estudios sistémicos EFP, ET y ECAP (exclusión b);</li><li>las adecuaciones al rectificador y banco de baterías (exclusión d);</li><li>las adecuaciones a los sistemas de control y SCADA de los parques (exclusión l);</li><li>los enlaces de comunicación entre la Celda Local y la Celda Maestra en S/E Antofagasta, de propiedad de Engie (exclusión o).</li></ul>
+<p>Las otras dos también pesan, aunque el Coordinador no las exija como condición de instalación:</p>
+<ul><li>el suministro o las adecuaciones de equipos de patio, con reservas en los núcleos de medida (exclusión h);</li><li>los archivos COMTRADE de los ensayos de protección (exclusión n).</li></ul>
+<p>Y hay una cláusula que cierra todo lo anterior: la oferta excluye &quot;todo lo que no se encuentre expresado dentro de la presente propuesta&quot;.</p>
+<p>Aquí está el punto. Si la integridad significa EDAG más PMU, entonces el alcance que se está declarando íntegro excluye, entre otras cosas, los estudios que habilitan el EDAG y el enlace sin el cual la celda no opera. La integridad no la entrega el contrato: la tiene que completar TSGF por otro lado, con otros proveedores, en otro plazo, o no se completa.</p>
+<p>La consulta no es por qué se excluyeron —es legítimo excluir lo que no se cotiza—. La consulta es si esas seis exclusiones se evaluaron al momento de decidir. Porque si en el análisis de integridad se contabilizó EDAG más PMU y no se descontó lo excluido, entonces el criterio declarado no fue el que decidió. Y si las exclusiones no se evaluaron, entonces la comunicación al Coordinador está afirmando algo que el alcance adjudicado no respalda.</p><div class="tarjetas"><div class="tarjeta"><div class="literal">b</div><div class="txt"><strong>Estudios sistémicos</strong><span>EFP, ET y ECAP: los que el Coordinador exige para habilitar el EDAG.</span></div></div><div class="tarjeta"><div class="literal">d</div><div class="txt"><strong>Rectificador y banco de baterías</strong><span>Sostiene las ocho horas de respaldo que la propia oferta exige.</span></div></div><div class="tarjeta"><div class="literal">l</div><div class="txt"><strong>Control y SCADA del parque</strong><span>La señal de potencia disponible que el esquema necesita para actuar.</span></div></div><div class="tarjeta"><div class="literal">o</div><div class="txt"><strong>Enlace a la Celda Maestra</strong><span>S/E Antofagasta, de propiedad de Engie: sin enlace el EDAG no opera.</span></div></div></div>
+    </section>
+    <section class="bloque">
+      <div class="cabecera-bloque">
+        <span class="num">5</span>
+        <h3>LO QUE OFRECEMOS, CON NÚMEROS</h3>
+      </div>
+      <p>Nuestra oferta de EDAG y PMU tenía mejor precio y mejor plazo que la adjudicada, y sigue en pie:</p>
+<ul><li>EDAG más PMU: 1.621,6 UF, contra 2.271 UF del paquete adjudicado. Son 649,4 UF menos, un 28,6 % por debajo.</li><li>Mantenimiento: 266,1 UF al año, contra 1.270 UF al año. Un 79 % menos, y con el correctivo incluido en la bolsa anual en vez de cobrado por evento.</li><li>Plazo: 90 días corridos, contra los 140 días de la oferta adjudicada.</li></ul>
+<p>Estas cifras salen de nuestro casuístico de horas hombre y de la cotización de equipos, con la misma base con la que cotizamos los demás proyectos.</p>
+<p>Y hay algo que conviene tener a la vista. Según el artículo 2-47 de la NTSSCC, el valor que se reconoce en el cargo único de servicios complementarios para Nueva Infraestructura licitada es el valor adjudicado en la licitación. Es decir: la diferencia no la absorbe la empresa, la pagan todos los clientes eléctricos del país durante la vida útil de la instalación.</p>
+    </section>
+    <section class="bloque">
+      <div class="cabecera-bloque">
+        <span class="num">6</span>
+        <h3>QUÉ PEDIMOS</h3>
+      </div>
+      <p>No es una queja. Es una solicitud de antecedentes y de participación.</p>
+<ul><li>Que se nos informe con qué alcance y con qué documento se valoró la línea de Conecta en la comparativa, y si esa línea corresponde a la oferta que enviamos el 9 de octubre.</li><li>Que se nos confirme el estado del proceso al 14 de octubre y el motivo del cambio posterior.</li><li>Que se nos informe cuándo y cómo se contrató la PMU, y si existió una evaluación que no se nos comunicó.</li><li>Que se nos permita reponer nuestra oferta de EDAG y PMU y que se la evalúe contra la adjudicada, con los mismos criterios.</li><li>Que se nos permita participar en las materias que el alcance adjudicado dejó fuera: los estudios sistémicos, las adecuaciones SCADA y el enlace a la celda maestra.</li></ul>
+<p>CONECTA es especialista en PMU. Tenemos la ingeniería, el equipo propio y la experiencia de integración con el Coordinador para prestar el servicio en los plazos que exige el CEN, y estamos dispuestos a demostrarlo con una oferta formal.</p>
+<p>Seguimos trabajando con ustedes en las demás RFQ, y por eso mismo necesitamos claridad en esta. Si te resulta más simple revisarlo conversando, estamos disponibles para una llamada o para una reunión en sus oficinas, cuando a ustedes les acomode.</p>
+    </section>
+    <div class='firma'>Saludos cordiales,<br>Víctor Vilche Díaz<br>Gerente General<br>CONECTA Ingeniería S.A.</div>
+    <div class="nota">
+      Versión de lectura. El texto a enviar es <code>correo_dudas_edag_v3.txt</code>;
+      este HTML se genera desde ese archivo y no lo reemplaza.
+    </div>
+  </div>
+</div>
+</body>
+</html>

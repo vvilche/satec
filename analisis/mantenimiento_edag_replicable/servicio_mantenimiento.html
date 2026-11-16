@@ -1,0 +1,107 @@
+<!doctype html><html lang='es'><head><meta charset='utf-8'>
+<title>Servicio de mantenimiento EDAG/PDCE — estructura replicable</title>
+<style>
+:root{--bg:#0e1116;--panel:#151a21;--line:#232b36;--txt:#d7dee7;--dim:#8b97a6;
+--accent:#4da3ff;--ok:#39a06a;--warn:#c8871a;--bad:#c0392b;--mono:ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);
+font:15px/1.55 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+.wrap{max-width:1150px;margin:0 auto;padding:40px 28px 80px}
+h1{font-size:25px;margin:0 0 6px;font-weight:650;letter-spacing:-.01em}
+h2{font-size:16px;margin:44px 0 14px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;
+color:var(--dim);border-bottom:1px solid var(--line);padding-bottom:8px}
+.sub{color:var(--dim);font-size:13.5px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:14px}
+.grid{display:grid;gap:14px}.g3{grid-template-columns:repeat(3,1fr)}
+.kpi .v{font-size:27px;font-weight:650;font-family:var(--mono);letter-spacing:-.02em}
+.kpi .l{font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+.kpi .n{font-size:12.5px;color:#7d8896;margin-top:6px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;font-weight:600;color:var(--dim);font-size:11.5px;text-transform:uppercase;
+letter-spacing:.05em;border-bottom:1px solid var(--line);padding:9px 10px}
+td{padding:9px 10px;border-bottom:1px solid #1b222b;vertical-align:top}
+td.n{text-align:right;font-family:var(--mono);white-space:nowrap}
+tr:hover td{background:#181e26}
+.tot td{border-top:2px solid var(--line);border-bottom:none;font-weight:650}
+.tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.07em;padding:2px 6px;border-radius:4px;color:#fff}
+.src{color:#5c6674;font-size:11.5px;font-family:var(--mono)}
+ul{margin:8px 0 0;padding-left:20px}li{margin:5px 0}
+.hi{color:var(--accent)}.bad{color:var(--bad)}.ok{color:var(--ok)}.warn{color:var(--warn)}
+.pill{font-family:var(--mono);font-size:12px;background:#1d2531;border:1px solid var(--line);
+padding:2px 8px;border-radius:20px;color:#a9b6c5}
+.foot{margin-top:52px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:#5c6674}
+.rot{font-size:11.5px;color:var(--dim);text-transform:uppercase;letter-spacing:.05em;margin:14px 0 6px}
+.txt{margin-top:12px;font-size:13.5px;color:#bfc9d4}
+td.d{font-size:12.5px;color:#bfc9d4}
+</style></head><body><div class='wrap'>
+<h1>Servicio de mantenimiento EDAG/PDCE</h1>
+<div class='sub'>Estructura replicable, construida con costo propio. El precio no se toma de ningún competidor: sale de HH propias × UF/h de la línea EDAG, con el margen mediano del casuístico.</div>
+<h2>El número</h2><div class='grid g3'>
+<div class='card kpi'><div class='l'>Costo propio anual</div><div class='v'>196,3</div><div class='n'>UF · 280,5 HH</div></div>
+<div class='card kpi'><div class='l'>Precio anual</div><div class='v'>301,6</div><div class='n'>UF · margen 34,9 % · 25,13 UF/mes por sitio</div></div>
+<div class='card kpi'><div class='l'>Cinco años</div><div class='v'>1.508,0</div><div class='n'>UF · contraste: 1.270 UF/año del paquete del competidor</div></div>
+</div>
+<h2>La estructura del servicio: cinco ítems, ninguno sin precio</h2>
+<div class='card'><table><tr><th>Ítem</th><th>Alcance</th><th>HH/año</th><th>Costo UF</th><th>Venta UF</th><th>Base</th></tr>
+<tr><td><b>A. Preventivo en sitio</b></td><td style='color:#bfc9d4;font-size:12.8px'>2 visitas/anio: N1 general (senales, sincronismo, comunicaciones, respaldos, firmware) y N2 funcional con prueba integral anual (inyeccion secundaria, disparo, verificacion con Celda Maestra)</td><td class='n'>56,0</td><td class='n'>39,2</td><td class='n'>60,2</td><td><span class='src '>propuesta_2027 (MEDIDO del modelo propio)</span></td></tr>
+<tr><td><b>B. Monitoreo y guardia remota</b></td><td style='color:#bfc9d4;font-size:12.8px'>Monitoreo continuo (IED, enlaces Maestra, sincronismo, SOE), alarmas automaticas, guardia 24x7 P1-P2, P3-P4 dias habiles, reportes</td><td class='n'>191,5</td><td class='n'>134,0</td><td class='n'>205,9</td><td><span class='src '>propuesta_2027 (SUPUESTO: retainer 8760/12x15%)</span></td></tr>
+<tr><td><b>C. Correctivo a demanda</b></td><td style='color:#bfc9d4;font-size:12.8px'>Diagnostico, solucion y fungibles. Por evento, no por bolsa</td><td class='n'>24,0</td><td class='n'>16,8</td><td class='n'>25,8</td><td><span class='src warn'>SUPUESTO</span></td></tr>
+<tr><td><b>D. Ciberseguridad y control de cambios</b></td><td style='color:#bfc9d4;font-size:12.8px'>Gestion de vulnerabilidades, parches y versiones de firmware, con respaldo y trazabilidad, previa autorizacion</td><td class='n'>9,0</td><td class='n'>6,3</td><td class='n'>9,7</td><td><span class='src warn'>SUPUESTO</span></td></tr>
+<tr><td><b>E. Repuestos y obsolescencia</b></td><td style='color:#bfc9d4;font-size:12.8px'>Plan de repuestos criticos con stock minimo y declaracion de obsolescencia >=10 anios</td><td class='n'>0,0</td><td class='n'>0,0</td><td class='n'>0,0</td><td><span class='src '>SUPUESTO: se ofrece como plan + precio de stock aparte</span></td></tr>
+<tr class='tot'><td colspan='2'>Total anual</td><td class='n'>280,5</td><td class='n'>196,3</td><td class='n'>301,6</td><td></td></tr>
+</table></div>
+<h2>Niveles de servicio</h2>
+<div class='card'><table><tr><th>Sev.</th><th>Ejemplo</th><th>Atención remota</th><th>En sitio / recuperación</th></tr>
+<tr><td><b>P1</b></td><td style='font-size:12.8px;color:#bfc9d4'>Critica: EDAG indisponible, disparo espurio, perdida total de enlace</td><td class='n'><=30 min 24x7</td><td class='n'>Arribo a sitio <=24 h</td></tr>
+<tr><td><b>P2</b></td><td style='font-size:12.8px;color:#bfc9d4'>Alta: perdida de redundancia, senal critica degradada</td><td class='n'><=2 h 24x7</td><td class='n'>En sitio <=24 h; solucion <=48 h</td></tr>
+<tr><td><b>P3</b></td><td style='font-size:12.8px;color:#bfc9d4'>Media: alarma no critica, degradacion menor</td><td class='n'><=1 dia habil</td><td class='n'>Plan de correccion <=5 dias habiles</td></tr>
+<tr><td><b>P4</b></td><td style='font-size:12.8px;color:#bfc9d4'>Baja: consulta, mejora o cambio programado</td><td class='n'><=2 dias habiles</td><td class='n'>Segun planificacion acordada</td></tr>
+</table>
+<div class='src'>Informes: por intervención ≤10 días hábiles, mensual, anual.</div></div>
+<h2>La metodología, leída de los diagramas</h2>
+<div class='card'><div style='font-size:13.5px;color:#bfc9d4'>El anexo de SEIS no es una lista de actividades: son dos flujos con carriles de responsabilidad, puntos de decision y bucles de reproceso. Eso es lo que hay que replicar. Si se copia solo la prosa, se pierde la lógica: quien aprueba, quien ejecuta, cuando se cierra y cuando se repite.</div><div class='src'>Diagramas de flujo del Anexo Tecnico de mantenimiento (8.Detalle Mantenimiento y monitoreo Remoto.pdf, pags. 4 y 6) y PT 131-25 Acciona (pags. 3 y 4). Leidos como imagen, no solo como texto.</div></div>
+<div class='card'><h3 style='margin:0 0 10px;font-size:15px'>Preventivo: ciclo cerrado con doble control de calidad</h3>
+<div class='rot'>Carriles</div><div><span class='pill'>Coordinación de cronogramas y tareas.</span> · <span class='pill'>Aprobación de documentos.</span> · <span class='pill'>Realización de actividades.</span> · <span class='pill'>Análisis de resultados.</span> · <span class='pill'>Conformación y envío de informe.</span></div>
+<div class='rot'>Flujo</div><div><span class='pill'>Inicio</span> · <span class='pill'>Programación del ciclo de mantenimiento preventivo</span> · <span class='pill'>Revisión de Alcance preventivo y criterios de análisis</span> · <span class='pill'>Revisión por especialista de SEIS</span> · <span class='pill'>Programa de trabajo aprobado?</span></div>
+<div class='rot'>Ciclo hasta el cierre</div><div><span class='pill'>Ejecución de Análisis Preventivo Remoto</span> · <span class='pill'>RECOLECCIÓN DE DATOS</span> · <span class='pill'>Elaboración de reporte de servicio preventivo</span> · <span class='pill'>Emisión de informe de servicio preventivo</span> · <span class='pill'>Existen observaciones?</span> · <span class='pill'>INFORME DE SERVICIO FINALIZADO</span></div>
+<table style='margin-top:14px'><tr><th>Decisión</th><th>Rama NO</th><th>Rama SÍ</th></tr>
+<tr><td><b>Programa de trabajo aprobado?</b></td><td class='d'>vuelve a Revisión de Alcance preventivo y criterios de analisis</td><td class='d'>Ejecución de Análisis Preventivo Remoto</td></tr>
+<tr><td><b>Existen observaciones?</b></td><td class='d'>INFORME DE SERVICIO FINALIZADO</td><td class='d'>vuelve a Elaboración de reporte de servicio preventivo</td></tr>
+</table>
+<div class='txt'>Es un ciclo cerrado con doble control de calidad: el programa se aprueba ANTES de ejecutar (y si no se aprueba vuelve atras), y el informe se revisa DESPUES de emitirlo (y si hay observaciones se rehace). La 'recoleccion de datos' es una salida del analisis, no un insumo: el trabajo se hace sobre la plataforma, no sobre lo que mande el cliente.</div>
+</div>
+<div class='card'><h3 style='margin:0 0 10px;font-size:15px'>Correctivo: la bifurcación remoto/terreno es una decisión</h3>
+<div class='rot'>Carriles</div><div><span class='pill'>Detección de fallas</span> · <span class='pill'>Análisis de la falla y coordinación de intervención.</span> · <span class='pill'>Realización de actividades.</span> · <span class='pill'>Análisis de resultados.</span> · <span class='pill'>Conformación y envío de informe.</span></div>
+<div class='rot'>Entradas</div><div><span class='pill'>Supervisión y operación</span> · <span class='pill'>Servicio de monitoreo de SEIS</span></div>
+<div class='rot'>Flujo</div><div><span class='pill'>Inicio</span> · <span class='pill'>Supervisión y operación / Servicio de monitoreo de SEIS</span> · <span class='pill'>EXISTE ALGUNA FALLA?</span> · <span class='pill'>Falla puede ser atendida de manera remota</span> · <span class='pill'>Coordinar intervención remota con especialista de guardia</span> · <span class='pill'>Emisión de procedimiento de intervención</span> · <span class='pill'>Inhabilitación del esquema (si se requiere) e intervención</span> · <span class='pill'>El sistema opera normalmente?</span> · <span class='pill'>Habilitación del sistema y reposición al modo de operación normal</span> · <span class='pill'>Elaboración de informe de servicio y emisión al Cliente</span></div>
+<table style='margin-top:14px'><tr><th>Decisión</th><th>Rama NO</th><th>Rama SÍ</th></tr>
+<tr><td><b>EXISTE ALGUNA FALLA?</b></td><td class='d'>vuelve a Inicio (guardia)</td><td class='d'>Falla puede ser atendida de manera remota</td></tr>
+<tr><td><b>Falla puede ser atendida de manera remota</b></td><td class='d'>Cotizar y coordinar intervención con equipo de terreno</td><td class='d'>Coordinar intervención remota con especialista de guardia -> Emisión de procedimiento de intervención</td></tr>
+<tr><td><b>El sistema opera normalmente?</b></td><td class='d'>vuelve a Inhabilitación del esquema e intervención (reproceso)</td><td class='d'>Habilitación del sistema y reposición al modo de operación normal -> Elaboración de informe de servicio y emision al Cliente</td></tr>
+</table>
+<div class='txt'>La bifurcacion remoto/terreno es una DECISION, no un cambio de proveedor. El mismo flujo atiende las dos, y el desvio a terreno pasa por 'cotizar y coordinar' dentro del mismo proceso. El doble bucle (no opera -> reintentar; hay falla -> guardia) es lo que garantiza que el esquema no queda inhabilitado sin cierre documentado.</div>
+<div class='txt bad'><b>El diagrama confirma lo que dice el texto: si la falla no es remota, el proceso NO la ejecuta, la COTIZA. El servicio vendido como 'SLA 24x7' termina, en la practica, en una cotizacion adicional.</b></div>
+</div>
+<div class='card'><h3 style='margin:0 0 10px;font-size:15px'>Implementación: el orden manda</h3>
+<div><span class='pill'>05 Equipos y Materiales</span> · <span class='pill'>06 Programación y Configuración (en instalaciones de SEIS)</span> · <span class='pill'>07 Ensayos y Adecuaciones (FAT + SAT)</span> · <span class='pill'>08 Puesta en Servicio</span></div>
+<div class='txt'>La etapa 06 se ejecuta en las instalaciones del proveedor, antes de ir a terreno: programar y configurar en fabrica y luego llevar el equipo armado. La adecuacion de tableros existentes ocurre dentro de la etapa 07, antes del SAT. Esto explica por que el plazo se concentra en compras: la ingenieria y la configuracion van en paralelo, no en serie.</div>
+<div class='txt hi'><b>Para los 90 días:</b> El modelo de SEIS encadena 05 compra -> 06 programa en fabrica -> 07 FAT y adecuacion -> 08 PES. Nuestra ventaja no esta en comprimir 06-08, que es lo barato. Esta en adelantar 05: iniciar la compra antes de cerrar la ingenieria de detalle. Eso es exactamente lo que hay que mostrar en la propuesta de 90 dias.</div>
+<div class='src'>PT 131-25 Acciona, pag. 4 (etapas 05-08)</div></div>
+<h2>Qué replicamos y dónde superamos la estructura del competidor</h2>
+<div class='card'><ul>
+<li><b>Replicado:</b> cinco ítems explícitos, escala de severidades P1-P4, informes en tres plazos, declaración de obsolescencia a 10 años. Es una estructura correcta y no hay razón para inventar otra.</li>
+<li><b>Mejora 1 — repuestos.</b> El competidor promete «plan de repuestos críticos y declaración de obsolescencia por al menos 10 años» en el párrafo de alcance, y en la tabla de precios deja los repuestos <span class='bad'>«A cotizar»</span>. Nosotros entregamos el plan dentro del servicio y cotizamos el stock por separado, con precio y plazo declarados.</li>
+<li><b>Mejora 2 — ciberseguridad.</b> Aparece en el alcance del competidor pero <span class='bad'>no tiene línea en la tabla de precios</span>: no se sabe si está incluida en el ítem remoto o se cobra aparte. Nosotros la cotizamos como ítem propio, con HH declarada.</li>
+<li><b>Mejora 3 — correctivo a demanda.</b> El competidor lo cobra por evento y sin bolsa: si hay diez eventos al año, son diez eventos cobrados aparte y el presupuesto anual no se sostiene. Nosotros declaramos una bolsa de horas y decimos qué pasa cuando se agota.</li>
+<li><b>Mejora 4 — presencia real en sitio.</b> El anexo de mantenimiento que el mismo proveedor usa en Acciona excluye el correctivo en sitio («no se encuentra incluido, será cotizado en forma independiente») y da urgencias de fin de semana <span class='bad'>solo por teléfono</span>. Nosotros comprometemos arribo con personal residente en Chile.</li>
+</ul></div>
+<h2>Supuestos declarados <span class='pill'>no tapar</span></h2>
+<div class='card'>
+<div>Las HH de correctivo y ciberseguridad son SUPUESTO propio: no existe BOM de origen. El resto (visitas y remoto) viene de propuesta_2027/propuesta_tasas.json, que a su vez son SUPUESTO declarado sobre el alcance del Anexo II de SEIS.</div><ul>
+<li>Correctivo: 4 eventos/año × 6 h = 24 HH.</li>
+<li>Ciberseguridad: 3 ventanas de parcheo × 3 h = 9 HH.</li>
+<li>El retainer de guardia (8.760 h ÷ 12 sitios × 15 %) sigue siendo el supuesto más frágil del modelo: con menos sitios en cartera, sube.</li>
+</ul>
+<div class='src'>Tasas desde /Users/victorvilche/CONECTA_Proyecto/CONECTA_Conocimiento/prellenado_config_v2.json · línea EDAG · 0,70 UF/h costo · margen 34,9 %</div></div>
+<div class='foot'>Cifras desde dato_mantenimiento.json. Regla del proyecto: costo propio ÷ (1 − margen de la línea); el precio del competidor solo se usa para contrastar, nunca para fijar el nuestro.</div>
+</div></body></html>

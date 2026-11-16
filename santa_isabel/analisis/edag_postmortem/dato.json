@@ -1,0 +1,140 @@
+{
+ "fuente": "Carta DE 08985-26 (TSGF SpA al CEN, 27-oct-2026) con la propuesta comercial SEISNRG 096-26 y la adjudicacion interna. Costos y HH desde CONECTA_Conocimiento/inventario_hw/EDAG.json (38 BOMs) y prellenado_config_v2.json (435 BOMs dedup por OT) y casuistica_boms_detalle.json.",
+ "limitacion": "NO existe el BOM ni la valorizacion de la oferta que CONECTA presento en este proceso: se buscó en el casuistico (0 BOMs con Santa Isabel/TSGF), en ~/Downloads, en ~/Desktop y en el repo Satec. Solo se conoce su PRECIO (1.440,5 UF s/IVA) por la adjudicación interna. La comparación de alcance es por eso aproximada: el ganador cotizó un alcance explícito que CONECTA pudo haber ofrecido completo, parcial o distinto. Antes de concluir hay que abrir la cotización original.",
+ "criterio": "Cada afirmación con su origen. Los costos son medianas medidas de BOMs reales de CONECTA, no tarifas de lista.",
+ "adjudicacion": {
+  "empresa": "TSGF SpA (TotalEnergies) — PFV Santa Isabel",
+  "servicio": "Implementación Celda EDAG PDCE-ZN y PMU",
+  "fecha_propuesta": "16-oct-2026",
+  "adjudicado": "SeisNRG (SEIS S.A., RUT 76.030.718-1)",
+  "comparativa": [
+   {
+    "proveedor": "SeisNRG",
+    "neto_uf": 1920.0,
+    "con_iva_uf": 2284.8,
+    "condicion": "adjudicado"
+   },
+   {
+    "proveedor": "Conecta Ingeniería S.A.",
+    "neto_uf": 1440.5,
+    "con_iva_uf": 1714.2,
+    "condicion": "no adjudicado"
+   }
+  ],
+  "net_amount_usd": 95602.54,
+  "nota_net": "95.602,54 USD no sale de la UF declarada: 2.284,80 UF × 41.194,55 / 978,56 = 96.183,48 USD. Diferencia 581 USD (0,6 %), sin explicar en el documento.",
+  "razon_declarada": "“se considera esta empresa debido a la integridad de los servicios solicitados por el CEN”",
+  "naturaleza_del_documento": "El anexo es un AWARDING REQUEST del sistema de compras de TotalEnergies (SAP), NO el contrato con SEIS. Lo firma Pablo Cortés González como requester (21-oct-2026) con Israel Vázquez Ramírez como Entity responsible, centro de costo TSG-TR, por Docusign. Consecuencia: el precio de SEIS es el que TSGF pidió autorizar, y el flujo de aprobación es interno de la matriz (umbral declarado Amount responsible (> kEUR150); el campo 72.151,00 equivale a 1.751,5 UF — por debajo de las 2.284,80 UF adjudicadas, asi que el tramo lo autoriza con el umbral declarado). No prueba que el contrato esté firmado ni que exista orden de compra: la carta al CEN del 27-oct dice que se encuentra formalizando la adjudicación.",
+  "interlocutor_comercial": "Pablo Cortés González (requester, TSGF). Israel Vázquez Ramírez: entidad responsable."
+ },
+ "hallazgos": [
+  {
+   "id": "H1",
+   "titulo": "El ganador cobró 58 % más y ganó igual",
+   "base": "MEDIDO",
+   "nucleo": "SeisNRG 2.271 UF s/IVA (+76 UF de licencias ELPROS, opcional). CONECTA 1.440,5 UF. El ganador cobró 830,5 UF más por el mismo servicio.",
+   "numeros": [
+    "SeisNRG: 1.920 UF (celda) + 351 UF (PMU) = 2.271 UF s/IVA",
+    "CONECTA: 1.440,5 UF s/IVA",
+    "Diferencia: 830,5 UF = 34.212.074 CLP (UF 41.194,55)",
+    "Razón: el ganador cobró 1,577 veces lo nuestro"
+   ]
+  },
+  {
+   "id": "H2",
+   "titulo": "Se ofertó por debajo del propio casuístico de CONECTA",
+   "base": "MEDIDO",
+   "nucleo": "Con las medianas de 435 BOMs reales, ese alcance vale 1.635 UF de venta y cuesta 1.230 UF. Se ofertó 1.440,5 UF: un margen de 15,7 %, cuando la mediana propia del conjunto (servicio más equipos) es notablemente mayor y la de las líneas de servicio es 34,9 % en EDAG y 40,1 % en PMU.",
+   "numeros": [
+    "EDAG celda local: 536,5 h (n=12) → costo 375,5 UF, venta 536,5 UF",
+    "PMU 1 nodo: 324 h (n=117) → costo 226,8 UF, venta 388,8 UF",
+    "Equipos del BOM del ganador: 433,6 UF de costo (sin margen)",
+    "Total costo 1.229,5 UF · total venta por casuístico 1.635,4 UF",
+    "Margen de la oferta presentada: 15,7 % · mediana propia EDAG 34,9 % (n=20) · PMU 40,1 % (n=161)"
+   ]
+  },
+  {
+   "id": "H3",
+   "titulo": "El margen de los equipos se regaló",
+   "base": "MEDIDO",
+   "nucleo": "En el cálculo propio los equipos entraron a costo (433,6 UF, sin margen). Con la mediana de margen de la línea EDAG (34,9 %) son 151 UF que no se cobraron; con la mediana de 'Otros' (42,0 %, n=272), 182 UF.",
+   "numeros": [
+    "Costo de equipos del BOM del ganador, valorizado con inventario propio: 433,6 UF",
+    "Margen aplicado en la oferta a los equipos: 0 %",
+    "Con la mediana EDAG (34,9 %): 151,3 UF adicionales",
+    "Con la mediana 'Otros' (42,0 %, n=272): 182,1 UF adicionales"
+   ]
+  },
+  {
+   "id": "H4",
+   "titulo": "Se regaló la integración que el ganador cobra y presenta como bonificación",
+   "base": "MEDIDO",
+   "nucleo": "La propuesta del ganador dice textualmente: “En caso de adjudicar a SEISNRG, la Integración de la Celda Local a la Celda Maestra, se Bonifica”. Es decir: la incluye en el precio y la presenta como gesto comercial. No es trabajo no remunerado, es trabajo remunerado vendido como descuento.",
+   "numeros": [
+    "Texto del ganador, pág. 3 de la propuesta 096-26",
+    "En el alcance del ganador: integración a la Celda Maestra + integración al PDC corporativo del CEN",
+    "En el cálculo de CONECTA: tratado como parte del trabajo, sin línea propia"
+   ]
+  },
+  {
+   "id": "H5",
+   "titulo": "El negocio real era el mantenimiento, y no se ofertó",
+   "base": "MEDIDO",
+   "nucleo": "El anexo de mantenimiento y soporte son 1.270 UF al año durante 5 años: 6.350 UF. Es 2,8 veces el valor de la implementación, y se adjudicó junto con ella.",
+   "numeros": [
+    "Preventivo programado (A): 578 UF/año, 2 visitas al año",
+    "Soporte y SLA (B): 692 UF/año, guardia 24x7",
+    "Total anual: 1.270 UF · 5 años: 6.350 UF = 261.585.393 CLP",
+    "Correctivo (C): 111 UF por evento · prueba integral adicional: 144,5 UF por evento",
+    "CONECTA tiene el producto: BOM propio 'Mantenimiento Preventivo EDAGxCE' (REPSOL, 322 h)"
+   ]
+  },
+  {
+   "id": "H6",
+   "titulo": "El ganador vendió haber hecho el estudio del Coordinador",
+   "base": "MEDIDO",
+   "nucleo": "Su argumento de mantenimiento, textual: “SEISNRG elaboró el Estudio para Diseño de Detalle del PDCE Zona Norte del SEN encargado por el CEN […] Por ello, el mantenimiento de la Celda Local de Santa Isabel se ejecuta con conocimiento directo de las lógicas, ajustes e interfaces de la Celda Maestra”. Es el mismo patrón del incumbente en Santa Isabel: quien hace el estudio cobra después la implementación y el mantenimiento.",
+   "numeros": [
+    "Anexo II, sección 7 (Experiencia en el esquema EDAG PDCE-ZN)",
+    "Cita literal del documento",
+    "CONECTA no participó del estudio del PDCE Zona Norte"
+   ]
+  },
+  {
+   "id": "H7",
+   "titulo": "Cinco ítems que el ganador cobró y no aparecen cobrados en nuestra línea",
+   "base": "MEDIDO · alcance del ganador",
+   "nucleo": "Su BOM y su alcance incluyen cinco conceptos que se cotizan aparte o no se incluyen en una oferta estándar. Cada uno es una línea de venta perdida si no está en el precio.",
+   "numeros": [
+    "Licencias ELPROS: 76 UF por punto de conexión (marcado opcional, se cobra aparte)",
+    "Ensayos HIL de la celda: en su alcance, sin línea de precio separada",
+    "Integración al PDC corporativo del CEN: en su alcance",
+    "Mapa de señales por sitio: en su alcance, a disposición de cada mandante",
+    "Adecuación de toma de señales TC/TP y SSAA: en su alcance, hasta 25 m"
+   ]
+  },
+  {
+   "id": "H8",
+   "titulo": "Tres puertas que el ganador dejó abiertas",
+   "base": "MEDIDO",
+   "nucleo": "Sus exclusiones explícitas (punto 11) son tres alcances que la cuenta Santa Isabel todavía necesita y que nadie está cubriendo con la implementación ya adjudicada.",
+   "numeros": [
+    "Excluye Estudios Sistémicos del CEN: EFP, ET y ECAP (literal b)",
+    "Excluye enlaces Celda Local–Celda Maestra en S/E Antofagasta, propiedad de Engie (literal o)",
+    "Excluye adecuaciones de SCADA de los parques y subestaciones vinculadas (literal l)"
+   ]
+  },
+  {
+   "id": "H9",
+   "titulo": "Dos inconsistencias del paquete adjudicado",
+   "base": "MEDIDO",
+   "nucleo": "El plazo que se le prometió al Coordinador y el que dice la oferta no es el mismo, y el monto en dólares no sale de la UF declarada.",
+   "numeros": [
+    "Carta al CEN: 120 días de plazo de implementación",
+    "Propuesta 096-26, punto 3: 140 días de plazo de entrega (20 días de diferencia)",
+    "Net amount 95.602,54 USD vs 96.183,48 USD recalculado (0,6 % de diferencia)"
+   ]
+  }
+ ],
+ "regla": "El precio no se fija por lo que cobra el competidor ni por lo que el cliente espera. Se fija por el costo propio medido más el margen de la línea según el propio casuístico. Después se ajusta hacia abajo solo con una razón explícita y por escrito."
+}

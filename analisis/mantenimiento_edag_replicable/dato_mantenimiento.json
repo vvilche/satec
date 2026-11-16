@@ -1,0 +1,207 @@
+{
+ "titulo": "Servicio de mantenimiento EDAG/PDCE — estructura replicable",
+ "fuente_tasas": "/Users/victorvilche/CONECTA_Proyecto/CONECTA_Conocimiento/prellenado_config_v2.json",
+ "uf_h_costo": 0.7,
+ "margen_pct": 34.9,
+ "supuestos": {
+  "_nota": "Las HH de correctivo y ciberseguridad son SUPUESTO propio: no existe BOM de origen. El resto (visitas y remoto) viene de propuesta_2027/propuesta_tasas.json, que a su vez son SUPUESTO declarado sobre el alcance del Anexo II de SEIS.",
+  "correctivo_eventos_anio": 4,
+  "correctivo_h_por_evento": 6,
+  "ciberseg_parches_anio": 3,
+  "ciberseg_h_por_ventana": 3
+ },
+ "items": [
+  {
+   "item": "A. Preventivo en sitio",
+   "alcance": "2 visitas/anio: N1 general (senales, sincronismo, comunicaciones, respaldos, firmware) y N2 funcional con prueba integral anual (inyeccion secundaria, disparo, verificacion con Celda Maestra)",
+   "hh": 56.0,
+   "uf_h_costo": 0.7,
+   "costo_uf": 39.2,
+   "margen_pct": 34.9,
+   "venta_uf": 60.2,
+   "base": "propuesta_2027 (MEDIDO del modelo propio)"
+  },
+  {
+   "item": "B. Monitoreo y guardia remota",
+   "alcance": "Monitoreo continuo (IED, enlaces Maestra, sincronismo, SOE), alarmas automaticas, guardia 24x7 P1-P2, P3-P4 dias habiles, reportes",
+   "hh": 191.5,
+   "uf_h_costo": 0.7,
+   "costo_uf": 134.0,
+   "margen_pct": 34.9,
+   "venta_uf": 205.9,
+   "base": "propuesta_2027 (SUPUESTO: retainer 8760/12x15%)"
+  },
+  {
+   "item": "C. Correctivo a demanda",
+   "alcance": "Diagnostico, solucion y fungibles. Por evento, no por bolsa",
+   "hh": 24,
+   "uf_h_costo": 0.7,
+   "costo_uf": 16.8,
+   "margen_pct": 34.9,
+   "venta_uf": 25.8,
+   "base": "SUPUESTO"
+  },
+  {
+   "item": "D. Ciberseguridad y control de cambios",
+   "alcance": "Gestion de vulnerabilidades, parches y versiones de firmware, con respaldo y trazabilidad, previa autorizacion",
+   "hh": 9,
+   "uf_h_costo": 0.7,
+   "costo_uf": 6.3,
+   "margen_pct": 34.9,
+   "venta_uf": 9.7,
+   "base": "SUPUESTO"
+  },
+  {
+   "item": "E. Repuestos y obsolescencia",
+   "alcance": "Plan de repuestos criticos con stock minimo y declaracion de obsolescencia >=10 anios",
+   "hh": 0.0,
+   "uf_h_costo": 0.7,
+   "costo_uf": 0.0,
+   "margen_pct": 34.9,
+   "venta_uf": 0.0,
+   "base": "SUPUESTO: se ofrece como plan + precio de stock aparte"
+  }
+ ],
+ "sla": [
+  [
+   "P1",
+   "Critica: EDAG indisponible, disparo espurio, perdida total de enlace",
+   "<=30 min 24x7",
+   "Arribo a sitio <=24 h"
+  ],
+  [
+   "P2",
+   "Alta: perdida de redundancia, senal critica degradada",
+   "<=2 h 24x7",
+   "En sitio <=24 h; solucion <=48 h"
+  ],
+  [
+   "P3",
+   "Media: alarma no critica, degradacion menor",
+   "<=1 dia habil",
+   "Plan de correccion <=5 dias habiles"
+  ],
+  [
+   "P4",
+   "Baja: consulta, mejora o cambio programado",
+   "<=2 dias habiles",
+   "Segun planificacion acordada"
+  ]
+ ],
+ "informes": {
+  "por_intervencion_dh": 10,
+  "mensual": true,
+  "anual": true
+ },
+ "total_anio_costo_uf": 196.3,
+ "total_anio_venta_uf": 301.6,
+ "cinco_anios_venta_uf": 1508.0,
+ "contraste": {
+  "seis_santa_isabel_anio": 1270,
+  "seis_acciona_mes_por_parque": 49.5,
+  "seis_acciona_anio_por_parque": 594
+ },
+ "mes_por_sitio_uf": 25.13,
+ "nota_repuestos": "SEIS promete 'plan de repuestos criticos y declaracion de obsolescencia 10 anios' y en la misma tabla los deja 'A cotizar'. Nosotros entregamos el plan dentro del servicio y cotizamos el STOCK por separado, con precio y plazo declarados.",
+ "metodologia": {
+  "fuente": "Diagramas de flujo del Anexo Tecnico de mantenimiento (8.Detalle Mantenimiento y monitoreo Remoto.pdf, pags. 4 y 6) y PT 131-25 Acciona (pags. 3 y 4). Leidos como imagen, no solo como texto.",
+  "por_que_importa": "El anexo de SEIS no es una lista de actividades: son dos flujos con carriles de responsabilidad, puntos de decision y bucles de reproceso. Eso es lo que hay que replicar. Si se copia solo la prosa, se pierde la lógica: quien aprueba, quien ejecuta, cuando se cierra y cuando se repite.",
+  "preventivo": {
+   "carriles": [
+    "Coordinación de cronogramas y tareas.",
+    "Aprobación de documentos.",
+    "Realización de actividades.",
+    "Análisis de resultados.",
+    "Conformación y envío de informe."
+   ],
+   "flujo": [
+    "Inicio",
+    "Programación del ciclo de mantenimiento preventivo",
+    "Revisión de Alcance preventivo y criterios de análisis",
+    "Revisión por especialista de SEIS",
+    "Programa de trabajo aprobado?"
+   ],
+   "decisiones": [
+    {
+     "pregunta": "Programa de trabajo aprobado?",
+     "NO": "vuelve a Revisión de Alcance preventivo y criterios de analisis",
+     "SI": "Ejecución de Análisis Preventivo Remoto"
+    },
+    {
+     "pregunta": "Existen observaciones?",
+     "SI": "vuelve a Elaboración de reporte de servicio preventivo",
+     "NO": "INFORME DE SERVICIO FINALIZADO"
+    }
+   ],
+   "ciclo_tras_aprobacion": [
+    "Ejecución de Análisis Preventivo Remoto",
+    "RECOLECCIÓN DE DATOS",
+    "Elaboración de reporte de servicio preventivo",
+    "Emisión de informe de servicio preventivo",
+    "Existen observaciones?",
+    "INFORME DE SERVICIO FINALIZADO"
+   ],
+   "lectura": "Es un ciclo cerrado con doble control de calidad: el programa se aprueba ANTES de ejecutar (y si no se aprueba vuelve atras), y el informe se revisa DESPUES de emitirlo (y si hay observaciones se rehace). La 'recoleccion de datos' es una salida del analisis, no un insumo: el trabajo se hace sobre la plataforma, no sobre lo que mande el cliente."
+  },
+  "correctivo": {
+   "carriles": [
+    "Detección de fallas",
+    "Análisis de la falla y coordinación de intervención.",
+    "Realización de actividades.",
+    "Análisis de resultados.",
+    "Conformación y envío de informe."
+   ],
+   "entradas": [
+    "Supervisión y operación",
+    "Servicio de monitoreo de SEIS"
+   ],
+   "flujo": [
+    "Inicio",
+    "Supervisión y operación / Servicio de monitoreo de SEIS",
+    "EXISTE ALGUNA FALLA?",
+    "Falla puede ser atendida de manera remota",
+    "Coordinar intervención remota con especialista de guardia",
+    "Emisión de procedimiento de intervención",
+    "Inhabilitación del esquema (si se requiere) e intervención",
+    "El sistema opera normalmente?",
+    "Habilitación del sistema y reposición al modo de operación normal",
+    "Elaboración de informe de servicio y emisión al Cliente"
+   ],
+   "decisiones": [
+    {
+     "pregunta": "EXISTE ALGUNA FALLA?",
+     "NO": "vuelve a Inicio (guardia)",
+     "SI": "Falla puede ser atendida de manera remota"
+    },
+    {
+     "pregunta": "Falla puede ser atendida de manera remota",
+     "SI": "Coordinar intervención remota con especialista de guardia -> Emisión de procedimiento de intervención",
+     "NO": "Cotizar y coordinar intervención con equipo de terreno"
+    },
+    {
+     "pregunta": "El sistema opera normalmente?",
+     "NO": "vuelve a Inhabilitación del esquema e intervención (reproceso)",
+     "SI": "Habilitación del sistema y reposición al modo de operación normal -> Elaboración de informe de servicio y emision al Cliente"
+    }
+   ],
+   "lectura": "La bifurcacion remoto/terreno es una DECISION, no un cambio de proveedor. El mismo flujo atiende las dos, y el desvio a terreno pasa por 'cotizar y coordinar' dentro del mismo proceso. El doble bucle (no opera -> reintentar; hay falla -> guardia) es lo que garantiza que el esquema no queda inhabilitado sin cierre documentado.",
+   "hallazgo": "El diagrama confirma lo que dice el texto: si la falla no es remota, el proceso NO la ejecuta, la COTIZA. El servicio vendido como 'SLA 24x7' termina, en la practica, en una cotizacion adicional."
+  },
+  "propuesta_CONECTA": {
+   "preventivo": "Replicar el flujo con los mismos cinco carriles. Cambio único: la 'recoleccion de datos' se hace tambien sobre el registro local del IED (SOE y perturbaciones), no solo sobre plataforma propia. Eso da al cliente evidencia que no depende del proveedor.",
+   "correctivo": "Replicar la bifurcacion remoto/terreno PERO con el desvio ya cubierto: la bolsa de correctivo (item C) incluye el viaje, asi el cliente no recibe una cotizacion cada vez que la falla no se arregla por telefono. Es la diferencia comercial mas clara y la mas facil de explicar.",
+   "ciberseguridad": "Se agrega como sexto carril con ventana de parcheo aprobada por el cliente y rollback documentado."
+  },
+  "diagrama_implementacion": {
+   "fuente": "PT 131-25 Acciona, pag. 4 (etapas 05-08)",
+   "flujo": [
+    "05 Equipos y Materiales",
+    "06 Programación y Configuración (en instalaciones de SEIS)",
+    "07 Ensayos y Adecuaciones (FAT + SAT)",
+    "08 Puesta en Servicio"
+   ],
+   "lectura": "La etapa 06 se ejecuta en las instalaciones del proveedor, antes de ir a terreno: programar y configurar en fabrica y luego llevar el equipo armado. La adecuacion de tableros existentes ocurre dentro de la etapa 07, antes del SAT. Esto explica por que el plazo se concentra en compras: la ingenieria y la configuracion van en paralelo, no en serie.",
+   "implicancia_para_90_dias": "El modelo de SEIS encadena 05 compra -> 06 programa en fabrica -> 07 FAT y adecuacion -> 08 PES. Nuestra ventaja no esta en comprimir 06-08, que es lo barato. Esta en adelantar 05: iniciar la compra antes de cerrar la ingenieria de detalle. Eso es exactamente lo que hay que mostrar en la propuesta de 90 dias."
+  }
+ }
+}

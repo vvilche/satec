@@ -1,0 +1,113 @@
+<!doctype html><html lang='es'><head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>Santa Isabel · Tabla de resultados · molde B</title>
+<style>
+:root{--azul:#16233f;--teal:#0a9aa8;--rojo:#b3402e;--verde:#1a7f4b;--ambar:#8a6a12;
+      --tinta:#151a21;--gris:#5b6470;--linea:#e2e7ee;--fondo:#f5f7fa;--blanco:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--tinta);
+     font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 22px 60px}
+header{border-left:5px solid var(--teal);padding:4px 0 4px 18px;margin-bottom:24px}
+h1{font-size:24px;margin:0 0 6px;color:var(--azul);letter-spacing:-.2px}
+h2{font-size:15px;color:var(--azul);margin:28px 0 10px;padding-bottom:6px;
+   border-bottom:1px solid var(--linea);text-transform:uppercase;letter-spacing:.8px}
+.sub{color:var(--gris);font-size:13px}
+table{width:100%;border-collapse:collapse;background:var(--blanco);border-radius:8px;
+      overflow:hidden;box-shadow:0 1px 2px rgba(20,30,50,.06);font-size:13.5px;margin-bottom:8px}
+th{background:var(--azul);color:#fff;text-align:left;padding:9px 12px;font-size:10.5px;
+   text-transform:uppercase;letter-spacing:.7px;font-weight:600}
+td{padding:9px 12px;border-top:1px solid var(--linea);vertical-align:top}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.total td{font-weight:700;background:#f2fbf4}
+tr.sep td{border-top:2px solid var(--azul)}
+.tag{font-size:10px;letter-spacing:.6px;padding:2px 7px;border-radius:4px;font-weight:600}
+.m{background:#e6f6ec;color:var(--verde);border:1px solid #b8e0c8}
+.s{background:#fdf4e3;color:var(--ambar);border:1px solid #e8d9a8}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:10px}
+.kpi{background:var(--blanco);border:1px solid var(--linea);border-radius:10px;padding:14px 16px}
+.kpi .n{font-size:23px;font-weight:700;color:var(--azul);line-height:1.15;font-variant-numeric:tabular-nums}
+.kpi .l{font-size:11px;color:var(--gris);text-transform:uppercase;letter-spacing:.6px;margin-top:5px}
+.kpi.rojo .n{color:var(--rojo)} .kpi.verde .n{color:var(--verde)}
+.nota{background:#fff8e6;border:1px solid #e8d9a8;border-radius:8px;padding:11px 15px;
+      font-size:12.5px;color:#6b5416;margin:10px 0}
+.foot{margin-top:26px;padding-top:12px;border-top:1px solid var(--linea);font-size:11.5px;color:var(--gris)}
+</style></head><body><div class='wrap'>
+
+<header><h1>Santa Isabel · tabla de resultados</h1>
+<div class='sub'>Celda EDAG PDCE-ZN + PMU · propuesta sobre molde B de EDAG (BOM South Energy)
+ · cálculo propio, no precio de lista</div></header>
+
+<div class='kpis'>
+  <div class='kpi'><div class='n'>295,5 h</div><div class='l'>HH mantenimiento al año</div></div>
+  <div class='kpi'><div class='n'>317,7 UF</div><div class='l'>mantenimiento anual</div></div>
+  <div class='kpi rojo'><div class='n'>−75,0 %</div><div class='l'>vs lo adjudicado a SEIS</div></div>
+  <div class='kpi verde'><div class='n'>1.939,3 UF</div><div class='l'>total primer año</div></div>
+</div>
+
+<h2>1 · Horas, por actividad</h2>
+<table><thead><tr><th>Actividad</th><th class='num'>HH</th><th>Base</th><th>Fuente</th></tr></thead><tbody>
+<tr><td>Visita de mantenimiento preventivo</td><td class='num'>36,0</td><td><span class='tag m'>MEDIDO</span></td><td class='sub'>BOM South Energy · “Visita de Mtto preventivo”</td></tr>
+<tr><td>Visita de mantenimiento preventivo 2</td><td class='num'>18,0</td><td><span class='tag m'>MEDIDO</span></td><td class='sub'>BOM South Energy · “Visita de Mtto preventivo 2”</td></tr>
+<tr><td>Visita correctiva (1 al año, incluida)</td><td class='num'>72,0</td><td><span class='tag m'>MEDIDO</span></td><td class='sub'>BOM South Energy · “Mantenimiento CORRECTIVO”</td></tr>
+<tr><td>Reportes (uno por visita)</td><td class='num'>36,0</td><td><span class='tag m'>MEDIDO</span></td><td class='sub'>BOM South Energy · 27 h preventivo + 9 h correctivo</td></tr>
+<tr><td>Soporte remoto anual</td><td class='num'>24,0</td><td><span class='tag m'>MEDIDO</span></td><td class='sub'>Oferta comercial del molde · “24 HH Soporte remoto anual”</td></tr>
+<tr><td>Retainer de monitoreo 8×5</td><td class='num'>109,5</td><td><span class='tag s'>SUPUESTO</span></td><td class='sub'>8.760 h ÷ 12 sitios × 15 % (heredado de la propuesta 2027)</td></tr>
+<tr class='total'><td>Total</td><td class='num'>295,5</td><td></td><td></td></tr>
+</tbody></table>
+<div class='nota'><b>Una sola línea no está medida.</b> El retainer de guardia es el único supuesto:
+depende de cuántos sitios comparten la guardia. Con menos de 12 sitios en cartera, sube.</div>
+
+<h2>2 · Precio del mantenimiento</h2>
+<table><thead><tr><th>Concepto</th><th class='num'>UF</th><th class='num'>CLP (UF 41.194,55)</th></tr></thead><tbody>
+<tr><td>Costo de las 295,5 HH (0,7 UF/h)</td><td class='num'>206,8</td><td class='num'>8.519.033</td></tr>
+<tr><td><b>Precio de venta</b> (margen EDAG 34,9 % mediano)</td><td class='num'><b>317,7</b></td><td class='num'><b>13.087.509</b></td></tr>
+<tr><td>5 años</td><td class='num'>1.588,5</td><td class='num'>65.437.543</td></tr>
+</tbody></table>
+<div class='sub'>El margen es la mediana de la línea EDAG del casuístico propio, no un porcentaje elegido.</div>
+
+<h2>3 · Comparación con lo adjudicado a SEIS</h2>
+<table><thead><tr><th>Concepto</th><th class='num'>SEIS</th><th class='num'>CONECTA</th><th class='num'>Diferencia</th></tr></thead><tbody>
+<tr><td>Preventivo en terreno</td><td class='num'>578,0 UF</td><td class='num'>incluido</td><td class='num'>—</td></tr>
+<tr><td>Soporte / SLA</td><td class='num'>692,0 UF</td><td class='num'>incluido</td><td class='num'>—</td></tr>
+<tr><td>Correctivo al año</td><td class='num'>111 UF por evento</td><td class='num'>1 visita de 72 h incluida</td><td class='num'>−111 UF por evento</td></tr>
+<tr class='sep'><td><b>Total anual</b></td><td class='num'><b>1.270,0 UF</b></td><td class='num'><b>317,7 UF</b></td><td class='num'><b>−952,3 UF (−75,0 %)</b></td></tr>
+<tr class='total'><td>Total 5 años</td><td class='num'>6.350,0 UF</td><td class='num'>1.588,5 UF</td><td class='num'>−4.761,5 UF</td></tr>
+</tbody></table>
+
+<h2>4 · Qué incluye cada uno</h2>
+<table><thead><tr><th></th><th>CONECTA (molde B)</th><th>SEIS (Anexo II)</th></tr></thead><tbody>
+<tr><td>Visitas preventivas</td><td>2 al año (36 h + 18 h), con prueba de inyección</td><td>2 al año</td></tr>
+<tr><td>Visita correctiva</td><td><b>1 al año incluida, sin tope de atenciones</b></td><td>111 UF por evento</td></tr>
+<tr><td>Reportes</td><td>36 h presupuestadas, uno por visita</td><td>Mencionados, sin HH</td></tr>
+<tr><td>Soporte remoto</td><td>24 h al año, declaradas</td><td>692 UF de guardia 24×7 sin HH declaradas</td></tr>
+<tr><td>Horario</td><td>Hábiles 8:30–18:30, por escrito</td><td>Remoto 24×7 con SLA P1/P2/P3/P4</td></tr>
+<tr><td>Arribo a sitio P1</td><td>No se promete plazo</td><td>≤ 24 h (con nota de desviación)</td></tr>
+<tr><td>Penalidades</td><td>A negociar</td><td>Ninguna en el documento</td></tr>
+<tr><td>Base de las horas</td><td><b>Cada hora sale de un BOM propio</b></td><td>No declara desglose</td></tr>
+<tr><td>Repuestos</td><td>Por evento</td><td>“A cotizar”</td></tr>
+</tbody></table>
+<div class='nota'><b>Lo que ellos tienen y nosotros no:</b> SLA por severidad escrito, cobertura 24×7
+y la operación de la Celda Maestra. Si el cliente los exige, se cotizan aparte. Esta propuesta <b>no</b> los ofrece.</div>
+
+<h2>5 · Implementación (heredada de la propuesta 2027, sin cambios)</h2>
+<table><thead><tr><th>Partida</th><th class='num'>HH</th><th class='num'>Venta UF</th></tr></thead><tbody>
+<tr><td>Implementación celda EDAG</td><td class='num'>536,5</td><td class='num'>576,9</td></tr>
+<tr><td>Implementación PMU (1 nodo)</td><td class='num'>324,0</td><td class='num'>378,6</td></tr>
+<tr><td>Equipos (valorizados con inventario propio)</td><td class='num'>—</td><td class='num'>666,1</td></tr>
+<tr class='total'><td>Total implementación (margen 36,1 %)</td><td class='num'>860,5</td><td class='num'>1.621,6</td></tr>
+</tbody></table>
+
+<h2>6 · Total primer año</h2>
+<table><thead><tr><th>Partida</th><th class='num'>UF</th><th class='num'>CLP</th></tr></thead><tbody>
+<tr><td>Implementación EDAG + PMU</td><td class='num'>1.621,6</td><td class='num'>66.801.082</td></tr>
+<tr><td>Mantenimiento año 1</td><td class='num'>317,7</td><td class='num'>13.087.509</td></tr>
+<tr class='total'><td>Total primer año</td><td class='num'>1.939,3</td><td class='num'>79.888.591</td></tr>
+</tbody></table>
+
+<div class='foot'>Fuentes: <b>HH</b> — <code>260125 - South Energy - Mtto EDAGxCE Rev 0.xlsm</code>, hoja “Calculo HH”.
+<b>Precio y margen</b> — <code>prellenado_config_v2.json</code> (uf_por_hh_por_linea y margenes_por_linea, línea EDAG).
+<b>Competidor</b> — Anexo II de la propuesta 096-26 de SEISNRG, págs. 15–16 (solo contraste, no entra al cálculo).
+Generado desde <code>analisis/propuesta_sonnedix/propuesta_sonnedix.json</code>; verificado con 32 chequeos.</div>
+
+</div></body></html>

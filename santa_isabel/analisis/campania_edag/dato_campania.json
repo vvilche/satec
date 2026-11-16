@@ -1,0 +1,531 @@
+{
+ "titulo": "Campaña EDAG · donde el paquete del competidor no cierra",
+ "subtitulo": "PFV Santa Isabel · Celda EDAG PDCE-ZN y PMU · propuesta 096-26 de SEISNRG, adjudicada a TSGF el 21-oct-2026",
+ "uso": "Este documento lleva citas textuales del documento del competidor y precios adjudicados. No se envía a nadie fuera de CONECTA. Lo que se envía es un mensaje redactado a partir de él, sin citar el documento ni el precio.",
+ "que_es": "El análisis del paquete completo de SEISNRG (carta DE 08985-26: propuesta comercial, anexo técnico y anexo de mantenimiento) contrastado con la evidencia del Coordinador Eléctrico Nacional. Cada afirmación trae su cita y su página. El objetivo no es desacreditar al competidor: es mostrar que el paquete, tal como está escrito, deja abiertos trabajos que TSGF va a tener que contratar igual.",
+ "kpis": [
+  {
+   "valor": "1.270 UF",
+   "label": "mantenimiento al año, a 5 años: 6.350 UF",
+   "tono": ""
+  },
+  {
+   "valor": "17",
+   "label": "errores con cita y página en el paquete",
+   "tono": ""
+  },
+  {
+   "valor": "6",
+   "label": "trabajos excluidos que TSGF necesita igual",
+   "tono": ""
+  },
+  {
+   "valor": "30",
+   "label": "coordinados respondieron la circular DE 05315-26",
+   "tono": "teal"
+  },
+  {
+   "valor": "82.208 EUR",
+   "label": "monto adjudicado, bajo el umbral de 150 kEUR",
+   "tono": "teal"
+  }
+ ],
+ "precios": {
+  "lineas": [
+   {
+    "item": "1.1A",
+    "descripcion": "Implementación EDAG en PFV Santa Isabel: relevamiento, ingeniería, celda local, instalación, adecuación, configuración y puesta en servicio",
+    "unitario_uf": 1980,
+    "cantidad": 1,
+    "subtotal_uf": 1920,
+    "con_iva_uf": 2284.8
+   },
+   {
+    "item": "1.1B",
+    "descripcion": "Implementación PMU en PFV Santa Isabel: medición de un nodo, relevamiento, ingeniería, celda local, instalación y puesta en servicio",
+    "unitario_uf": 351,
+    "cantidad": 1,
+    "subtotal_uf": 351,
+    "con_iva_uf": 417.69
+   },
+   {
+    "item": "1.2",
+    "descripcion": "Licencias ELPROS, un punto de conexión (la propia propuesta las marca como opcionales)",
+    "unitario_uf": 76,
+    "cantidad": 1,
+    "subtotal_uf": 76,
+    "con_iva_uf": 90.44
+   }
+  ],
+  "totales": {
+   "neto_uf": 2271,
+   "con_iva_uf": 2284.8,
+   "elpros_uf": 76,
+   "neto_con_elpros_uf": 2347,
+   "con_iva_con_elpros_uf": 2792.93
+  },
+  "montos": [
+   {
+    "etiqueta": "Total sin IVA de la propuesta",
+    "fuente": "propuesta 096-26, pág. 2 del anexo",
+    "uf": 2271,
+    "usd": 95602.54,
+    "descripcion": "Celda más PMU, sin licencias ELPROS. En dólares al tipo de cambio del propio documento: 95.602,54 USD."
+   },
+   {
+    "etiqueta": "Monto adjudicado internamente",
+    "fuente": "Awarding Request SAP, 21-oct-2026, pág. 2 del PDF",
+    "uf": 2284.8,
+    "usd": 96183.48,
+    "descripcion": "El net amount dice 95.602,54 USD, pero 2.284,80 UF al tipo de cambio declarado (4.119.455 UF/CLP y 978,56 USD/CLP) dan 96.183,48 USD: 581 USD de diferencia sin explicación en el documento."
+   },
+   {
+    "etiqueta": "Valor de la celda EDAG sola, con IVA",
+    "fuente": "1.920 UF × 1,19",
+    "uf": 2284.8,
+    "usd": 96183.48,
+    "descripcion": "Coincide exactamente con el monto adjudicado. Es decir: lo que se autorizó internamente es la celda EDAG, y la PMU de 351 UF no está en esa cifra."
+   },
+   {
+    "etiqueta": "Proposal Gross Amount del competidor perdedor",
+    "fuente": "misma hoja de comparación de precios",
+    "uf": 1440.5,
+    "usd": 60640.89,
+    "descripcion": "La segunda oferta que se evaluó en el mismo proceso. El adjudicado cobró 33,3 % más que esa oferta."
+   }
+  ],
+  "notas": [
+   "El unitario de la celda es 1.980 UF y el subtotal 1.920 UF: hay 60 UF de descuento (3,0 %) aplicadas sin una línea de descuento en el documento. No hay forma de saber a qué corresponde.",
+   "El campo de monto del awarding request (72.151,00) equivale a 1.751,5 UF. No es el producto de ninguna línea de la propuesta: ninguna combinación de 1.920, 351 ni 76 UF da 1.751,5.",
+   "El campo de umbral de aprobación dice 150.000 EUR y el monto son 82.208 EUR, así que la segunda firma aparece como 'Not required'. El proceso se cumplió, pero la adjudicación no tuvo doble control económico. (82.208 EUR sale de 96.183,48 USD ÷ 1,17, el tipo de cambio declarado en el propio documento.)",
+   "El encabezado del awarding request dice '31oct23': la plantilla es de 2023 y nadie actualizó la fecha en un documento de 2026.",
+   "La propuesta declara 30 días de vigencia desde el 16-oct-2026: vence el 15-nov-2026. Pasada esa fecha el competidor puede revisar precio antes de emitir la orden de compra."
+  ]
+ },
+ "comparativa": {
+  "filas": [
+   {
+    "proveedor": "SEISNRG (Sistemas Eléctricos Ingeniería y Servicios S.A.)",
+    "neto_uf": 1920,
+    "con_iva_uf": 2284.8,
+    "usd": 95602.54,
+    "condicion": "Adjudicado"
+   },
+   {
+    "proveedor": "Conecta Ingeniería S.A.",
+    "neto_uf": 1440.5,
+    "con_iva_uf": 1714.2,
+    "usd": 60640.89,
+    "condicion": "No adjudicado"
+   }
+  ],
+  "lectura": "Comparación de la hoja de adjudicación del sistema de compras de TotalEnergies. La razón que consta por escrito para elegir al competidor no es técnica ni de precio: 'se considera esta empresa debido a la integridad de los servicios solicitados por el CEN'."
+ },
+ "hallazgos": [
+  {
+   "id": "E1",
+   "base": "MEDIDO",
+   "titulo": "El plazo que se le prometió al Coordinador no existe en la propuesta",
+   "cita": "De acuerdo con la propuesta presentada por SEIS, el plazo de implementación es de 120 días.",
+   "pagina": "carta DE 08985-26 al CEN, 27-oct-2026, página 1",
+   "problema": "La propuesta 096-26 dice 140 días en su punto 3 (Plazo de entrega). Son 20 días de diferencia entre lo que el cliente declaró al regulador y lo que el proveedor firmó. Además, la carta presenta el plazo como comprometido mientras reconoce que está 'revisando con el contratista' cómo reducirlo.",
+   "consecuencia": "Si TSGF declara 120 días al CEN y el proveedor entrega en 140, el incumplimiento es del cliente, no del proveedor. El CEN ya le abrió un expediente por esto mismo.",
+   "puerta": "El primer entregable de todo el paquete es un cronograma que resista una auditoría del CEN. Nadie lo está ofreciendo."
+  },
+  {
+   "id": "E2",
+   "base": "MEDIDO",
+   "titulo": "El plazo depende de un contrato de cuatro sitios que no existe",
+   "cita": "Los plazos de tiempo informados se podrán optimizará en función de la información proporcionada por el cliente, la aprobaciones de Ingeniería en tiempo y forma, considerando realizar un único proyecto por los cuatros sitios en conjunto.",
+   "pagina": "propuesta 096-26, punto 3, página 3",
+   "problema": "El plazo está condicionado por escrito a ejecutar los cuatro sitios como un solo proyecto. Lo que se está adjudicando es una celda en Santa Isabel. Es una condición que no se cumple y que el proveedor puede invocar para ampliar plazo cuando quiera.",
+   "consecuencia": "Cualquier atraso tiene defensa escrita. Y el precio también: la nota de la página 2 dice que 'cualquier adjudicación parcial anulará estos precios y requerirá una revalorización formal'.",
+   "puerta": "Cualquier oferta de CONECTA que se comprometa con un plazo firme para un alcance definido gana la comparación sin tocar el precio."
+  },
+  {
+   "id": "E3",
+   "base": "MEDIDO",
+   "titulo": "La fila del total no suma las columnas",
+   "cita": "Preventivo programado (A) 578 578 578 578 578 2.890 2 visitas/año · Soporte correctivo / SLA (B) 692 692 692 692 692 3.460",
+   "pagina": "Anexo II, sección 10, página 16",
+   "problema": "La aritmética cuadra: 578 + 692 = 1.270, y 1.270 × 5 = 6.350. El error es de formato y es el que importa en una auditoría: la misma tabla mezcla dos encabezados. Las dos primeras filas se leen como columna de cinco años (578 578 578 578 578 → 2.890) y la última como fila de cinco años con dos columnas por año. El lector no puede saber si 2.890 es el total de cinco años o de diez, porque el ítem A son dos visitas al año: cinco años son diez visitas por 289 UF cada una, y la tabla nunca lo dice. Un comprador que pide aclarar la tabla tiene razón, y el proveedor no tiene con qué responderla sin rehacerla.",
+   "consecuencia": "Una tabla de precios que hay que traducir no es una tabla de precios. Y es exactamente el tipo de cosa que se pide aclarar cuando el CEN audita el anexo de mantenimiento."
+  },
+  {
+   "id": "E4",
+   "base": "MEDIDO",
+   "titulo": "Promete arribo en 24 horas con el personal declarado fuera de Chile",
+   "cita": "El personal considerado para el desarrollo y pruebas del suministro corresponde a las empresas SEIS S.A. y Distrocuyo S.A. No se considera personal local para supervisión de faena.",
+   "pagina": "Anexo I, consideraciones especiales, literal f, página 14",
+   "problema": "El nivel de servicio del Anexo II promete atención remota en 30 minutos y arribo a sitio en 24 horas para P1. La tabla de equipo de trabajo declara once profesionales con trayectoria en Argentina, y el literal f dice explícitamente que no hay personal local. La nota del Anexo II reconoce la desviación: 'por la localización de la central en el norte de Chile'.",
+   "consecuencia": "El SLA de 24 horas no tiene soporte humano declarado que lo cumpla. Cuando falle la celda en febrero, el que viaja es quien esté disponible.",
+   "puerta": "Mantenimiento con recurso local o con un acuerdo de respuesta verificable en sitio. Es una pregunta que el cliente puede hacer y el competidor no puede responder."
+  },
+  {
+   "id": "E5",
+   "base": "MEDIDO",
+   "titulo": "El SLA promete por la tabla de severidades y cobra por la tabla de eventos",
+   "cita": "P2 Alta  Pérdida de redundancia, señal crítica degradada  ≤ 2 h, 24x7  En sitio ≤ 24 h; solución ≤ 48 h",
+   "pagina": "Anexo II, niveles de servicio, página 15",
+   "problema": "El contrato incluye dos visitas preventivas al año (ítem A, 578 UF) y monitoreo remoto (ítem B, 692 UF). Toda presencia en sitio fuera de esas dos visitas es correctivo, ítem C, a 111 UF por evento. No hay crédito de servicio, penalidad ni descuento por incumplir un plazo de la tabla.",
+   "consecuencia": "El cliente paga un SLA, pero cada vez que el SLA exige moverse al sitio, se lo cobran aparte. Diez eventos P2 al año son 1.110 UF adicionales que no están en el presupuesto anual de 1.270 UF.",
+   "puerta": "Un contrato de mantenimiento con presencia en sitio incluida y penalidades explícitas. El precio se justifica solo, porque el riesgo se transfiere."
+  },
+  {
+   "id": "E6",
+   "base": "MEDIDO",
+   "titulo": "El mantenimiento cubre la celda EDAG y no cubre la PMU",
+   "cita": "ANEXO II – SERVICIO DE MANTENIMIENTO Y SOPORTE DEL EDAG (FASE D)  Celda Local EDAG PDCE-ZN – Parque Fotovoltaico Santa Isabel – TotalEnergies",
+   "pagina": "Anexo II, encabezado, página 15",
+   "problema": "El alcance del mantenimiento está definido solo sobre la Celda Local EDAG. La PMU, que se cobra aparte en la línea 1.1B por 351 UF, no aparece en ninguna parte del anexo: ni en el alcance, ni en los niveles de servicio, ni en la tabla de repuestos y obsolescencia.",
+   "consecuencia": "La PMU queda sin mantenimiento preventivo, sin SLA, sin repuestos declarados y sin obsolescencia cubierta. Nada de eso está excluido formalmente, simplemente no está.",
+   "puerta": "Es el hueco más limpio de todo el paquete y el que menos discusión requiere: un contrato de mantenimiento de la PMU no compite con nada, porque no existe."
+  },
+  {
+   "id": "E7",
+   "base": "MEDIDO",
+   "titulo": "Excluye las baterías y el mismo documento exige ocho horas de respaldo",
+   "cita": "Se excluye adecuaciones en servicios auxiliares existentes tales como reemplazo del rectificador o aumento de capacidad del banco de baterías.",
+   "pagina": "Anexo I, consideraciones especiales, literal d, página 13",
+   "problema": "El mismo anexo, cinco páginas antes, cita el requerimiento del CEN: 'la unidad PMU y los equipos asociados… deberán estar alimentados desde la red segura de energía eléctrica de la subestación, de modo que… se garantice la continuidad de la medición por un período mínimo de 8 horas.' La propuesta exige el requisito y excluye la única forma de cumplirlo si no existe.",
+   "consecuencia": "Si el banco de Santa Isabel no aguanta ocho horas hoy, la adecuación no está en el contrato y se paga aparte. Nadie verificó si esas ocho horas existen.",
+   "puerta": "Verificación de autonomía de SSAA y adecuación de respaldo. Un servicio pequeño, técnico y verificable, que además deja al cliente en paz con el requisito."
+  },
+  {
+   "id": "E8",
+   "base": "MEDIDO",
+   "titulo": "Excluye las adecuaciones de patio y da por hecho que hay reservas",
+   "cita": "Se excluye suministro o adecuaciones en equipos de patio. Se considera que existen reservas en las prestaciones de estos para las señales necesarias del automatismo.",
+   "pagina": "Anexo I, consideraciones especiales, literal h, página 14",
+   "problema": "El mismo anexo exige que las mediciones se obtengan 'de los núcleos de medida, con clase de precisión', tensión redundante 'desde los TP de barra' y 'capacidad de carga en los secundarios de los TTCC y TTPP'. Y al mismo tiempo se exime de intervenir el patio asumiendo que hay reserva. Es un supuesto, no una verificación.",
+   "consecuencia": "Si los núcleos no están libres, aparece obra en patio fuera de contrato y fuera de plazo. El cliente lo descubre en la etapa de SAT.",
+   "puerta": "Levantamiento de disponibilidad de núcleos de medida y ensayo de carga de secundarios. Es trabajo de media hora por pano que evita una discusión de meses."
+  },
+  {
+   "id": "E9",
+   "base": "MEDIDO",
+   "titulo": "La PMU se paga y la señal de potencia disponible queda en otro contrato",
+   "cita": "Se excluye del alcance de la presente propuesta comercial las adecuaciones de los sistemas de control y/o SCADA de los Parques y Subestaciones vinculadas. Se considera un mapa de señales en caso de ser requeridos.",
+   "pagina": "Anexo I, consideraciones especiales, literal l, página 14",
+   "problema": "La celda mide un nodo en el pano JT1 de S/E Don Antonio 220 kV. El envío de la señal de potencia disponible y las pruebas SCADA/SITR que el CEN exige por separado se tramitan en cartas propias de TSGF. Son dos contratos distintos, con dos responsables distintos, sobre la misma celda y el mismo punto de medida.",
+   "consecuencia": "Cuando la señal no llegue al SITR, la discusión sobre de quién es la culpa va a durar más que la falla. El CEN ya tiene cartas de incumplimiento por señal de potencia disponible y por pruebas SCADA en paralelo.",
+   "puerta": "Integración SCADA, SITR y señales de potencia disponible como servicio propio. TSGF ya lo tiene comprometido con el CEN y hoy no lo está ejecutando el contratista de la celda."
+  },
+  {
+   "id": "E10",
+   "base": "MEDIDO",
+   "titulo": "Ciberseguridad: exige antivirus a los equipos Windows y no menciona la norma vigente del CEN",
+   "cita": "En cada host los nombres de usuarios y las claves de accesos serán personalizados, no genéricos",
+   "pagina": "Anexo I, sección 4.3 Ciberseguridad, páginas 8 y 9",
+   "problema": "El apartado de ciberseguridad del contrato son cuatro líneas: antivirus, firewall y dos perfiles. No menciona el artículo 3-8 de la NTSyCS, ni el Estándar de Ciberseguridad desagregado, ni gestión de parches, ni bastión, ni registro de eventos, ni segmentación entre la red de control y la corporativa.",
+   "consecuencia": "El CEN está emitiendo de forma masiva requerimientos por el Plan de Adecuaciones y el Informe de Cumplimiento del artículo 3-8. Un equipo entregado con esta especificación entra a la planta sin evidencia de cumplimiento.",
+   "puerta": "Declaración de cumplimiento y plan de adecuaciones del artículo 3-8 para la celda y la PMU. Es un entregable documental, de bajo costo y alta urgencia."
+  },
+  {
+   "id": "E11",
+   "base": "MEDIDO",
+   "titulo": "Dos protocolos incompatibles citados como si fueran uno",
+   "cita": "Protocolo de sincrofasores IEEE C37.118-2005 o IEEE C37.118-2011",
+   "pagina": "Anexo I, sección 6, página 10",
+   "problema": "10BaseT es Ethernet de 10 Mbps; el estándar que debería citarse es IEEE 802.3 y el perfil de tiempo es C37.238, no 802.31. Un PMU que publica 50 muestras por segundo no cabe en 10 Mbps. Y un mismo equipo no puede cumplir dos versiones del mismo protocolo: o habla C37.118-2005 o habla C37.118-2011.",
+   "consecuencia": "Especificaciones contradictorias en el pliego técnico. Cuando el equipo llegue y el PDC del CEN no lo reconozca, el proveedor tiene el argumento servido: 'la especificación lo permitía'.",
+   "puerta": "Revisión técnica del pliego y de la configuración del PDC. CONECTA puede decir en una tarde qué versión y qué perfil de tiempo son los que el CEN acepta."
+  },
+  {
+   "id": "E12",
+   "base": "MEDIDO",
+   "titulo": "El equipo de trabajo declarado no es el que ejecuta",
+   "cita": "10. EQUIPO DE TRABAJO",
+   "pagina": "Anexo I, página 13",
+   "problema": "La tabla de equipo de trabajo está declarada con once profesionales, pero la ejecución, según el literal f, corresponde a 'las empresas SEIS S.A. y Distrocuyo S.A.' y no hay personal local para supervisión de faena. Es una estructura de personas jurídicas distintas para un solo contrato, y el cliente firma con una sola.",
+   "consecuencia": "Responsabilidad difusa: los once nombres de la tabla no son quienes firman el contrato ni quienes responden por el SLA.",
+   "puerta": "Un proveedor con una sola razón social, un solo administrador de contrato y nombres verificables en Chile responde mejor la pregunta '¿a quién llamo a las tres de la mañana?'."
+  },
+  {
+   "id": "E13",
+   "base": "MEDIDO",
+   "titulo": "El transporte del armario asume condiciones de obra que no existen",
+   "cita": "Para el traslado de los armarios, el camión de transporte dejará el armario en base de hormigón de adecuada y resguardado de la intemperie, para luego trasladar con transpaleta a su ubicación final.",
+   "pagina": "Anexo I, consideraciones especiales, literal j, página 15",
+   "problema": "Un gabinete de instrumentación de dos metros de alto, con equipos de medición dentro, queda a la intemperie sobre una base de hormigón a la espera de ser trasladado con transpaleta. El propio anexo dice cuatro literales antes que se supone que hay lugar para el armario 'en las instalaciones a intervenir'.",
+   "consecuencia": "Es una pérdida de garantía esperando ocurrir: la garantía de fábrica de diez años de los equipos no cubre un armario que pasó la noche en el desierto sin techo.",
+   "puerta": "Logística de sitio con resguardo verificado y checklist fotográfico de recepción. Es un servicio menor que evita un conflicto mayor: quién paga el equipo mojado."
+  },
+  {
+   "id": "E14",
+   "base": "MEDIDO",
+   "titulo": "El plazo corre desde la orden de compra, que no existe, y la oferta venció",
+   "cita": "Nuestra oferta tendrá una vigencia de 30 días contando a partir de la fecha de presentación",
+   "pagina": "propuesta 096-26, puntos 3 y 1.4, páginas 3 y 2",
+   "problema": "La propuesta es del 16-oct-2026 y vence el 15-nov-2026. El plazo de 140 días empieza a correr desde una orden de compra que, a la fecha de la carta al CEN, no existía: la carta dice que 'se encuentra formalizando la adjudicación'. El expediente del awarding request exige contrato y due diligence, ambos marcados como requeridos y pendientes.",
+   "consecuencia": "Hay un contrato que se declaró al regulador y que administrativamente todavía no existe. Si la orden de compra sale después del 15-nov, el precio puede cambiar y el plazo se corre completo.",
+   "puerta": "Cuando el cliente necesita algo que empiece ya, lo que se ofrece es un arranque por orden de servicio con alcance acotado. No un paquete de implementación con plazo condicionado."
+  },
+  {
+   "id": "E15",
+   "base": "MEDIDO",
+   "titulo": "El anexo de mantenimiento no tiene penalidades",
+   "cita": "Los ítems A y B se prestan en forma conjunta e indivisible. Pruebas integrales adicionales a solicitud del Mandante o del CEN: 144,5 UF por evento.",
+   "pagina": "Anexo II, notas de la oferta económica, página 16",
+   "problema": "Seiscientos noventa y dos UF al año por una guardia 24×7 con tiempos de respuesta comprometidos, y el documento no contiene una sola cláusula de penalidad, multa, crédito de servicio ni término anticipado por incumplimiento. Lo único que se dice es que el correctivo se cobra por evento.",
+   "consecuencia": "El cliente paga por el SLA y el único incentivo del proveedor es no ir nunca: quedarse en remoto y no viajar. La cláusula que lo obligaría a viajar no está escrita.",
+   "puerta": "Un contrato con penalidades explícitas es más caro y aun así compite bien contra uno sin ellas. El argumento no es de precio, es de qué pasa el día que falla."
+  },
+  {
+   "id": "E16",
+   "base": "MEDIDO",
+   "titulo": "El mismo proveedor vendió el estudio, la celda maestra y la celda local",
+   "cita": "Por ello, el mantenimiento de la Celda Local de Santa Isabel se ejecuta con conocimiento directo de las lógicas, ajustes e interfaces de la Celda Maestra",
+   "pagina": "Anexo II, sección 7, página 15",
+   "problema": "Es el argumento de venta del competidor y al mismo tiempo su dependencia. La misma entidad que definió el esquema cobra la celda local, la celda maestra y el mantenimiento. El cliente queda en posición de no poder preguntar si la celda local está bien diseñada, porque el diseñador y el ejecutor son el mismo.",
+   "consecuencia": "No hay segunda opinión posible mientras todo lo haga el mismo proveedor. Y el mantenimiento del competidor solo tiene sentido si se sigue comprándole a él.",
+   "puerta": "Contraste técnico independiente de la celda local: revisión de lógicas, ajustes e interfaces contra la especificación del CEN. Es un servicio que solo tiene valor si lo hace alguien que no participó del diseño."
+  },
+  {
+   "id": "E17",
+   "base": "MEDIDO",
+   "titulo": "El propio certificado de calidad del proveedor no incluye la norma del sistema",
+   "cita": "SEISNRG se encuentra Certificada de conformidad a la norma de calidad estándar ISO 9001 versión 2015 y a la norma de Sistema de gestión de la seguridad y salud en el trabajo ISO 45001 versión 2018.",
+   "pagina": "propuesta 096-26, carta de presentación, página 1",
+   "problema": "La presentación acredita calidad y seguridad laboral. No acredita seguridad de la información, que es de lo que trata la mitad del alcance: una celda con firewall, un enlace al PDC del CEN y accesos remotos permanentes. El apartado de ciberseguridad del contrato menciona ISO 27001 como 'pilar' sin declarar certificación.",
+   "consecuencia": "El alcance más sensible del contrato, que es la conexión permanente con sistemas del Coordinador, está acreditado con la norma que habla de satisfacción del cliente y no con la que habla de seguridad de la información.",
+   "puerta": "Evidencia de gestión de seguridad de la información aplicada a un punto de conexión con el CEN. No hace falta certificarse entero: hace falta poder demostrarlo en el alcance contratado."
+  }
+ ],
+ "mantenimiento": {
+  "items": [
+   {
+    "item": "A",
+    "cubre": "Mantenimiento preventivo: dos visitas al año, una general y una con prueba integral anual, inyección secundaria y verificación con la Celda Maestra",
+    "uf_anio": 578,
+    "uf_5a": 2890,
+    "implica": "Diez visitas en cinco años. La única presencia física comprometida del contrato."
+   },
+   {
+    "item": "B",
+    "cubre": "Asistencia remota permanente: monitoreo en plataforma propia, alarmas automáticas y guardia de especialista 24×7 para P1 y P2",
+    "uf_anio": 692,
+    "uf_5a": 3460,
+    "implica": "La plataforma de monitoreo es del proveedor. El cliente no tiene visibilidad sin pasar por él."
+   },
+   {
+    "item": "C",
+    "cubre": "Mantenimiento correctivo con asistencia a sitio, a demanda: diagnóstico, solución y fungibles",
+    "uf_anio": 111,
+    "uf_5a": 555,
+    "implica": "Todo evento que exija viajar tiene precio propio. La tabla de severidades promete y esta línea cobra."
+   }
+  ],
+  "total_anio_uf": 1270,
+  "total_5a_uf": 6350,
+  "notas": [
+   "Seis mil trescientas cincuenta UF a cinco años es 2,8 veces el valor de toda la implementación. El negocio real es el mantenimiento y se adjudicó junto con la celda, sin concurso aparte.",
+   "Las pruebas integrales adicionales se cobran a 144,5 UF por evento cuando las exige el cliente o el CEN. La prueba anual ya está incluida en el ítem A.",
+   "Los repuestos no están cotizados: el anexo los lista como 'a cotizar' previa aprobación del mandante. El cliente no sabe cuánto le va a costar mantener el equipo hasta que se rompe.",
+   "Los enlaces y servicios recurrentes quedan por cuenta del mandante: otro costo no cubierto que aparece después de firmar."
+  ]
+ },
+ "exclusiones": {
+  "filas": [
+   {
+    "literal": "b",
+    "excluye": "Estudios sistémicos exigidos por el CEN: EFP, ET y ECAP",
+    "valor_uf": 692.9,
+    "puerta": "Son obligación de TSGF para operar el EDAG. Nadie los está haciendo."
+   },
+   {
+    "literal": "l",
+    "excluye": "Adecuaciones de los sistemas de control y SCADA de los parques y subestaciones vinculadas",
+    "valor_uf": 157.8,
+    "puerta": "La señal de potencia disponible y las pruebas SCADA/SITR siguen sin dueño."
+   },
+   {
+    "literal": "o",
+    "excluye": "Enlaces de comunicación entre Celda Local y Celda Maestra en S/E Antofagasta, propiedad de Engie",
+    "valor_uf": 157.8,
+    "puerta": "El EDAG no opera sin enlace. La celda se instala, se prueba y no se conecta."
+   },
+   {
+    "literal": "d",
+    "excluye": "Adecuaciones en servicios auxiliares: rectificador y banco de baterías",
+    "valor_uf": null,
+    "puerta": "La misma propuesta exige ocho horas de respaldo para la PMU."
+   },
+   {
+    "literal": "h",
+    "excluye": "Suministro o adecuaciones en equipos de patio, asumiendo reservas en los núcleos de medida",
+    "valor_uf": null,
+    "puerta": "Supuesto no verificado que se convierte en obra extra en la etapa de SAT."
+   },
+   {
+    "literal": "n",
+    "excluye": "Archivos COMTRADE para ensayos de protección de líneas u otros",
+    "valor_uf": null,
+    "puerta": "Cualquier análisis de evento posterior requiere los COMTRADE que no vienen."
+   }
+  ],
+  "total_valorizado_uf": 1008.5,
+  "lectura": "Tres de las seis exclusiones están valorizadas con el costo propio de CONECTA: 1.008,5 UF que hoy no tiene proveedor. Las otras tres no se valorizaron porque dependen de una verificación en terreno que nadie hizo. Y sobre todas ellas hay una cláusula que las cierra todas: 'Queda excluido de los alcances, todo lo que no se encuentre expresado dentro de la presente propuesta'."
+ },
+ "evidencia_cen": {
+  "cartas": [
+   {
+    "numero": "DE 02069-25",
+    "fecha": "15-abr-2025",
+    "hecho": "El Coordinador instruye la incorporación de unidades generadoras al EDAG de la Zona Norte del PDCE. Es el origen de toda la obligación que hoy se está pagando."
+   },
+   {
+    "numero": "DE 04573-25",
+    "fecha": "25-jul-2025",
+    "hecho": "Reitera la implementación del EDAG de la Zona Norte. Primera señal de atraso: la instrucción se repite a los tres meses."
+   },
+   {
+    "numero": "DE 04873-26",
+    "fecha": "20-may-2026",
+    "hecho": "TSGF remite el plan de trabajo y cronograma de la implementación EDAG Fase 0 de Santa Isabel. Es el compromiso que hoy se está incumpliendo."
+   },
+   {
+    "numero": "DE 04874-26",
+    "fecha": "20-may-2026",
+    "hecho": "TSGF remite el cronograma preliminar de la PMU de Santa Isabel en el pano JT1 de S/E Don Antonio 220 kV. Confirma que la PMU es un compromiso propio y separado."
+   },
+   {
+    "numero": "DE 06813-26",
+    "fecha": "15-oct-2026",
+    "hecho": "El Coordinador declara el incumplimiento en la implementación del EDAG de la Zona Norte, según plazo instruido y comprometido. Es la carta que la propuesta del competidor viene a responder."
+   },
+   {
+    "numero": "DE 05315-26",
+    "fecha": "21-ago-2026",
+    "hecho": "Circular general por incumplimiento de plazos en la implementación de PMU y PDC del Módulo de Medición Fasorial."
+   },
+   {
+    "numero": "DE 08985-26",
+    "fecha": "27-oct-2026",
+    "hecho": "TSGF responde al Coordinador con la selección del contratista y un plazo de 120 días, anexando la propuesta del proveedor que dice 140."
+   }
+  ],
+  "notas": [
+   "Al 29-oct-2026 hay 186 cartas del Coordinador que mencionan el Módulo de Medición Fasorial: 89 de 2025 y 97 de 2026. Es el frente normativo más activo del corpus, por encima de cualquier otro tema de servicios complementarios.",
+   "A la circular DE 05315-26 respondieron 30 coordinados entre el 25-ago y el 05-oct-2026, entre ellos Enel, Enel Green Power, Transelec, CGE Transmisión, Statkraft, Aela, Pehuenche y MLP Transmisión.",
+   "Ninguna de esas cartas responde un proveedor: todas las responden coordinados que se comprometieron a instalar una PMU y no llegaron. Ese es el mercado real de esta campaña."
+  ]
+ },
+ "cronologia": [
+  {
+   "fecha": "15-abr-2025",
+   "hecho": "Instrucción del CEN para incorporar unidades al EDAG Zona Norte",
+   "fuente": "DE 02069-25"
+  },
+  {
+   "fecha": "25-jul-2025",
+   "hecho": "El CEN reitera la implementación del EDAG de la Zona Norte",
+   "fuente": "DE 04573-25"
+  },
+  {
+   "fecha": "30-abr-2026",
+   "hecho": "TSGF informa avance de la implementación EDAG Fase 0",
+   "fuente": "DE 04320-26"
+  },
+  {
+   "fecha": "20-may-2026",
+   "hecho": "TSGF compromete cronograma de EDAG Fase 0 y de la PMU de Santa Isabel",
+   "fuente": "DE 04873-26 y DE 04874-26"
+  },
+  {
+   "fecha": "21-ago-2026",
+   "hecho": "El CEN emite la circular por incumplimiento de plazos de PMU y PDC",
+   "fuente": "DE 05315-26"
+  },
+  {
+   "fecha": "21-sep-2026",
+   "hecho": "El proveedor firma su declaración de oferente",
+   "fuente": "Anexo F de la propuesta"
+  },
+  {
+   "fecha": "15-oct-2026",
+   "hecho": "El CEN declara el incumplimiento del EDAG Zona Norte para Santa Isabel",
+   "fuente": "DE 06813-26"
+  },
+  {
+   "fecha": "16-oct-2026",
+   "hecho": "El proveedor emite su propuesta comercial, revisión 01",
+   "fuente": "propuesta 096-26"
+  },
+  {
+   "fecha": "21-oct-2026",
+   "hecho": "Se autoriza internamente la adjudicación por 95.602,54 USD",
+   "fuente": "Awarding Request"
+  },
+  {
+   "fecha": "27-oct-2026",
+   "hecho": "TSGF responde al CEN, declara 120 días y reconoce que la adjudicación se está formalizando",
+   "fuente": "DE 08985-26"
+  },
+  {
+   "fecha": "15-nov-2026",
+   "hecho": "Vence la vigencia de la oferta si no se emitió orden de compra",
+   "fuente": "propuesta 096-26, punto 1.4"
+  }
+ ],
+ "pitch": {
+  "regla": "Nada de lo que sigue menciona al competidor, su precio ni su nombre. Si el cliente pregunta quién lo hace hoy, se responde que el servicio es independiente del proveedor de la celda. Lo que sí se puede decir sin salir del marco: 'hay cosas que su contrato actual no cubre, y le puedo mostrar cuáles'. Eso es cierto, verificable y no delata ninguna fuente.",
+  "piezas": [
+   {
+    "canal": "Mensaje de WhatsApp o correo a Pablo Cortés (TSGF)",
+    "titulo": "Seis trabajos que el contrato de la celda no cubre",
+    "mensaje": "Pablo, viendo el alcance que hoy está adjudicado para el EDAG de Santa Isabel, hay seis trabajos que quedan fuera y que TSGF necesita igual para cerrar con el Coordinador: respaldo de ocho horas para la medición fasorial, adecuación de núcleos de medida en el patio, enlaces hacia la celda maestra, integración de la señal de potencia disponible y pruebas SCADA, los estudios sistémicos que pide el CEN, y el mantenimiento de la PMU, que hoy no está incluido en ningún contrato. Te puedo mostrar cuáles afectan tu plazo y cuáles pueden esperar. ¿Media hora el jueves?",
+    "cierre": "No se menciona precio ni proveedor. Se menciona el alcance que falta."
+   },
+   {
+    "canal": "Correo o reunión con el área de operaciones de TSGF",
+    "titulo": "El SLA de la celda no tiene presencia en sitio ni penalidades",
+    "mensaje": "El mantenimiento adjudicado son dos visitas al año más monitoreo remoto. Toda presencia adicional es correctivo por evento. Si la celda se cae dos veces en un mes, el costo de ir al sitio no está en el presupuesto anual, y no hay cláusula que obligue a nadie a cumplir el plazo de 24 horas. Con una exigencia de ocho horas de respaldo y una PMU sin contrato de mantenimiento, conviene tener una segunda alternativa de respuesta en sitio. Podemos ofrecer un servicio de respaldo con tiempos comprometidos y penalidad escrita, sin desplazar a quien hoy tiene la celda.",
+    "cierre": "Se ofrece lo complementario, no lo que ya está contratado. Es la conversación que el cliente puede tener sin romper nada."
+   },
+   {
+    "canal": "Enfoque para coordinados con PMU pendiente",
+    "titulo": "Treinta coordinados respondieron la circular del Módulo de Medición Fasorial",
+    "mensaje": "En agosto de 2026 el Coordinador envió una circular por incumplimiento de plazos en la implementación de PMU y PDC, y respondieron treinta coordinados en dos semanas. Si tu empresa está en esa lista, el requerimiento ya es formal y el plazo corre. La implementación de una PMU es un alcance acotado, verificable en sitio y con un solo punto de contacto con el PDC. Podemos dimensionarlo en dos semanas y empezar en paralelo al resto de la agenda normativa.",
+    "cierre": "Es el mismo servicio que Santa Isabel está comprando, aplicado a un padrón identificable de coordinados."
+   },
+   {
+    "canal": "Enfoque para el área de cumplimiento del CEN",
+    "titulo": "El pliego de la celda pide dos versiones del mismo protocolo",
+    "mensaje": "Hay pliegos de PMU que todavía especifican IEEE C37.118-2005 y -2011 al mismo tiempo, y confunden IEEE 802.3 con el perfil de tiempo C37.238. Eso no es una discusión teórica: es un equipo que llega, se instala y el PDC no lo reconoce. Revisamos el pliego y la configuración contra lo que el Coordinador acepta hoy, antes de comprar el equipo, no después.",
+    "cierre": "Servicio de revisión de especificación. Bajo costo, decidido antes de la compra y sin tocar el proyecto en ejecución."
+   }
+  ]
+ },
+ "mercado": {
+  "filas": [
+   {
+    "indicador": "Cartas del CEN sobre Módulo de Medición Fasorial (al 29-oct-2026)",
+    "valor": "186",
+    "lectura": "97 en 2026 y 89 en 2025. Es el frente normativo que más cartas genera en el corpus."
+   },
+   {
+    "indicador": "Coordinados que respondieron la circular DE 05315-26",
+    "valor": "30",
+    "lectura": "Entre el 25-ago y el 05-oct-2026. Cada uno es una implementación de PMU que existe y no está terminada."
+   },
+   {
+    "indicador": "Cartas para la respuesta de Santa Isabel",
+    "valor": "1",
+    "lectura": "DE 08985-26 es la única carta de TSGF sobre el EDAG. La cuenta tiene una sola respuesta abierta y un plazo declarado."
+   },
+   {
+    "indicador": "Valor del mantenimiento adjudicado a 5 años",
+    "valor": "6.350 UF",
+    "lectura": "2,8 veces la implementación. Es el tamaño real del negocio que se firmó sin concurso aparte."
+   },
+   {
+    "indicador": "Puertas valorizadas con costo propio",
+    "valor": "1.008,5 UF",
+    "lectura": "Tres exclusiones del contrato actual que CONECTA ya sabe costear."
+   }
+  ]
+ },
+ "lo_que_no_se_hace": "No se manda este dossier fuera de CONECTA: contiene citas textuales del documento del competidor y precios adjudicados. No se presenta al CEN para atacar al competidor: el CEN no arbitra entre proveedores. No se afirma que el competidor vaya a incumplir: se muestra qué parte del paquete no cubre lo que el Coordinador exige. No se usa el precio del competidor para fijar el propio: el precio sale del costo medido y del margen de la línea.",
+ "pie": "Fuentes: carta DE 08985-26 al Coordinador Eléctrico Nacional con la propuesta comercial 096-26, el anexo técnico y el anexo de mantenimiento, más la adjudicación interna del sistema de compras. Evidencia normativa: cartas DE del corpus del Coordinador al 29-oct-2026. Valores de las exclusiones: costo propio de CONECTA desde el casuístico de BOMs reales. Cada cifra de este documento se genera desde dato_campania.json; ninguna está escrita a mano en el HTML."
+}

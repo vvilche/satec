@@ -1,0 +1,536 @@
+{
+ "documento": {
+  "titulo": "Implementación de Celda EDAG PDCE y servicio de mantenimiento",
+  "cliente": "",
+  "mandante": "",
+  "proyectista": "CONECTA Ingeniería S.A.",
+  "codigo": "CE-EDAG-PT-001",
+  "revision": "A",
+  "fecha": "2026-11-02",
+  "tipo_documento": "PROPUESTA TÉCNICA",
+  "elaboro": "Victor Vilche Díaz",
+  "reviso": "Kevin Fuentealba",
+  "aprobo": "Franco Travaglini",
+  "alcance": "Celda local EDAG del PDCE y servicio de mantenimiento con niveles de servicio",
+  "es_generica": true,
+  "ubicacion": "Parque generador conectado al Sistema Eléctrico Nacional"
+ },
+ "fuentes": {
+  "tasas": "/Users/victorvilche/CONECTA_Proyecto/CONECTA_Conocimiento/prellenado_config_v2.json",
+  "casuistico": "435 BOMs de servicio únicos por OT, deduplicados por revisión",
+  "hh_edag": {
+   "valor": 536.5,
+   "base": "mediana de 12 BOMs de la línea EDAG"
+  },
+  "hh_pmu": {
+   "valor": 324.0,
+   "base": "mediana de 117 BOMs de la línea PMU (referencia, fuera del alcance)"
+  },
+  "equipos_costo_uf": {
+   "valor": 433.6,
+   "base": "inventario_hw/EDAG.json — mediana de partidas"
+  },
+  "uf_h_costo_edag": 0.7,
+  "margen_edag": 34.9
+ },
+ "principios": [
+  [
+   "Alcance cerrado y trazable",
+   "Cada actividad tiene un entregable con código y una etapa asignada. Si no está en la tabla de entregables, no está en el alcance; y si está, se entrega."
+  ],
+  [
+   "Las condiciones se verifican, no se asumen",
+   "Lo que hoy podría darse por cierto —respaldo de servicios auxiliares, reservas en equipos de patio, enlaces disponibles— se comprueba en el levantamiento y se informa por escrito antes de la etapa de pruebas."
+  ],
+  [
+   "El desvío a terreno está incluido",
+   "Si una falla no se resuelve en forma remota, el viaje corre por cuenta de CONECTA dentro de la bolsa anual. El Mandante no recibe una cotización nueva cada vez que la celda no se arregla por teléfono."
+  ],
+  [
+   "La evidencia queda en poder del Mandante",
+   "Los registros del IED, los respaldos de configuración y los informes se entregan al Mandante en formato abierto. La trazabilidad del esquema no depende del proveedor."
+  ],
+  [
+   "El mantenimiento se define al instalar, no al primer evento",
+   "La celda se entrega con su plan, su escala de severidades y sus tiempos de respuesta aprobados. No se improvisan el día que falla."
+  ]
+ ],
+ "arquitectura": {
+  "descripcion": "La celda local EDAG se integra a la celda maestra del PDCE mediante dos canales redundantes. La celda adquiere las señales del punto de conexión, ejecuta la lógica de desconexión por escalones y reporta estado y medidas a la celda maestra, recibiendo de ella la habilitación del esquema y las consignas. El diseño se particulariza en el levantamiento: número de escalones, señales disponibles y criterios de coordinación dependen de cada instalación.",
+  "equipos": [
+   {
+    "item": "Relé de protección y control (IED)",
+    "cant": 2,
+    "func": "Adquisición de señales y ejecución de la lógica EDAG en redundancia Hot-Hot"
+   },
+   {
+    "item": "Switch Ethernet industrial administrable",
+    "cant": 2,
+    "func": "Redundancia de comunicaciones hacia la celda maestra"
+   },
+   {
+    "item": "Sistema de sincronización horaria GNSS",
+    "cant": 1,
+    "func": "Marca de tiempo unificada para eventos (SOE) y sincronismo"
+   },
+   {
+    "item": "Bloques de prueba",
+    "cant": 2,
+    "func": "Inyección secundaria sin abrir el circuito de medida"
+   },
+   {
+    "item": "Gabinete autosoportado IP54",
+    "cant": 1,
+    "func": "Alojamiento de los equipos, con espacio para pruebas"
+   }
+  ],
+  "senales": [
+   [
+    "S01",
+    "el parque",
+    "Controlador central",
+    "Estado/disponibilidad",
+    "DNP3",
+    "Alta"
+   ],
+   [
+    "S02",
+    "el parque",
+    "Controlador central",
+    "Potencia activa medida",
+    "DNP3",
+    "Alta"
+   ],
+   [
+    "S03",
+    "Controlador central",
+    "el parque",
+    "Habilitación/asignación EDAG",
+    "DNP3",
+    "Crítica"
+   ],
+   [
+    "S04",
+    "Local",
+    "Interruptor(es)",
+    "Orden de apertura EDAG",
+    "DNP3",
+    "Crítica"
+   ],
+   [
+    "S05",
+    "el parque",
+    "Controlador central",
+    "Confirmación de operación y escalón",
+    "DNP3",
+    "Crítica"
+   ],
+   [
+    "S06",
+    "el parque",
+    "SCADA / CDC",
+    "Alarmas, salud y bloqueos",
+    "DNP3",
+    "Alta"
+   ]
+  ],
+  "protocolo": "DNP3 sobre TCP/IP; redundancia por segundo IED y segundo switch"
+ },
+ "metodologia": {
+  "intro": "Cada flujo de trabajo de esta propuesta tiene carriles de responsabilidad, puntos de aprobación y bucles de reproceso declarados. No es una lista de actividades: es la secuencia que sigue el trabajo hasta que cierra, con quien aprueba, quien ejecuta y qué pasa cuando algo no cumple.",
+  "preventivo": {
+   "carriles": [
+    "Planificación y cronograma",
+    "Aprobación del Mandante",
+    "Ejecución en sitio y remota",
+    "Análisis de resultados",
+    "Cierre y entrega de informe"
+   ],
+   "flujo": [
+    "Inicio del ciclo",
+    "Programación del ciclo preventivo",
+    "Definición del alcance y criterios de análisis",
+    "Revisión conjunta CONECTA · Mandante",
+    "¿Programa aprobado?"
+   ],
+   "ciclo_tras_aprobacion": [
+    "Ejecución del análisis preventivo",
+    "Registro y recolección de datos",
+    "Elaboración del informe",
+    "Emisión del informe al Mandante",
+    "¿Observaciones del Mandante?",
+    "Informe cerrado y archivado"
+   ],
+   "decisiones": [
+    {
+     "pregunta": "¿Programa aprobado?",
+     "NO": "vuelve a la definición del alcance y criterios",
+     "SI": "se ejecuta el análisis preventivo"
+    },
+    {
+     "pregunta": "¿Observaciones del Mandante?",
+     "SI": "se rehace el informe",
+     "NO": "el informe se cierra y se archiva"
+    }
+   ],
+   "lectura": "El ciclo tiene dos controles: el programa se aprueba antes de ejecutar, y el informe se revisa con el Mandante antes de darlo por cerrado. Nada se ejecuta sin programa aprobado y nada se archiva con observaciones abiertas.",
+   "recogida": "Los datos salen de tres fuentes y se contrastan: el registro del propio IED (SOE y perturbaciones), la plataforma de monitoreo de CONECTA y la verificación en sitio. El registro del equipo queda en poder del Mandante, de modo que la evidencia no depende de nosotros."
+  },
+  "correctivo": {
+   "carriles": [
+    "Detección",
+    "Análisis y decisión",
+    "Ejecución",
+    "Verificación",
+    "Cierre documental"
+   ],
+   "entradas": [
+    "Supervisión del Mandante",
+    "Monitoreo de CONECTA"
+   ],
+   "flujo": [
+    "Inicio de guardia",
+    "Detección por supervisión o por monitoreo",
+    "¿Hay falla?",
+    "¿Se resuelve en forma remota?",
+    "Atención remota con especialista de guardia",
+    "Emisión del procedimiento de intervención",
+    "Inhabilitación del esquema, si corresponde, e intervención",
+    "¿El sistema opera normalmente?",
+    "Habilitación y reposición al modo normal",
+    "Informe de la intervención al Mandante"
+   ],
+   "decisiones": [
+    {
+     "pregunta": "¿Hay falla?",
+     "NO": "vuelve a guardia",
+     "SI": "se clasifica por severidad"
+    },
+    {
+     "pregunta": "¿Se resuelve en forma remota?",
+     "SI": "atención remota con especialista de guardia",
+     "NO": "se moviliza equipo a sitio dentro de la bolsa del ítem C"
+    },
+    {
+     "pregunta": "¿El sistema opera normalmente?",
+     "NO": "se repite la intervención",
+     "SI": "se habilita y se documenta"
+    }
+   ],
+   "lectura": "La decisión remoto o terreno se toma dentro del mismo flujo, con el mismo responsable. El viaje está dentro de la bolsa del ítem C: el Mandante no recibe una cotización nueva cada vez que la falla no se resuelve por teléfono. Esa es la diferencia operativa del servicio."
+  },
+  "implementacion": {
+   "flujo": [
+    "01 Levantamiento y verificación de condiciones",
+    "02 Ingeniería básica y de detalle",
+    "03 Adquisición en paralelo a la ingeniería",
+    "04 Programación y pruebas en nuestras instalaciones",
+    "05 FAT",
+    "06 Montaje y adecuación en sitio",
+    "07 SAT y vinculación con la celda maestra",
+    "08 Puesta en servicio, capacitación y cierre técnico"
+   ],
+   "lectura": "La adquisición arranca en paralelo con la ingeniería de detalle, no después. Todo lo demás es secuencial y se ejecuta contra el equipo ya probado. Esa es la única palanca real de plazo en este tipo de proyecto, y es donde se gana."
+  }
+ },
+ "sla": {
+  "items": [
+   {
+    "item": "A. Preventivo en sitio",
+    "alcance": "2 visitas anuales: N1 general (señales, sincronismo, comunicaciones, respaldos y firmware); N2 funcional con prueba integral anual (inyección secundaria, pruebas de apertura y verificación coordinada con la Celda Maestra)",
+    "frecuencia": "2 visitas/año"
+   },
+   {
+    "item": "B. Monitoreo y guardia remota",
+    "alcance": "Monitoreo continuo de la celda, sus IED, enlaces, sincronismo y SOE; alarmas automáticas; guardia de especialista 24×7 para P1 y P2; P3 y P4 en días hábiles",
+    "frecuencia": "Permanente"
+   },
+   {
+    "item": "C. Correctivo con asistencia en sitio",
+    "alcance": "Diagnóstico, solución y materiales fungibles, con viaje incluido dentro de la bolsa anual declarada",
+    "frecuencia": "A demanda, bolsa anual"
+   },
+   {
+    "item": "D. Ciberseguridad y control de cambios",
+    "alcance": "Gestión de vulnerabilidades, parches y versiones de firmware, con ventana aprobada por el Mandante, respaldo y trazabilidad",
+    "frecuencia": "3 ventanas/año"
+   },
+   {
+    "item": "E. Repuestos y obsolescencia",
+    "alcance": "Plan de repuestos críticos con stock mínimo declarado y compromiso de obsolescencia a 10 años",
+    "frecuencia": "Plan + stock"
+   }
+  ],
+  "escalera": [
+   {
+    "sev": "P1",
+    "ejemplo": "Crítica: EDAG indisponible, apertura espuria, pérdida total de enlace con la Celda Maestra",
+    "remoto": "≤ 30 minutos, 24×7",
+    "sitio": "Arribo a sitio ≤ 24 h, cuando la falla no se resuelva en forma remota",
+    "incluido": "Sí — dentro de la bolsa del ítem C"
+   },
+   {
+    "sev": "P2",
+    "ejemplo": "Alta: pérdida de redundancia, señal crítica degradada",
+    "remoto": "≤ 2 horas, 24×7",
+    "sitio": "En sitio ≤ 24 h; solución ≤ 48 h",
+    "incluido": "Sí — dentro de la bolsa del ítem C"
+   },
+   {
+    "sev": "P3",
+    "ejemplo": "Media: alarma no crítica, degradación menor",
+    "remoto": "≤ 1 día hábil",
+    "sitio": "Plan de corrección ≤ 5 días hábiles",
+    "incluido": "Remoto sí; viaje se informa antes"
+   },
+   {
+    "sev": "P4",
+    "ejemplo": "Baja: consulta, mejora o cambio programado",
+    "remoto": "≤ 2 días hábiles",
+    "sitio": "Según planificación acordada",
+    "incluido": "Según ventana de cambio"
+   }
+  ],
+  "informes": {
+   "por_intervencion": "≤ 10 días hábiles desde el cierre de la intervención",
+   "mensual": "dentro de los 10 primeros días del mes siguiente",
+   "anual": "dentro de los 30 días corridos del cierre del año contractual",
+   "contenido_mensual": "incidentes atendidos y disponibilidad del esquema",
+   "contenido_anual": "indicadores consolidados y recomendaciones de mejora"
+  },
+  "diferencia": "El desvío a terreno está dentro de la bolsa del ítem C: el cliente no recibe una cotización cada vez que la falla no se resuelve por teléfono."
+ },
+ "entregables": [
+  [
+   "E01",
+   "Filosofía de operación del esquema",
+   "Ingeniería básica"
+  ],
+  [
+   "E02",
+   "Arquitectura de comunicaciones y mapa de señales",
+   "Ingeniería básica"
+  ],
+  [
+   "E03",
+   "Listado de señales y variables por sitio",
+   "Ingeniería de detalle"
+  ],
+  [
+   "E04",
+   "Planos de disposición de equipos y de alambrado",
+   "Ingeniería de detalle"
+  ],
+  [
+   "E05",
+   "Minutas de alambrado y procedimiento de trabajo en sitio",
+   "Ingeniería de detalle"
+  ],
+  [
+   "E06",
+   "Protocolos de pruebas FAT y SAT",
+   "Ingeniería de detalle"
+  ],
+  [
+   "E07",
+   "Informe de levantamiento y verificación de condiciones",
+   "Levantamiento"
+  ],
+  [
+   "E08",
+   "Informe FAT",
+   "Pruebas de fábrica"
+  ],
+  [
+   "E09",
+   "Informe SAT y protocolo de vinculación con la Celda Maestra",
+   "Pruebas en sitio"
+  ],
+  [
+   "E10",
+   "Material de capacitación y acta de capacitación",
+   "Cierre"
+  ],
+  [
+   "E11",
+   "Dossier as-built y respaldos de configuración",
+   "Cierre"
+  ],
+  [
+   "E12",
+   "Plan de mantenimiento, escala de severidades y reporte de puesta en servicio",
+   "Mantenimiento"
+  ]
+ ],
+ "condiciones": [
+  {
+   "tema": "Accesos y coordinación",
+   "texto": "El Mandante gestiona los accesos a sala eléctrica y la coordinación con el operador de la Celda Maestra. La fecha de inicio se cuenta desde la emisión de la orden de compra.",
+   "efecto": "Es la primera variable del cronograma: si el acceso se demora, el cronograma se corre completo. Se informa en el levantamiento."
+  },
+  {
+   "tema": "Comunicaciones hacia la Celda Maestra",
+   "texto": "Se considera que la infraestructura de comunicaciones entre el parque y la Celda Maestra existe y está operativa.",
+   "efecto": "Verificado en el levantamiento. Si no está operativa, la celda se instala y se prueba, pero no se conecta: el enlace se informa con su propio alcance y valor, y el CEN no recibe los datos del esquema."
+  },
+  {
+   "tema": "Servicios auxiliares y respaldo",
+   "texto": "El respaldo de servicios auxiliares se verifica en el levantamiento. Esta propuesta no incluye el reemplazo del rectificador ni el aumento de capacidad del banco de baterías.",
+   "efecto": "Es una verificación, no un supuesto. Si el banco no sostiene el respaldo exigido para la medición, el trabajo se informa por escrito antes de la etapa de pruebas, no después."
+  },
+  {
+   "tema": "Equipos de patio y núcleos de medida",
+   "texto": "La disponibilidad de núcleos de medida libres en los equipos de patio se comprueba en el levantamiento.",
+   "efecto": "Si no existen reservas, aparece obra en patio. Se informa al cierre del levantamiento, con alcance y valor, para que pueda decidirse antes de la etapa de montaje."
+  },
+  {
+   "tema": "Estudios sistémicos del Coordinador",
+   "texto": "Los estudios sistémicos exigidos por el Coordinador (EFP, ET y ECAP) no forman parte de esta propuesta.",
+   "efecto": "Son obligación del coordinado para operar el esquema. CONECTA puede ejecutarlos y los presenta como alcance separado, con su propio plazo y valor."
+  },
+  {
+   "tema": "Adecuaciones de control y SCADA del parque",
+   "texto": "Las adecuaciones de los sistemas de control y SCADA del parque no forman parte de esta propuesta. Se entrega el mapa de señales para su integración.",
+   "efecto": "Es el camino por el que la señal de potencia disponible llega al Coordinador. Si el sistema del parque no la tiene, se resuelve como alcance separado."
+  },
+  {
+   "tema": "Archivos de eventos COMTRADE",
+   "texto": "La generación de archivos COMTRADE para análisis de eventos posteriores no forma parte de esta propuesta salvo lo que el equipo registre por configuración propia.",
+   "efecto": "Cualquier análisis de perturbación posterior requiere esos registros. Se configura la captura dentro del alcance; la extracción y el análisis se informan si se solicitan."
+  },
+  {
+   "tema": "Horario de trabajo",
+   "texto": "El horario base es de lunes a viernes de 08:30 a 18:00 horas.",
+   "efecto": "Las intervenciones fuera de ese horario se coordinan y se informan antes de ejecutarse."
+  },
+  {
+   "tema": "Planos de origen",
+   "texto": "Se considera que el Mandante entrega los planos asociados a la Celda EDAG en formato editable.",
+   "efecto": "Si hay que reconstruir planos, ese trabajo se informa antes de iniciarlo."
+  },
+  {
+   "tema": "Alcance cerrado",
+   "texto": "Todo lo que no está expresamente listado en esta propuesta queda fuera de su alcance.",
+   "efecto": "Se declara para que ninguna materia quede a interpretación. Cada exclusión de esta lista lleva, arriba, su nombre, su efecto y la vía para resolverla."
+  }
+ ],
+ "cronograma": {
+  "nota": "El cronograma se expresa en semanas relativas a la orden de compra. El plazo contractual se declara en la propuesta comercial, no en este documento técnico.",
+  "etapas": [
+   {
+    "etapa": "Planificación y kick-off",
+    "inicio": "S1",
+    "fin": "S1",
+    "hh": 20,
+    "hito": "Acta de kick-off y carta Gantt aprobada"
+   },
+   {
+    "etapa": "Levantamiento y verificación de condiciones",
+    "inicio": "S2",
+    "fin": "S3",
+    "hh": 23,
+    "hito": "E07 Informe de levantamiento con las condiciones verificadas"
+   },
+   {
+    "etapa": "Ingeniería básica",
+    "inicio": "S2",
+    "fin": "S4",
+    "hh": 45,
+    "hito": "E01 y E02 aprobados"
+   },
+   {
+    "etapa": "Ingeniería de detalle",
+    "inicio": "S4",
+    "fin": "S7",
+    "hh": 73,
+    "hito": "E03 a E06 emitidos"
+   },
+   {
+    "etapa": "Adquisición de equipamiento",
+    "inicio": "S3",
+    "fin": "S13",
+    "hh": 94,
+    "hito": "Equipos recibidos e inspeccionados"
+   },
+   {
+    "etapa": "Programación y configuración (instalaciones propias)",
+    "inicio": "S10",
+    "fin": "S14",
+    "hh": 40,
+    "hito": "Configuración cargada y respaldada"
+   },
+   {
+    "etapa": "Pruebas FAT",
+    "inicio": "S15",
+    "fin": "S15",
+    "hh": 40,
+    "hito": "E08 Informe FAT"
+   },
+   {
+    "etapa": "Montaje y adecuación en sitio",
+    "inicio": "S16",
+    "fin": "S17",
+    "hh": 139.5,
+    "hito": "Celda montada y cableada"
+   },
+   {
+    "etapa": "Pruebas SAT y vinculación con la Celda Maestra",
+    "inicio": "S18",
+    "fin": "S19",
+    "hh": 46.5,
+    "hito": "E09 Informe SAT"
+   },
+   {
+    "etapa": "Puesta en servicio y capacitación",
+    "inicio": "S20",
+    "fin": "S20",
+    "hh": 5,
+    "hito": "Acta de puesta en servicio"
+   },
+   {
+    "etapa": "Cierre técnico y dossier",
+    "inicio": "S20",
+    "fin": "S21",
+    "hh": 10.5,
+    "hito": "E10 y E11 entregados"
+   }
+  ],
+  "lectura": "La adquisición de equipamiento ocupa la mayor parte del cronograma y corre en paralelo con la ingeniería de detalle. Esa es la única holgura real del proyecto: adelantar la compra sobre la ingeniería cerrada. Todo lo demás es secuencial.",
+  "hh_total": 536.5,
+  "hh_fuente": 536.5
+ },
+ "antecedentes": [
+  [
+   "Documento",
+   "Propuesta técnica genérica del servicio"
+  ],
+  [
+   "Proyectista",
+   "CONECTA Ingeniería S.A."
+  ],
+  [
+   "Disciplina",
+   "Control, protecciones y automatismos"
+  ],
+  [
+   "Alcance",
+   "Celda local EDAG del PDCE y servicio de mantenimiento con niveles de servicio"
+  ],
+  [
+   "Aplicación",
+   "Parque generador conectado al Sistema Eléctrico Nacional"
+  ],
+  [
+   "Código del documento",
+   "CE-EDAG-PT-001"
+  ],
+  [
+   "Revisión",
+   "A"
+  ],
+  [
+   "Fecha de emisión",
+   "2026-11-02"
+  ]
+ ]
+}

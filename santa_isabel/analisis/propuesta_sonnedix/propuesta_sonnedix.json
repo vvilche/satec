@@ -1,0 +1,134 @@
+{
+ "molde": {
+  "nombre": "B — South Energy",
+  "visitas_preventivas": 2,
+  "visitas_correctivas_incluidas": 1,
+  "hh_soporte_remoto_anual": 24.0,
+  "fuente_hh": "260125 - South Energy - Mtto EDAGxCE Rev 0.xlsm, hoja 'Calculo HH'",
+  "fuentes_oferta": [
+   "251004 - Sonnedix - Oferta Comercial - EDAGxCE Rev 0.docx",
+   "260125 - South Energy - Oferta Comercial - EDAGxCE Rev B.docx"
+  ],
+  "alternativas_descartadas": {
+   "A — Repsol/Metlen (169 h)": "9 h por visita: media jornada. No alcanza para diagnostico con falla.",
+   "C — Sonnedix/Mainstream (1.223 h)": "Tres parques en una sola OT (Domeyko, Pampa Solar Norte, Diego de Almagro). Por celda no aplica a un sitio unico."
+  }
+ },
+ "actividades": [
+  {
+   "actividad": "Visita de mantenimiento preventivo",
+   "hh": 36.0,
+   "base": "MEDIDO",
+   "fuente": "BOM South Energy, 'Visita de Mtto preventivo': 36 h"
+  },
+  {
+   "actividad": "Visita de mantenimiento preventivo 2",
+   "hh": 18.0,
+   "base": "MEDIDO",
+   "fuente": "BOM South Energy, 'Visita de Mtto preventivo 2': 18 h"
+  },
+  {
+   "actividad": "Visita correctiva (1 al anio, incluida)",
+   "hh": 72.0,
+   "base": "MEDIDO",
+   "fuente": "BOM South Energy, 'Mantenimiento CORRECTIVO / visita 1': 72 h"
+  },
+  {
+   "actividad": "Reportes (uno por visita)",
+   "hh": 36.0,
+   "base": "MEDIDO",
+   "fuente": "BOM South Energy, 'Reportes': 27 h preventivo + 9 h correctivo"
+  },
+  {
+   "actividad": "Soporte remoto anual",
+   "hh": 24.0,
+   "base": "MEDIDO",
+   "fuente": "Oferta comercial del molde: '24 HH Soporte remoto anual'"
+  },
+  {
+   "actividad": "Retainer de monitoreo 8x5",
+   "hh": 109.5,
+   "base": "SUPUESTO",
+   "fuente": "SUPUESTO heredado de la propuesta 2027: guardia compartida entre 12 sitios"
+  }
+ ],
+ "hh": {
+  "preventivo": 54.0,
+  "correctivo_incluido": 72.0,
+  "reportes": 36.0,
+  "soporte_remoto": 24.0,
+  "retainer_8x5": 109.5,
+  "total": 295.5,
+  "retainer": {
+   "fte": 8760.0,
+   "sitios_compartidos": 12,
+   "imputable": 0.15,
+   "base": "SUPUESTO heredado de la propuesta 2027: guardia compartida entre 12 sitios"
+  }
+ },
+ "mantenimiento": {
+  "bloque": {
+   "hh": 295.5,
+   "uf_h_costo": 0.7,
+   "costo_uf": 206.8,
+   "margen_pct": 34.9,
+   "venta_uf": 317.7
+  },
+  "anual_venta_uf": 317.7,
+  "cinco_anios_uf": 1588.5
+ },
+ "contraste_seis": {
+  "seis": {
+   "preventivo_uf": 578.0,
+   "soporte_uf": 692.0,
+   "anual_uf": 1270.0,
+   "cinco_anios_uf": 6350.0,
+   "correctivo_evento_uf": 111.0,
+   "prueba_extra_uf": 144.5,
+   "visitas_anuales": 2,
+   "fuente": "Anexo II de la propuesta 096-26 de SEISNRG, paginas 15 y 16"
+  },
+  "delta_anual_uf": -952.3,
+  "delta_pct": -75.0,
+  "delta_5a_uf": -4761.5
+ },
+ "implementacion": {
+  "edag": {
+   "hh": 536.5,
+   "uf_h_costo": 0.7,
+   "costo_uf": 375.5,
+   "margen_pct": 34.9,
+   "venta_uf": 576.9
+  },
+  "pmu": {
+   "hh": 324.0,
+   "uf_h_costo": 0.7,
+   "costo_uf": 226.8,
+   "margen_pct": 40.1,
+   "venta_uf": 378.6
+  },
+  "equipos": {
+   "costo_uf": 433.6,
+   "margen_pct": 34.9,
+   "venta_uf": 666.1
+  },
+  "total": {
+   "costo_uf": 1035.9,
+   "venta_uf": 1621.6,
+   "margen_pct": 36.1
+  }
+ },
+ "total_primer_anio_uf": 1939.3,
+ "cobertura": [
+  "2 visitas preventivas al anio, con prueba de inyeccion",
+  "1 visita correctiva en sitio al anio, incluida y sin tope de atenciones",
+  "24 HH de soporte remoto al anio",
+  "Informe tecnico por cada visita, preventiva y correctiva",
+  "Horario de atencion declarado: dias habiles, 8:30 a 18:30"
+ ],
+ "no_cubre": [
+  "Guardia de especialista con tiempos de respuesta por severidad (P1/P2/P3): el molde no la incluye y esta propuesta NO la ofrece. Si se requiere, se cotiza aparte.",
+  "Repuestos: se cotizan por evento, igual que en Transelec y en el molde",
+  "Enlaces de comunicacion: excluidos, igual que en Sonnedix y South Energy"
+ ]
+}

@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SATEC Global — Matriz de Conocimiento de Equipos y Casos de Uso</title>
+<style>
+  :root{
+    --bg:#f8fafc; --ink:#071324; --muted:#5b6b7f; --accent:#2563eb; --accent-soft:#eaf0fe;
+    --amber:#d97706; --amber-soft:#fdf3e3; --green:#059669; --green-soft:#e7f6f0;
+    --line:#e2e8f0; --card:#ffffff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.6;font-size:15px;}
+  .wrap{max-width:1180px;margin:0 auto;padding:24px 28px 80px;}
+  h1{font-size:30px;line-height:1.2;margin:0 0 6px;letter-spacing:-.5px}
+  h2{font-size:21px;margin:44px 0 14px;letter-spacing:-.3px;padding-top:8px}
+  h3{font-size:16px;margin:22px 0 8px}
+  .kicker{color:var(--accent);font-weight:700;font-size:12px;letter-spacing:1.2px;text-transform:uppercase}
+  .sub{color:var(--muted);max-width:820px;margin-top:6px}
+  .hero{background:linear-gradient(135deg,#0b1f3a 0%,#12335e 55%,#2563eb 130%);color:#fff;
+    border-radius:24px;padding:34px 34px 30px;margin-bottom:26px}
+  .hero .kicker{color:#9dc0ff}
+  .hero h1{color:#fff}
+  .hero .sub{color:#c7d6ef;margin-top:10px}
+  .hero .stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .stat{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);border-radius:100px;
+    padding:7px 16px;font-size:13px;font-weight:600}
+  /* nav */
+  .toc{position:sticky;top:0;z-index:10;background:rgba(248,250,252,.94);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);padding:10px 0;margin:0 0 6px}
+  .toc a{display:inline-block;color:var(--muted);text-decoration:none;font-size:12.5px;font-weight:600;
+    padding:5px 11px;border-radius:100px;margin:2px 3px 2px 0;background:#fff;border:1px solid var(--line)}
+  .toc a:hover{color:var(--accent);border-color:var(--accent)}
+  /* family blocks */
+  .family{margin-top:34px}
+  .fam-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+  .fam-badge{background:var(--accent);color:#fff;border-radius:100px;padding:5px 15px;font-size:13px;font-weight:700}
+  .fam-desc{color:var(--muted);font-size:13.5px}
+  /* product cards */
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 22px;margin-bottom:16px;
+    box-shadow:0 1px 2px rgba(16,24,40,.04)}
+  .card summary{cursor:pointer;list-style:none;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .card summary::-webkit-details-marker{display:none}
+  .card summary::before{content:"▸";color:var(--accent);font-weight:700;transition:.15s;flex:0 0 auto}
+  details[open] summary::before{transform:rotate(90deg)}
+  .pname{font-size:17px;font-weight:800;letter-spacing:-.2px}
+  .prole{color:var(--accent);font-weight:600;font-size:13px}
+  .tagline{color:var(--muted);font-size:13.5px;width:100%;margin:2px 0 0 26px}
+  .badges{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px 26px}
+  .chip{font-size:11.5px;font-weight:600;border-radius:100px;padding:3px 11px;border:1px solid var(--line);background:var(--bg)}
+  .chip.acc{background:var(--green-soft);color:var(--green);border-color:#bfe8d8}
+  .chip.pq{background:var(--accent-soft);color:var(--accent);border-color:#c9dcff}
+  .chip.warn{background:var(--amber-soft);color:var(--amber);border-color:#f0d9b8}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0 0 26px}
+  @media(max-width:820px){.grid{grid-template-columns:1fr}}
+  .cell h4{font-size:12px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);margin:0 0 5px}
+  .cell ul{margin:0;padding-left:17px;font-size:13.5px}
+  .cell li{margin:2px 0}
+  .usecase{background:var(--accent-soft);border-left:3px solid var(--accent);border-radius:12px;padding:13px 16px;margin:12px 0 0 26px}
+  .usecase h4{color:var(--accent);margin:0 0 6px;font-size:13px;letter-spacing:.4px;text-transform:uppercase}
+  .usecase p{margin:0;font-size:13.5px}
+  .src{font-size:12px;color:var(--muted);margin-top:8px}
+  .src a{color:var(--accent);text-decoration:none}
+  .src a::before{content:"↳ "}
+  /* master table */
+  table{width:100%;border-collapse:collapse;background:#fff;border-radius:16px;overflow:hidden;font-size:12.8px;
+    border:1px solid var(--line)}
+  th{background:#0b1f3a;color:#fff;text-align:left;padding:9px 10px;font-size:11.5px;letter-spacing:.4px;text-transform:uppercase;white-space:nowrap}
+  td{padding:8px 10px;border-top:1px solid var(--line);vertical-align:top}
+  tr:nth-child(even) td{background:#fbfcfe}
+  .tbl-scroll{overflow-x:auto}
+  .mono{font-family:'SF Mono',ui-monospace,Menlo,monospace;font-size:12px}
+  /* case study cards */
+  .cs{border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:14px;background:#fff}
+  .cs h4{margin:0 0 6px;font-size:15px}
+  .cs .metric{font-weight:800;color:var(--green)}
+  .cs p{font-size:13.5px;margin:4px 0;color:#243246}
+  .vert{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:100px;padding:3px 12px;font-size:12px;font-weight:600;color:var(--muted);margin:3px 3px 0 0}
+  .note{background:#fff8eb;border:1px solid #f0d9b8;border-radius:14px;padding:14px 18px;font-size:13.5px;margin:16px 0}
+  .note b{color:var(--amber)}
+  .foot{margin-top:50px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:12.5px}
+  .foot a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="toc">
+  <a href="#resumen">Resumen</a>
+  <a href="#familias">Familias</a>
+  <a href="#matriz">Matriz comparativa</a>
+  <a href="#fichas">Fichas por equipo</a>
+  <a href="#casos">Casos de uso</a>
+  <a href="#estudios">Casos de estudio</a>
+  <a href="#software">Software PAS</a>
+  <a href="#conecta">Ángulo CONECTA</a>
+</div>
+<div class="wrap">
+
+<div class="hero">
+  <div class="kicker">Matriz de conocimiento · Equipos SATEC Global</div>
+  <h1>Portafolio SATEC: medidores, analizadores de calidad de energía, PMU y EMS</h1>
+  <div class="sub">Análisis completo de los 24 productos del catálogo oficial, sus especificaciones, protocolos y casos de uso, más el contenido de soluciones por vertical y casos de estudio publicados por el fabricante. Fuente primaria: <span style="color:#c7d6ef">satec-global.com</span>.</div>
+  <div class="stats">
+    <span class="stat">24 productos</span>
+    <span class="stat">8 familias</span>
+    <span class="stat">13 verticales de solución</span>
+    <span class="stat">6 casos de estudio</span>
+    <span class="stat">Protocolos: Modbus · DNP3 · IEC 61850 · IEC 60870-5 · C37.118.2 · BACnet</span>
+  </div>
+</div>
+
+<h2 id="resumen">1 · Qué es SATEC y cómo se estructura su portafolio</h2>
+<p>SATEC (Israel) fabrica <b>medición eléctrica de precisión, calidad de energía (PQ) y sincrofasores</b>. Su portafolio cubre desde medidores compactos DIN hasta analizadores Clase A y PMUs de grado utilidad, cerrado por una plataforma de software EMS (Expertpower) y un set de sensores de corriente de alta exactitud (HACS). El diferencial técnico transversal es: <b>multi-protocolo nativo</b> (Modbus, DNP3, IEC 61850, IEC 60870-5-101/104, BACnet, C37.118.2), <b>I/O embebido + PLC programable</b> en casi todos los equipos, y <b>entradas de corriente multiformato</b> (5A/1A, 40mA HACS, pinzas Rogowski, LPIT, sensores ABB/GWP).</p>
+
+<div class="grid" style="margin:14px 0">
+  <div class="cell">
+    <h4>8 familias del portafolio</h4>
+    <ul>
+      <li><b>Analizadores PQ Clase A (top)</b> — PM180, PM17x PRO, PRO Series, EDL180</li>
+      <li><b>Analizadores PQ serie 17x</b> — PM175 (EN50160), PM174 (IEEE 1159), PM172</li>
+      <li><b>Medidores híbridos revenue + PQ</b> — EM720 (IEC), EM920 (ANSI)</li>
+      <li><b>PMU</b> — PMU PRO (dedicado) + módulo PMU del PM180</li>
+      <li><b>Monitores multicircuito BFM</b> — BFM-II, BFM136, BFM-DFR</li>
+      <li><b>Medidores/transductores compactos</b> — PM130 PLUS, PM135, EM132, EM133</li>
+      <li><b>Software</b> — Expertpower (EMS), PAS (análisis/config)</li>
+      <li><b>Accesorios</b> — HACS (CTs), RGM180 (display), ETC-I/II (gateways), VRM (DC)</li>
+    </ul>
+  </div>
+  <div class="cell">
+    <h4>Lógica de selección (cómo se elige un equipo)</h4>
+    <ul>
+      <li>¿Necesitas <b>facturación (revenue)</b>? → EM720/EM920/PM172E o EM133-MID</li>
+      <li>¿Necesitas <b>PQ certificada Clase A</b>? → PM180 o PM17x/PRO (PQ-A)</li>
+      <li>¿Necesitas <b>PMU para WAMS</b>? → PMU PRO (o PM180 con módulo PMU)</li>
+      <li>¿Necesitas <b>muchos circuitos en un panel</b>? → BFM-II / BFM136</li>
+      <li>¿Necesitas <b>medición DC</b>? → PRO Series (Hall) o PM130 PLUS (shunt)</li>
+      <li>¿Necesitas <b>registro de fallas</b>? → PM180 DFR o BFM-DFR</li>
+    </ul>
+  </div>
+</div>
+
+<h2 id="familias">2 · Familias y posición de cada equipo</h2>
+
+<div class="family">
+  <div class="fam-head"><span class="fam-badge">PQ Clase A · Top</span><span class="fam-desc">Analizadores certificados IEC 61000-4-30 Clase A Ed. 3/3.1 — el estándar exigido para monitoreo contractual y regulatorio de calidad de energía.</span></div>
+  <details class="card" open>
+    <summary><span class="pname">PM180</span><span class="prole">All-in-one: PQ + PMU + Registrador de fallas + Controlador de bahía</span></summary>
+    <div class="tagline">El buque insignia. Combina en un solo equipo analizador PQ Clase A Ed. 3 (certificado NMI), PMU IEEE C37.118.1, registrador de fallas con cálculo de distancia a falla, y controlador de bahía IEC 61850 GOOSE.</div>
+    <div class="badges">
+      <span class="chip acc">Clase 0.2 / 0.2S (ANSI C12.20 / IEC 62053-22)</span>
+      <span class="chip pq">Clase A Ed. 3 IEC 61000-4-30 (NMI)</span>
+      <span class="chip pq">PMU P-Class + M-Class C37.118.1</span>
+      <span class="chip">1024 muestras/ciclo (transitorios)</span>
+      <span class="chip">IEC 61850 GOOSE + IEC 61131 PLC</span>
+    </div>
+    <div class="grid">
+      <div class="cell"><h4>Medición</h4><ul>
+        <li>Tensión 120V/690V nominal, hasta 828V AC; 5ª entrada AC/DC hasta 300V DC (batería de subestación)</li>
+        <li>Corriente 5A/1A, HACS 40mA, pinzas CS1S/CS1H, Rogowski 3V, módulo DFR 200A</li>
+        <li>Falla: medición hasta 40×In; distancia a falla; 17 μs transitorios; hasta 2 kV (módulo transitorio)</li>
+        <li>Armónicos hasta orden 63, inter-armónicos, flicker IEC 61000-4-15, armónicos direccionales</li>
+      </ul></div>
+      <div class="cell"><h4>Comunicación e I/O</h4><ul>
+        <li>RS-485, USB, ETH, IRIG-B; opcional fibra ETH (redundante), 3G GSM</li>
+        <li>Modbus, ASCII, DNP3.0, IEC 60870-5-101/104, IEC 61850, C37.118.2, IEC 61850-9-2</li>
+        <li>Hasta 48 I/O (16 DI / 8 RO / 4 AI / 4 AO) · PLC IEC 61131 (LD + FBD) · 64 setpoints</li>
+        <li>Montaje 19″ rack / DIN / panel · display 5.7″ touch, LED o versión transductor</li>
+      </ul></div>
+    </div>
+    <div class="usecase"><h4>Casos de uso</h4><p>Subestación de transmisión/distribución con monitoreo PQ contractual + PMU + registro de fallas en un solo equipo; detección de dirección de perturbación (upstream/downstream) para determinar responsabilidad ante dips/swells; control de bahía con GOOSE entre IEDs; centrales de generación que exigen reportes EN50160/GOST + distancia a falla.</p></div>
+    <div class="src">Fuente: <a href="https://www.satec-global.com/products/pm180/">satec-global.com/products/pm180/</a> · <a href="https://www.satec-global.com/solution/power-quality-analysis/">PQ Analysis</a></div>
+  </details>
+
+  <details class="card">
+    <summary><span class="pname">PM17x PRO</span><span class="prole">NextGen Clase A Ed. 3.1 (PM175 PRO / PM174 PRO / RPM07x PRO)</span></summary>
+    <div class="tagline">La generación nueva del 17x: analizador PQ Clase A Ed. 3.1 con display LED, entradas IRIG-B y 4ª entrada de tensión (Vref) únicas de la subserie. Reemplazo directo de la línea 17x legacy.</div>
+    <div class="badges">
+      <span class="chip acc">Clase 0.2 / 0.2S</span>
+      <span class="chip pq">Clase A Ed. 3.1 IEC 61000-4-30</span>
+      <span class="chip">16GB memoria</span>
+      <span class="chip">Dual ETH RSTP · IEC 61850</span>
+      <span class="chip">0.0001 Hz resolución</span>
+    </div>
+    <div class="grid">
+      <div class="cell"><h4>Diferencias vs PRO estándar</h4><ul>
+        <li>Entrada IRIG-B (sincronización de tiempo) y 4ª entrada de tensión Vref (monitoreo batería subestación)</li>
+        <li>PM175 PRO → reportes EN50160 (Europa); PM174 PRO → reportes IEEE 1159 (América)</li>
+        <li>Entradas LPIT (RJ45, hasta 650A primario); detección de corriente de fuga por 4ª entrada de corriente</li>
+      </ul></div>
+      <div class="cell"><h4>Plataforma común</h4><ul>
+        <li>I/O embebido 1 RO / 2 DI / 1 AI + hasta 3 módulos (8DI, 4DO, 4DI+2RO, 4AO)</li>
+        <li>Corriente 5A/1A, 40mA HACS (100–3,000A), RS5 clip-on retrofit</li>
+        <li>Modbus RTU/TCP, DNP3.0, IEC 60870-5-101/104, IEC 61850 · USB-C</li>
+        <li>64 setpoints · 16 data recorders · muestreo hasta 256/ciclo</li>
+      </ul></div>
+    </div>
+    <div class="usecase"><h4>Casos de uso</h4><p>Monitoreo PQ contractual en subestación con sincronización IRIG-B y vigilancia de batería de servicios auxiliares; retrofit de analizadores 17x legacy manteniendo la misma estética y montaje; aplicaciones de frecuencia de alta resolución (0.0001 Hz) para servicios auxiliares del mercado eléctrico.</p></div>
+    <div class="src">Fuente: <a href="https://www.satec-global.com/products/17x_pro/">satec-global.com/products/17x_pro/</a></div>
+  </details>
+
+  <details class="card">
+    <summary><span class="pname">PRO Series</span><span class="prole">NextGen cost-efectivo AC+DC (PM335 / EM235 / RPM035 + PQ-A)</span></summary>
+    <div class="tagline">Plataforma modular con 16GB, Clase A Ed. 3.1 (versión PQ) y — diferencial clave — <b>medición DC</b> hasta 4,000A (sensores Hall) y 1,500V DC (con VRM). Interfaz GWP (225mV) para sensores MV de Greenwood Power y LPIT.</div>
+    <div class="badges">
+      <span class="chip acc">Clase 0.2 / 0.2S · UL Listed</span>
+      <span class="chip pq">Clase A Ed. 3.1 (PQ-A)</span>
+      <span class="chip">DC: 4,000A / 820V directo / 1,500V VRM</span>
+      <span class="chip">16GB · IEC 61850</span>
+    </div>
+    <div class="grid">
+      <div class="cell"><h4>Medición</h4><ul>
+        <li>Corriente: 5A/1A, pinzas Rogowski (200A/2V, 30–3000A/3V), 40mA HACS, RS5, GWP 225mV</li>
+        <li>DC: hasta 4,000A con sensores Hall; tensión DC hasta 820V directo, hasta 1,500V con VRM</li>
+        <li>Detección de corriente de fuga (4ª entrada) · IEEE 519 · hasta orden 63 de armónicos</li>
+      </ul></div>
+      <div class="cell"><h4>Comunicación e I/O</h4><ul>
+        <li>Dual ETH RSTP, RS-485, USB-C · Modbus, DNP3, IEC 60870-5-101/104, IEC 61850</li>
+        <li>Hasta 28 I/O digitales/analógicos (8DI, 4DO 5A/250V, 4AO, AUX)</li>
+        <li>PM335 (panel 3.5″ TFT) · EM235 (DIN 1.77″ TFT) · RPM035 (transductor sin display)</li>
+      </ul></div>
+    </div>
+    <div class="usecase"><h4>Casos de uso</h4><p>Medición DC en solar fotovoltaica, BESS y data centers; monitoreo PQ Clase A en versión compacta DIN; detección de fuga a tierra para seguridad; interfaz con sensores MV GWP/LPIT en celdas de MT; frecuencia de alta resolución (0.01 Hz por ciclo) para servicios auxiliares — caso real Taipower (BESS, IEC 61850).</p></div>
+    <div class="src">Fuente: <a href="https://www.satec-global.com/products/pro-series-power-meter/">satec-global.com/products/pro-series-power-meter/</a> · <a href="https://www.satec-global.com/solution/dc-metering/">DC Metering</a></div>
+  </details>
+
+  <details class="card">
+    <summary><span class="pname">EDL180</span><span class="prole">Analizador PQ Clase A portátil</span></summary>
+    <div class="tagline">Versión portátil del PM180 (Clase A Ed. 3), con UPS de batería (24V, +4h) y pinzas de corriente flexibles, en maletín de transporte. Para campañas de medición en terreno.</div>
+    <div class="badges">
+      <span class="chip pq">Clase A Ed. 3 (NMI)</span>
+      <span class="chip">UPS +4h</span>
+      <span class="chip">EN50160 / GOST</span>
+      <span class="chip">256 muestras/ciclo</span>
+    </div>
+    <div class="usecase"><h4>Casos de uso</h4><p>Campañas puntuales de calidad de energía en terreno (auditorías PQ, verificación de cumplimiento EN50160/GOST); diagnóstico de fallas transitorias en sitios de cliente; medición temporal en puntos sin alimentación estable (gracias al UPS de 4h); uso como analizador de respaldo en subestaciones.</p></div>
+    <div class="src">Fuente: <a href="https://www.satec-global.com/products/edl180/">satec-global.com/products/edl180/</a></div>
+  </details>
+</div>
+
+<div class="family">
+  <div class="fam-head"><span class="fam-badge">PQ serie 17x (legacy)</span><span class="fam-desc">Analizadores de calidad de energía de la generación anterior, con interfaz única para sensores MV ABB.</span></div>
+  <details class="card">
+    <summary><span class="pname">PM175</span><span class="prole">Analizador PQ EN50160</span></summary>
+    <div class="tagline">Analizador PQ con reportes EN50160/GOST 32144, Clase 0.2S, y la interfaz patentada con sensores MV de ABB (KEVA/KECA/KEVCY/KEVCD hasta 24kV).</div>
+    <div class="badges"><span class="chip acc">Clase 0.2S IEC 62053-22</span><span class="chip pq">EN50160 / GOST</span><span class="chip">128 muestras/ciclo</span><span class="chip">Sensores ABB MV hasta 24kV</span></div>
+    <div class="usecase"><h4>Casos de uso</h4><p>Monitoreo PQ en subestaciones de distribución en Europa/normativa EN50160; medición MT de alta exactitud sin TT/TC convencionales usando sensores ABB (ahorro de espacio y costo); integración SCADA (Modbus/DNP3/Profibus) en subestaciones de utilidad. Display LED, TFT o versión transductor (RPM075).</p></div>
+    <div class="src">Fuente: <a href="https://www.satec-global.com/products/pm175/">satec-global.com/products/pm175/</a></div>
+  </details>
+
+  <details class="card">
+    <summary><span class="pname">PM174</span><span class="prole">Analizador PQ IEEE 1159 (+ versión DFR)</span></summary>
+    <div class="tagline">Equivalente americano del PM175: reportes IEEE 1159, Clase 0.2 ANSI C12.20. La versión DFR agrega registro de fallas hasta 20×In con pinzas HACS split-core de 100A.</div>
+    <div class="badges"><span class="chip acc">Clase 0.2 ANSI C12.20</span><span class="chip pq">IEEE 1159</span><span class="chip warn">Versión DFR (20×In)</span><span class="chip">Sensores ABB MV</span></div>
+    <div class="usecase"><h4>Casos de uso</h4><p>Monitoreo PQ bajo normativa IEEE 1159 (América); la versión DFR registra fallas de corriente sobre el secundario de los TC de protección, útil para análisis de fallas en distribución; interfaz con sensores MV ABB en celdas de MT.</p></div>
+    <div class="src">Fuente: <a href="https://www.satec-global.com/products/pm174/">satec-global.com/products/pm174/</a></div>
+  </details>
+
+  <details class="card">
+    <summary><span class="pname">PM172</span><span class="prole">Medidor de alta exactitud + PQ básico</span></summary>
+    <div class="tagline">Medidor Clase 0.2S con medición PQ básica (armónicos hasta 63, THD/TDD/K-factor). Capacidad de facturar <b>3 clientes monofásicos individuales</b>.</div>
+    <div class="badges"><span class="chip acc">Clase 0.2 / 0.2S</span><span class="chip">128 muestras/ciclo</span><span class="chip">Frecuencia 25/50/60/400 Hz</span></div>
+    <div class="usecase"><h4>Casos de uso</h4><p>Medición revenue de alta exactitud en acometidas industriales y de generación; facturación de 3 clientes monofásicos desde un solo medidor; medición a 400Hz (aplicaciones aeroespaciales/industria especial); smart transducer con 4 salidas analógicas para SCADA legacy. Modelos PM172P/E/EH, RPM072 y display remoto RDM172.</p></div>
+    <div class="src">Fuente: <a href="https://www.satec-global.com/products/pm172/">satec-global.com/products/pm172/</a></div>
+  </details>
+</div>
+
+<div class="family">
+  <div class="fam-head"><span class="fam-badge">Revenue + PQ híbrido</span><span class="fam-desc">Dos funciones en un equipo: medidor de facturación + analizador PQ, con cálculo de pérdidas de transformador/línea (medición virtual).</span></div>
+  <details class="card">
+    <summary><span class="pname">EM720</span><span class="prole">Revenue + PQ Analyzer (IEC) · eXpertMeter</span></summary>
+    <div class="tagline">Versión IEC del eXpertMeter: medidor revenue Clase 0.2S + PQ Clase A (EN50160/GOST) en un solo equipo. Función única de <b>medición virtual</b>: calcula pérdidas de transformador/línea (cobre + hierro) eliminando la necesidad de un punto de medición en alta tensión.</div>
+    <div class="badges"><span class="chip acc">Clase 0.2S IEC 62053-22</span><span class="chip pq">PQ Clase A · EN50160/GOST</span><span class="chip">IEC 61850 · DLMS</span><span class="chip">1024 muestras/ciclo (T)</span></div>
+    <div class="usecase"><h4>Casos de uso</h4><p>Subestación que necesita facturación y PQ a la vez (SCADA + departamento de billing leen el mismo equipo); cálculo de pérdidas de transformador/línea para establecer punto de medición virtual en frontera de alta tensión sin celda de medida costosa; medición four-quadrant import/export (PV). Batería de respaldo 6h y auto-energizado (45–250V / 96–575V AC).</p></div>
+    <div class="src">Fuente: <a href="https://www.satec-global.com/products/em720/">satec-global.com/products/em720/</a></div>
+  </details>
+
+  <details class="card">
+    <summary><span class="pname">EM920</span><span class="prole">Revenue + PQ Analyzer (ANSI) · socket Form 9S/9A</span></summary>
+    <div class="tagline">Versión ANSI del eXpertMeter: montaje socket ANSI C12.10 Form 9S/9A, Clase 0.2, reportes IEEE 1159 + EN50160, display gráfico 4″ 320×240 multilingüe (EN/ES).</div>
+    <div class="badges"><span class="chip acc">Clase 0.2 ANSI C12.20</span><span class="chip pq">IEEE 1159 + EN50160</span><span class="chip">Socket 9S/9A</span><span class="chip">1024 muestras/ciclo (T)</span></div>
+    <div class="usecase"><h4>Casos de uso</h4><p>Facturación revenue + PQ en mercados ANSI (socket-mounted, reemplazo plug-in en bases existentes); medición virtual de pérdidas; módulos add-on (6 RO, 8 DI, 4 AO, dual ETH, 4G) para sumar control y comunicaciones sin cambiar el medidor.</p></div>
+    <div class="src">Fuente: <a href="https://www.satec-global.com/products/em920/">satec-global.com/products/em920/</a></div>
+  </details>
+</div>
+
+<div class="family">
+  <div class="fam-head"><span class="fam-badge">PMU / Sincrofasores</span><span class="fam-desc">Unidades de medición fasorial para monitoreo de área amplia (WAMS).</span></div>
+  <details class="card">
+    <summary><span class="pname">PMU PRO</span><span class="prole">PMU dedicado · IEEE C37.118.1 P/M-Class</span></summary>
+    <div class="tagline">PMU dedicado super-compacto (DIN). Sincroniza con precisión de 1 μs vía IRIG-B o PTPv2 (IEEE 1588), reporta hasta <b>200/240 tramas/s</b>, dual protocolo C37.118.2 + IEC 61850-9-2. TVE &lt; 0.05%.</div>
+    <div class="badges"><span class="chip pq">P-Class + M-Class C37.118.1</span><span class="chip">200/240 fps</span><span class="chip">TVE &lt; 0.05%</span><span class="chip">PTP + IRIG-B (1μs)</span><span class="chip">IEC 61850-9-2</span></div>
+    <div class="usecase"><h4>Casos de uso</h4><p>Monitoreo de área amplia (WAMS/WAMPAC) en transmisión y distribución; análisis de estabilidad, oscilaciones y perturbaciones; monitoreo de frecuencia y ROCOF; integración de renovables; conecta con PDC de terceros. Diseñado como "game-changer" para operadores de distribución (DSO) por costo-efectividad. Posibilidad de daisy-chain dual ETH (anillo).</p></div>
+    <div class="src">Fuente: <a href="https://www.satec-global.com/products/pmu-pro/">satec-global.com/products/pmu-pro/</a> · <a href="https://www.satec-global.com/solution/wide-area-monitoring/">Wide Area Monitoring</a></div>
+  </details>
+  <div class="note"><b>Nota:</b> el PM180 también ofrece función PMU integrada (módulo) con C37.118.1 P/M-Class, C37.118.2, IEC 61850-9-2, 5 slots de streaming y sincronización PTP/IRIG-B — ideal cuando el mismo punto necesita PMU + PQ + fallas en un solo equipo.</div>
+</div>
+
+<div class="family">
+  <div class="fam-head"><span class="fam-badge">Multicircuito BFM</span><span class="fam-desc">Branch Feeder Monitor: un equipo mide decenas de circuitos con CTs HACS. Ahorro radical de espacio y costo vs medidores individuales.</span></div>
+  <details class="card">
+    <summary><span class="pname">BFM-II</span><span class="prole">18× trifásicos / 54× monofásicos</span></summary>
+    <div class="tagline">Monitoreo multicircuito con HACS (5–3,000A), doble entrada de tensión (VIM) para dos fuentes independientes, BACnet/Modbus/DNP3/IEC 60870, y hasta 72 DI. Factura hasta 18 clientes trifásicos.</div>
+    <div class="badges"><span class="chip acc">Clase 0.5 / 0.5S</span><span class="chip">Hasta 18×3f / 54×1f</span><span class="chip">Dual tensión (VIM)</span><span class="chip">BACnet · hasta 72 DI</span></div>
+    <div class="usecase"><h4>Casos de uso</h4><p>Submedición multi-tenant en malls, edificios de oficinas y campuses (facturación por local); monitoreo de alimentadores en tableros de distribución con un solo equipo; data centers a nivel PDU/rack; conteo de pulsos de agua/gas vía entradas digitales para facturación multi-utility.</p></div>
+    <div class="src">Fuente: <a href="https://www.satec-global.com/products/bfm-ii/">satec-global.com/products/bfm-ii/</a> · <a href="https://www.satec-global.com/solution/energy-billing/">Billing</a></div>
+  </details>
+
+  <details class="card">
+    <summary><span class="pname">BFM136</span><span class="prole">12× trifásicos / 36× monofásicos</span></summary>
+    <div class="tagline">Versión de 36 entradas de corriente, auto-energizado, con display LCD local de hasta 36 canales de consumo por arrendatario. BACnet + Modbus.</div>
+    <div class="badges"><span class="chip acc">Clase 0.5 / 0.5S</span><span class="chip">36 entradas de corriente</span><span class="chip">BACnet</span><span class="chip">Auto-energizado</span></div>
+    <div class="usecase"><h4>Casos de uso</h4><p>Submedición en edificios residenciales y comerciales donde se requiere lectura local por arrendatario; facturación TOU multi-tarifa; retrofit de paneles existentes sin fuente auxiliar (auto-energizado 88–552V AC).</p></div>
+    <div class="src">Fuente: <a href="https://www.satec-global.com/products/bfm136/">satec-global.com/products/bfm136/</a></div>
+  </details>
+
+  <details class="card">
+    <summary><span class="pname">BFM-DFR</span><span class="prole">Registrador digital de fallas · 36 canales · 40×In</span></summary>
+    <div class="tagline">Registrador de fallas multicircuito para digitalización de subestaciones en retrofit: 12 canales de corriente trifásicos simultáneos a 64 muestras/ciclo, hasta 40×In. Usa HACS 100A/200A sobre el secundario (5A) de los TC de protección.</div>
+    <div class="badges"><span class="chip pq">40×In · 64 muestras/ciclo</span><span class="chip">12×3f simultáneos</span><span class="chip">Hasta 72 DI / 18 DO</span><span class="chip">DNP3 · IEC 60870 · BACnet</span></div>
+    <div class="usecase"><h4>Casos de uso</h4><p>Registro de fallas en subestaciones legacy sin DFR dedicado (retrofit de bajo costo); análisis de fallas en múltiples alimentadores; digitalización de subestación con I/O extenso y comunicaciones para reportar a SCADA/centro de control.</p></div>
+    <div class="src">Fuente: <a href="https://www.satec-global.com/products/bfm-dfr/">satec-global.com/products/bfm-dfr/</a></div>
+  </details>
+</div>
+
+<div class="family">
+  <div class="fam-head"><span class="fam-badge">Compactos / transductores</span><span class="fam-desc">Medidores de panel y DIN-rail, costo-efectivos, para medición y transducción con PLC embebido.</span></div>
+  <details class="card">
+    <summary><span class="pname">PM130 PLUS</span><span class="prole">Medidor panel LED · DC por shunt</span></summary>
+    <div class="tagline">Medidor trifásico panel con display LED brillante y barra de carga. Único por <b>medición DC vía shunt</b> (retrofit telecom). Clase 0.5/0.5S (0.2S opcional).</div>
+    <div class="badges"><span class="chip acc">Clase 0.5/0.5S (0.2S opc.)</span><span class="chip">DC por shunt</span><span class="chip">40º armónico</span><span class="chip">IEC 60870-5-101/104</span></div>
+    <div class="usecase"><h4>Casos de uso</h4><p>Medición de panel en subestaciones e industrias; medición DC vía shunt en telecomunicaciones (retrofit sin reemplazar shunts existentes); smart transducer con 4 AO; modelos PM130P/E/EH (EH agrega armónicos).</p></div>
+    <div class="src">Fuente: <a href="https://www.satec-global.com/products/pm130-plus/">satec-global.com/products/pm130-plus/</a></div>
+  </details>
+
+  <details class="card">
+    <summary><span class="pname">PM135</span><span class="prole">Medidor panel LCD</span></summary>
+    <div class="tagline">Variante LCD del PM130, misma plataforma modular y protocolos. Clase 0.5/0.5S, TOU billing, hasta 40º armónico.</div>
+    <div class="badges"><span class="chip acc">Clase 0.5 / 0.5S</span><span class="chip">LCD 3×2″</span><span class="chip">TOU</span><span class="chip">IEC 60870-5</span></div>
+    <div class="usecase"><h4>Casos de uso</h4><p>Medición de panel con lectura local cómoda (LCD) en subestaciones y plantas; facturación TOU multi-tarifa; modelos PM135P/E/EH. Misma lógica que PM130 pero con display LCD.</p></div>
+    <div class="src">Fuente: <a href="https://www.satec-global.com/products/pm135/">satec-global.com/products/pm135/</a></div>
+  </details>
+
+  <details class="card">
+    <summary><span class="pname">EM132</span><span class="prole">Smart transducer DIN · 63A directo</span></summary>
+    <div class="tagline">Medidor + transductor + PLC en formato DIN. Conexión directa hasta 63A (sin CT), opciones ETH/Wi-Fi/celular/Profibus/CANopen, y 4 salidas analógicas para transducción.</div>
+    <div class="badges"><span class="chip acc">Clase 0.5 / 0.5S</span><span class="chip">63A directo</span><span class="chip">Wi-Fi · Profibus · CANopen</span><span class="chip">4 AO (transducer)</span></div>
+    <div class="usecase"><h4>Casos de uso</h4><p>Smart transducer con salidas analógicas 4-20mA para SCADA/PLC legacy; medición directa de cargas pequeñas (63A) sin CT; telemetría remota con módulo celular CAT-M/LTE; monitorización industrial y de subestaciones. Modelo EM132-TP con doble RS-485.</p></div>
+    <div class="src">Fuente: <a href="https://www.satec-global.com/products/em132/">satec-global.com/products/em132/</a></div>
+  </details>
+
+  <details class="card">
+    <summary><span class="pname">EM133</span><span class="prole">Medidor revenue MID DIN</span></summary>
+    <div class="tagline">Medidor multifunción DIN con certificación <b>MID</b> (facturación legal en UE), interfaz IR, capacidad de facturar 3 clientes monofásicos, y variante XM con memoria extendida 8MB (residencial).</div>
+    <div class="badges"><span class="chip acc">Clase 0.5/0.5S · MID B/C</span><span class="chip">Revenue anti-tamper</span><span class="chip">IR · 63A directo</span><span class="chip">XM: 8MB</span></div>
+    <div class="usecase"><h4>Casos de uso</h4><p>Facturación legal certificada (MID) en edificios y comunidades; submedición residencial con lectura de consumo y pulsos de agua/gas (XM); medición four-quadrant import/export para PV; integración Modbus/DNP3/IEC 60870-5 a SCADA o EMS.</p></div>
+    <div class="src">Fuente: <a href="https://www.satec-global.com/products/em133-power-meter/">satec-global.com/products/em133-power-meter/</a></div>
+  </details>
+</div>
+
+<div class="family">
+  <div class="fam-head"><span class="fam-badge">Software</span><span class="fam-desc">Plataforma EMS en nube y software de análisis/configuración.</span></div>
+  <details class="card">
+    <summary><span class="pname">Expertpower</span><span class="prole">Energy Management System (EMS) · nube Azure</span></summary>
+    <div class="tagline">Suite EMS en Microsoft Azure: MDM (gestión de datos de medición), facturación, BI, análisis PQ avanzado, pronóstico de consumo, demand response y optimización TOU. Multi-usuario, dashboards, unilineales, reportes (HTML/Excel/PDF), alarmas (email/SMS), integración con BMS/SCADA/ERP/CRM/contabilidad.</div>
+    <div class="badges"><span class="chip">MDM + Billing</span><span class="chip">BI + Forecasting</span><span class="chip">PQ Analysis</span><span class="chip">Azure · SQL Server</span></div>
+    <div class="usecase"><h4>Casos de uso</h4><p>Plataforma central de gestión energética para multi-sitio (utilities, cadenas, industrias); facturación multi-tenant con acceso web por arrendatario; monitoreo PQ nacional (recolecta datos de PM180/PQ a nivel país y genera reportes regulatorios); eficiencia energética y ESG; integración con terceros (medidores no-SATEC).</p></div>
+    <div class="src">Fuente: <a href="https://www.satec-global.com/products/expertpower/">satec-global.com/products/expertpower/</a></div>
+  </details>
+
+  <details class="card">
+    <summary><span class="pname">PAS</span><span class="prole">Power Analysis Software (incluido sin costo)</span></summary>
+    <div class="tagline">Software de configuración, monitoreo y análisis de equipos SATEC. Se entrega sin costo con los instrumentos. Reportes PQ (EN50160, IEEE 1159, IEEE 519-2022), formas de onda, espectro armónico, diagrama fasorial, curva ITI/CBEMA, exportación a COMTRADE y PQDIF.</div>
+    <div class="badges"><span class="chip">EN50160 / IEEE 1159 / 519</span><span class="chip">COMTRADE · PQDIF</span><span class="chip">CBEMA/ITI</span><span class="chip">G5/4</span></div>
+    <div class="usecase"><h4>Casos de uso</h4><p>Puesta en servicio y configuración de equipos; análisis offline de formas de onda y eventos PQ capturados; generación de reportes de cumplimiento normativo; comparación de formas de onda entre sitios y medición delta para localizar fallas.</p></div>
+    <div class="src">Fuente: <a href="https://www.satec-global.com/products/pas/">satec-global.com/products/pas/</a></div>
+  </details>
+</div>
+
+<div class="family">
+  <div class="fam-head"><span class="fam-badge">Accesorios</span><span class="fam-desc">Sensores de corriente, display remoto, gateways y módulo DC.</span></div>
+  <details class="card">
+    <summary><span class="pname">HACS</span><span class="prole">CTs de alta exactitud (0.1% sólido / 0.5% split)</span></summary>
+    <div class="tagline">Transformadores de corriente con protección automática integrada (sin bloques de cortocircuito), instalación remota hasta 200m, seguridad en mantenimiento. Rango 10A a 3,000A (CS05S…CS30S), núcleo sólido o split-core. &gt;100,000 unidades instaladas.</div>
+    <div class="badges"><span class="chip acc">0.1% sólido · 0.5% split</span><span class="chip">10A – 3,000A</span><span class="chip">Sin shorting blocks</span><span class="chip">200m remoto</span></div>
+    <div class="usecase"><h4>Casos de uso</h4><p>Medición de alta exactitud en acometidas; retrofit clip-on sobre secundarios de CT existentes (RS5); instalación segura sin interrumpir el circuito (sin shorting blocks); submedición multicircuito con BFM.</p></div>
+    <div class="src">Fuente: <a href="https://www.satec-global.com/products/hacs/">satec-global.com/products/hacs/</a></div>
+  </details>
+
+  <details class="card">
+    <summary><span class="pname">RGM180</span><span class="prole">Display táctil gráfico 5.7″</span></summary>
+    <div class="tagline">Pantalla táctil color 5.7″ para visualización de parámetros, formas de onda y fasoriales. RGM180-G1 para un equipo (PM17x/PM180); RGM180-G3 como monitor remoto de hasta 32 equipos RS-485 / 36 Ethernet. PoE + alimentación externa.</div>
+    <div class="badges"><span class="chip">5.7″ táctil</span><span class="chip">G3: 32 RS-485 / 36 ETH</span><span class="chip">PoE</span><span class="chip">-20…+70°C</span></div>
+    <div class="usecase"><h4>Casos de uso</h4><p>HMI local para subestaciones sin SCADA; visualización remota de hasta 32/36 equipos; mejora de experiencia de usuario sobre PM17x/PM180 (USB full-speed agregado en G1).</p></div>
+    <div class="src">Fuente: <a href="https://www.satec-global.com/products/rgm180/">satec-global.com/products/rgm180/</a></div>
+  </details>
+
+  <details class="card">
+    <summary><span class="pname">ETC One Plus</span><span class="prole">Gateway transparente (Modbus serial → ETH/celular)</span></summary>
+    <div class="tagline">Gateway transparente que conecta hasta 32 dispositivos seriales Modbus a Internet/LAN vía ETH o celular. COM1 RS-485 maestro; COM2 ETH o 2G/3G/4G.</div>
+    <div class="usecase"><h4>Casos de uso</h4><p>Conexión de medidores seriales a la nube/SCADA; telemetría celular en sitios sin LAN; agregación de hasta 32 esclavos Modbus.</p></div>
+    <div class="src">Fuente: <a href="https://www.satec-global.com/products/etc-i/">satec-global.com/products/etc-i/</a></div>
+  </details>
+
+  <details class="card">
+    <summary><span class="pname">ETC-II</span><span class="prole">Gateway + data-logger (multi-protocolo)</span></summary>
+    <div class="tagline">Gateway, data-logger y conversor de protocolo. Modbus master (64 rangos de direcciones, 120 registros por rango), puente serial→TCP/IP, multi-protocolo MBUS/Modbus/DNP/ASCII TCP. M-Bus 80–330 direcciones (agua/gas/calor).</div>
+    <div class="usecase"><h4>Casos de uso</h4><p>Agregación y logging de decenas de medidores; conversión de protocolo para integración con SCADA de terceros; integración de medidores M-Bus (agua/gas) junto a eléctricos para facturación consolidada.</p></div>
+    <div class="src">Fuente: <a href="https://www.satec-global.com/products/etc-ii/">satec-global.com/products/etc-ii/</a></div>
+  </details>
+
+  <details class="card">
+    <summary><span class="pname">VRM</span><span class="prole">Voltage Ratio Module (medición DC alta tensión)</span></summary>
+    <div class="tagline">Módulo que habilita medición de tensión DC por sobre el rango del medidor (820V/1,000V), hasta 1,500V DC y más (referencias de solución citan hasta 3,000V DC). Exactitud 0.1%, 3 entradas de tensión independientes, DIN-rail.</div>
+    <div class="badges"><span class="chip acc">0.1%</span><span class="chip">3 entradas V</span><span class="chip">hasta 1,500V+ DC</span><span class="chip">DIN-rail</span></div>
+    <div class="usecase"><h4>Casos de uso</h4><p>Medición de strings fotovoltaicos y buses DC de alta tensión en solar/BESS/data centers; extensión de rango DC del PRO Series para sistemas de hasta 1,500V DC.</p></div>
+    <div class="src">Fuente: <a href="https://www.satec-global.com/products/vrm/">satec-global.com/products/vrm/</a></div>
+  </details>
+</div>
+
+<h2 id="matriz">3 · Matriz comparativa maestro</h2>
+<div class="tbl-scroll">
+<table>
+<thead><tr><th>Equipo</th><th>Familia</th><th>Rol principal</th><th>Precisión</th><th>Entrada corriente</th><th>Protocolos</th><th>I/O</th><th>Display/Montaje</th></tr></thead>
+<tbody>
+<tr><td><b>PM180</b></td><td>PQ Clase A + PMU + DFR + bay</td><td>Analizador todo-en-uno</td><td>0.2/0.2S · Clase A Ed.3</td><td>5A/1A · HACS · Rogowski · 200A DFR</td><td>Modbus·DNP3·60870·61850·C37.118·9-2</td><td>hasta 48</td><td>touch 5.7″/LED/transductor · rack/DIN/panel</td></tr>
+<tr><td><b>PM17x PRO</b></td><td>PQ Clase A Ed.3.1</td><td>Analizador NextGen</td><td>0.2/0.2S</td><td>5A/1A · HACS · RS5 · LPIT</td><td>Modbus·DNP3·60870·61850</td><td>1RO/2DI/1AI +3 mod</td><td>LED · panel/DIN (RPM07x)</td></tr>
+<tr><td><b>PRO Series</b></td><td>PQ Clase A + DC</td><td>Analizador AC+DC</td><td>0.2/0.2S</td><td>5A/1A · Rogowski · HACS · GWP · DC Hall</td><td>Modbus·DNP3·60870·61850</td><td>hasta 28</td><td>TFT 3.5″/1.77″/sin · panel/DIN</td></tr>
+<tr><td><b>EDL180</b></td><td>PQ Clase A portátil</td><td>Analizador portátil</td><td>Clase A Ed.3</td><td>pinzas Rogowski 3V</td><td>Modbus·DNP3·60870·61850</td><td>—</td><td>touch 5.7″ · maletín</td></tr>
+<tr><td><b>PM175</b></td><td>PQ 17x</td><td>EN50160</td><td>0.2S</td><td>5A/1A · HACS · RS5 · ABB MV</td><td>Modbus·DNP3·Profibus</td><td>hasta 8</td><td>LED/TFT/sin</td></tr>
+<tr><td><b>PM174</b></td><td>PQ 17x</td><td>IEEE 1159 (+DFR)</td><td>0.2</td><td>5A/1A · HACS · RS5 · ABB MV</td><td>Modbus·DNP3·Profibus</td><td>hasta 8</td><td>LED/TFT/sin</td></tr>
+<tr><td><b>PM172</b></td><td>Medidor alta exactitud</td><td>Revenue + PQ básico</td><td>0.2/0.2S</td><td>5A/1A · HACS · RS5</td><td>Modbus·DNP3·Profibus</td><td>hasta 8</td><td>LED · panel</td></tr>
+<tr><td><b>EM720</b></td><td>Revenue+PQ IEC</td><td>Facturación + PQ</td><td>0.2S</td><td>5A/1A</td><td>Modbus·DNP3·61850·DLMS</td><td>hasta 8</td><td>LCD · wall-mount</td></tr>
+<tr><td><b>EM920</b></td><td>Revenue+PQ ANSI</td><td>Facturación + PQ</td><td>0.2</td><td>5A</td><td>Modbus·DNP3·61850·DLMS</td><td>hasta 14</td><td>LCD 4″ · socket 9S/9A</td></tr>
+<tr><td><b>PMU PRO</b></td><td>PMU</td><td>Sincrofasores</td><td>TVE &lt;0.05%</td><td>5A/1A</td><td>C37.118.2 · 9-2 · Modbus·DNP3·60870·61850</td><td>modular</td><td>TFT 1.77″ · DIN</td></tr>
+<tr><td><b>BFM-II</b></td><td>Multicircuito</td><td>18×3f/54×1f</td><td>0.5/0.5S</td><td>HACS 5–3000A · Rogowski</td><td>Modbus·DNP3·60870·BACnet</td><td>hasta 72 DI</td><td>GDM opc. · DIN</td></tr>
+<tr><td><b>BFM136</b></td><td>Multicircuito</td><td>12×3f/36×1f</td><td>0.5/0.5S</td><td>HACS · RS5 · 100mA 3rd</td><td>Modbus·BACnet</td><td>—</td><td>LCD 36ch · DIN</td></tr>
+<tr><td><b>BFM-DFR</b></td><td>Multicircuito DFR</td><td>Registro fallas 40×In</td><td>0.5/0.5S</td><td>HACS 100/200A (sec. protección)</td><td>Modbus·DNP3·60870·BACnet</td><td>hasta 72 DI</td><td>GDM opc. · DIN</td></tr>
+<tr><td><b>PM130 PLUS</b></td><td>Compacto</td><td>Panel LED + DC shunt</td><td>0.5/0.5S (0.2S)</td><td>5A/1A · HACS · shunt DC</td><td>Modbus·DNP3·60870</td><td>hasta 16</td><td>LED · panel</td></tr>
+<tr><td><b>PM135</b></td><td>Compacto</td><td>Panel LCD</td><td>0.5/0.5S</td><td>5A/1A · HACS · RS5</td><td>Modbus·DNP3·60870</td><td>hasta 16</td><td>LCD · panel</td></tr>
+<tr><td><b>EM132</b></td><td>Compacto</td><td>Smart transducer</td><td>0.5/0.5S</td><td>5A/1A · HACS · 63A directo</td><td>Modbus·DNP3·60870·Profibus·CANopen</td><td>hasta 16</td><td>LCD · DIN</td></tr>
+<tr><td><b>EM133</b></td><td>Compacto</td><td>Revenue MID</td><td>0.5/0.5S · MID</td><td>5A/1A · HACS · 63A directo</td><td>Modbus·DNP3·60870</td><td>hasta 16</td><td>LCD · DIN</td></tr>
+<tr><td><b>Expertpower</b></td><td>Software</td><td>EMS/MDM/Billing</td><td>—</td><td>—</td><td>Modbus·61850·multi</td><td>—</td><td>Web · Azure</td></tr>
+<tr><td><b>PAS</b></td><td>Software</td><td>Config/análisis</td><td>—</td><td>—</td><td>serial·TCP·USB</td><td>—</td><td>Desktop</td></tr>
+<tr><td><b>HACS</b></td><td>Accesorio</td><td>CT exactitud</td><td>0.1%/0.5%</td><td>10A–3000A</td><td>—</td><td>—</td><td>clip-on</td></tr>
+<tr><td><b>RGM180</b></td><td>Accesorio</td><td>Display HMI</td><td>—</td><td>—</td><td>RS485·ETH·IR</td><td>—</td><td>5.7″ touch</td></tr>
+<tr><td><b>ETC-I</b></td><td>Accesorio</td><td>Gateway transparente</td><td>—</td><td>—</td><td>Modbus</td><td>—</td><td>DIN</td></tr>
+<tr><td><b>ETC-II</b></td><td>Accesorio</td><td>Gateway + logger</td><td>—</td><td>—</td><td>MBUS·Modbus·DNP·ASCII</td><td>—</td><td>DIN/table</td></tr>
+<tr><td><b>VRM</b></td><td>Accesorio</td><td>Ratio DC HV</td><td>0.1%</td><td>—</td><td>—</td><td>—</td><td>DIN</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="casos">4 · Casos de uso en profundidad (por aplicación)</h2>
+
+<div class="cs"><h4>4.1 · Monitoreo de calidad de energía (PQ) — compliance normativo</h4>
+<p>Los analizadores Clase A certifican cumplimiento de <b>IEC 61000-4-30 Ed. 3/3.1</b> y generan reportes <b>EN 50160</b> (Europa) e <b>IEEE 1159</b> (América), más análisis IEEE 519 de armónicos. Permiten detectar sags/swells, interrupciones, transitorios (hasta 17 μs en PM180), flicker, inter-armónicos y armónicos direccionales. Son la evidencia documentada ante reclamos entre cliente y operador de red: el analizador establece <b>qué parte de la frontera origina la perturbación</b>.</p>
+<p><b>Equipos:</b> PM180 (Ed.3, 1024/ciclo), PM17x PRO / PRO Series PQ-A (Ed.3.1), PM175 (EN50160), PM174 (IEEE 1159), EM720/920 (revenue+PQ), EDL180 (portátil).</p></div>
+
+<div class="cs"><h4>4.2 · PMU / WAMS — monitoreo de área amplia</h4>
+<p>Los PMUs entregan fasores de tensión/corriente, frecuencia y ROCOF sincronizados a UTC, permitiendo comparar fase y frecuencia entre puntos distantes de la red para <b>análisis de estabilidad, oscilaciones y perturbaciones</b> en tiempo real. Cumplen IEEE C37.118.1 (P y M Class) y transmiten por C37.118.2 o IEC 61850-9-2 a PDCs de terceros.</p>
+<p><b>Equipos:</b> PMU PRO (dedicado, 200/240 fps, TVE&lt;0.05%, PTP/IRIG-B 1μs) y PM180 (módulo PMU integrado). <b>Caso:</b> SATEC ganó licitación de plataforma nacional DFR/PMU.</p></div>
+
+<div class="cs"><h4>4.3 · Registro de fallas y distancia a falla (DFR)</h4>
+<p>El PM180 registra fallas hasta <b>40×In</b> con cálculo de <b>distancia a falla</b>, permitiendo localizar el punto de falla en líneas (ahorro millonario en tiempos de localización). El BFM-DFR hace registro multicircuito (12×3f simultáneos) sobre secundarios de TC de protección en retrofit de subestaciones legacy. Incluye sequence-of-events para verificar el orden y temporización de actuación de protecciones.</p>
+<p><b>Equipos:</b> PM180 (módulo DFR, distancia a falla), BFM-DFR, PM174 DFR. <b>Caso:</b> retrofits de planta de energía en Mongolia (39×PM180).</p></div>
+
+<div class="cs"><h4>4.4 · Subestación digital y control de bahía (IEC 61850)</h4>
+<p>Comunicación GOOSE entre IEDs + PLC IEC 61131 (LD/FBD) habilitan control de bahía dentro del medidor. Arquitectura IEC 61850 desde el diseño para interoperabilidad entre protección, control, monitoreo y medición. SATEC soporta IEC 61850 desde hace más de una década (desde el PM180).</p>
+<p><b>Equipos:</b> PM180 (GOOSE, IEC 61131, 48 I/O), PM17x PRO / PRO Series / EM720 / EM920 (IEC 61850 nativo).</p></div>
+
+<div class="cs"><h4>4.5 · Facturación revenue y TOU</h4>
+<p>Medidores clase 0.2/0.2S con anti-tamper y Time-of-Use complejo (hasta 8 tarifas, 4 estaciones, 4 perfiles diarios, 16 fuentes de energía). Los híbridos EM720/EM920 suman <b>medición virtual de pérdidas de transformador/línea</b>, evitando construir un punto de medida en alta tensión (celda + TT + TC costosos).</p>
+<p><b>Equipos:</b> EM720/EM920 (0.2/0.2S + virtual metering), PM172E (0.2S, factura 3 clientes 1f), EM133-MID (certificación legal UE), BFM-II/136 (multi-tenant).</p></div>
+
+<div class="cs"><h4>4.6 · Submedición multicircuito y facturación multi-tenant</h4>
+<p>Un BFM mide hasta 18 circuitos trifásicos (54 monofásicos) con CTs HACS, reemplazando decenas de medidores. Facturación por local en malls/oficinas, asignación de sobrecargos por demanda y factor de potencia, y "energy black hole" (comparar entrada vs consumo asignado para detectar fugas de facturación). Entradas digitales cuentan pulsos de agua/gas para factura multi-utility consolidada vía Expertpower.</p>
+<p><b>Equipos:</b> BFM-II (18×3f, dual VIM), BFM136 (12×3f), Expertpower (billing). <b>Caso:</b> fabricante farmacéutico (244 puntos, 6 plantas, ROI 8 meses).</p></div>
+
+<div class="cs"><h4>4.7 · Medición DC — renovables, BESS, data centers, EV</h4>
+<p>El PRO Series mide hasta 4,000A DC (sensores Hall), tensión DC hasta 820V directo y 1,500V con VRM (referencias citan 3,000V). El PM130 PLUS mide DC por shunt (retrofit telecom). Aplicaciones: strings fotovoltaicos, baterías BESS, cargadores EV DC, buses DC de data centers y fundición (smelting).</p>
+<p><b>Equipos:</b> PRO Series + VRM, PM130 PLUS (shunt). <b>Caso:</b> Taipower BESS con PM335 PRO (IEC 61850, respuesta de frecuencia).</p></div>
+
+<div class="cs"><h4>4.8 · Integración SCADA</h4>
+<p>Los medidores exponen telemetría eléctrica en tiempo real (V, I, P, Q, S, FP, f, energía, demanda, calidad, estados I/O) a SCADA vía Modbus RTU/TCP, DNP3, IEC 61850 o IEC 60870-5-101/104. Funciones avanzadas: <b>registros Modbus asignables por usuario</b> (120 registros contiguos para leer en una sola petición) y <b>Modbus TCP notification client</b> (el medidor inicia comunicación ante eventos, sin esperar polling).</p>
+<p><b>Equipos:</b> todos los medidores; PM180/BFM para alta densidad; ETC-I/II como gateway serial→Ethernet y conversor de protocolo.</p></div>
+
+<div class="cs"><h4>4.9 · Eficiencia energética y EMS</h4>
+<p>Expertpower centraliza datos de medidores (eléctricos, agua, gas), genera dashboards y unilineales, reportes programados y alarmas multicriterio (email/SMS). Habilita MDM, facturación, BI, pronóstico de consumo, demand response y optimización TOU. Integra con BMS/SCADA/ERP/CRM/contabilidad.</p>
+<p><b>Equipos:</b> Expertpower + cualquier medidor SATEC. <b>Caso:</b> corporación siderúrgica — ahorro US$10M/año.</p></div>
+
+<div class="cs"><h4>4.10 · Servicios auxiliares y medición de frecuencia de alta resolución</h4>
+<p>Para mercados eléctricos con servicios auxiliares (respuesta rápida de frecuencia), el PRO Series y PM180 entregan <b>frecuencia a 4 decimales (0.0001 Hz)</b> transmitida cada ciclo, con 0.01 Hz de exactitud. Es el diferencial para habilitar BESS y plantas renovables en mercados de regulación de frecuencia.</p>
+<p><b>Equipos:</b> PM180, PRO Series, PM17x PRO. <b>Caso:</b> Taipower BESS (frecuencia).</p></div>
+
+<div class="cs"><h4>4.11 · Detección de corriente de fuga (seguridad)</h4>
+<p>La 4ª entrada de corriente de PRO Series y PM17x PRO monitorea corriente de fuga a tierra con alertas configurables, logging de eventos y tendencias, para detección temprana de falla de aislamiento y protección de personas/equipos en plantas, hospitales, data centers y sistemas solares.</p>
+<p><b>Equipos:</b> PRO Series, PM17x PRO.</p></div>
+
+<div class="cs"><h4>4.12 · Medición MT con sensores (sin TT/TC convencionales)</h4>
+<p>Interfaces para sensores de media tensión: <b>ABB KEVA/KECA/KEVCY/KEVCD</b> (PM174/175, hasta 24kV, 20–650A / 200–4,000A), <b>GWP Greenwood Power 225mV</b> (PRO Series), y <b>LPIT</b> (PM17x PRO, IEC 61869). Reducen espacio, costo y mejoran seguridad vs TT/TC tradicionales, ideales para celdas MT compactas y retrofit.</p>
+<p><b>Equipos:</b> PM174/175 (ABB), PRO Series (GWP), PM17x PRO (LPIT).</p></div>
+
+<div class="cs"><h4>4.13 · Data centers y PUE</h4>
+<p>Monitoreo granular a nivel PDU/rack/cage con BFM-II, PQ con PM335 PRO, y cálculo de PUE integrando todo en DCIM + Expertpower. Soporta facturación por cliente en colocation, DC metering para arquitecturas DC, y cumplimiento ISO/IEC 30134-2 (PUE). Cubre hyperscale, colocation, enterprise, AI-dedicated y crypto mining.</p>
+<p><b>Equipos:</b> BFM-II, PM335 PRO, PM130 PLUS (DC shunt), Expertpower.</p></div>
+
+<h2 id="estudios">5 · Casos de estudio reales (publicados por SATEC)</h2>
+
+<div class="cs"><h4>Power Plant Automation Retrofit — Mongolia (MSEL)</h4>
+<p>Primer sistema moderno de registro y análisis de fallas de Mongolia. <span class="metric">39× PM180</span> + 3 switches Ethernet + servidor DELL + reloj satelital SEL-2488, en 5 gabinetes, corriendo sobre software SEDMAX. Enfocado en calidad y confiabilidad de sistema, con metering de alta exactitud.</p><div class="src">Fuente: <a href="https://www.satec-global.com/power-plant-automation-retrofit/">power-plant-automation-retrofit</a></div></div>
+
+<div class="cs"><h4>Manufacturer Saves $150K Annually — farmacéutica (ENPRO, Rusia)</h4>
+<p>Sistema EMS basado en medidores SATEC para fabricante farmacéutico multinacional. <span class="metric">244 puntos de medición</span> en 6 plantas con medidores multicircuito. <span class="metric">ROI de 8 meses</span>.</p><div class="src">Fuente: <a href="https://www.satec-global.com/pharma/">pharma</a></div></div>
+
+<div class="cs"><h4>SATEC EMS Saves $10M Annually — corporación siderúrgica</h4>
+<p>Plataforma EMS (Expertpower) aplicada a gran escala industrial. <span class="metric">Ahorro US$10 millones/año</span> en eficiencia energética.</p><div class="src">Fuente: <a href="https://www.satec-global.com/satec-ems-saves-steel-corporation-us10-million-annually/">caso siderúrgica</a></div></div>
+
+<div class="cs"><h4>Taipower BESS (Taiwán) — PM335 PRO</h4>
+<p>Para balancear oferta/demanda de la red de distribución mediante BESS (frecuencia), sobre plataforma IEC 61850 con muestreo/respuesta rápida de frecuencia. Intelligent Cloud Plus (ICP) eligió el <span class="metric">PM335 PRO</span> como bloque constructivo que cumplió y excedió los requerimientos.</p><div class="src">Fuente: <a href="https://www.satec-global.com/bess/">bess</a></div></div>
+
+<div class="cs"><h4>Smarter Data Centers with SATEC</h4>
+<p>Solución de monitoreo de energía para data centers: BFM-II (18×3f, nivel PDU/rack), PM335 PRO (PQ, uptime), integración DCIM + Expertpower, cálculo de PUE, facturación por cliente en colocation, y DC metering para arquitecturas DC.</p><div class="src">Fuente: <a href="https://www.satec-global.com/smarter-data-centers-with-satec/">data centers</a></div></div>
+
+<div class="cs"><h4>National DFR / PMU Platform — Israel Electric Company (licitación ganada)</h4>
+<p>En enero 2020 la IEC (Israel Electric Corporation) licitó "Transient Fault Recorders" para salas de relés/control de subestaciones, con requisito adicional de PMU (IEEE C37.118). SATEC ofreció el <span class="metric">PM180</span> con grabación de fallas hasta 40×In, módulo de I/O digital (disparo externo), <b>IEC 61850 ed.2 + GOOSE</b>, módulo PMU IEEE C37.118, y <b>cálculo de distancia a falla</b> por impedancia para líneas aéreas; Expertpower genera los reportes de falla (línea, subestación, distancia y tipo de falla). Tras meses de pruebas POC fue una de las 3 soluciones más avanzadas y <span class="metric">ganó la licitación en febrero 2021</span>.</p>
+<div class="src">Fuente: <a href="https://www.satec-global.com/wp-content/uploads/2025/09/PM180-DFR-PMU-Case-study.pdf">PM180 DFR/PMU case study (PDF)</a></div></div>
+
+<div class="cs"><h4>Calidad de Energía para la CREG — Colombia (Operador de Red)</h4>
+<p>El operador de red debía cumplir la <b>Resolución CREG 024/2005</b>, que obliga a monitorear y reportar calidad de energía en subestaciones de distribución en 3 niveles de tensión (Nivel 2: 1–30 kV, Nivel 3: 30–57,5 kV, Nivel 4: 57,5–220 kV), entregando <b>reportes CEL y ET semanales</b> y <b>CS5/CS7/CS8 mensuales</b> al regulador. SATEC instaló <span class="metric">PM180</span> (IEC 61000-4-30 Ed. 3, certificado RETIE) con data-log cada 10 min + <b>Expertpower</b>, que genera los reportes automáticamente en .CSV con la nomenclatura exigida por la superintendencia. Parámetros CEL: NI (interrupciones), DI (duración), NDET/DDET (desviaciones estacionarias), Pst (flicker) y V2/V1 (4 decimales). Resultado: cumplimiento normativo y reducción drástica de horas-hombre.</p>
+<div class="src">Fuente: <a href="https://www.satec-global.com/wp-content/uploads/2025/09/CREG_Colombia_-_Case_Study.pdf">CREG Colombia case study (PDF, español)</a></div></div>
+
+<div class="cs"><h4>Utility Refund — fábrica de alimentos en kibutz (Israel)</h4>
+<p>Fábrica de alimentos alimentada a 22 kV (Israel Electric). <span class="metric">PM175</span> en la acometida principal y <span class="metric">PM130EH PLUS</span> en cada sección de MT, conectados a Expertpower. Al comparar facturas con los datos medidos se detectó una <b>sobrefacturación del 13,5%</b> en el bimestre junio-julio (julio con 20% de diferencia vs 0,08% en junio). <span class="metric">Ahorro: US$33,500</span> reclamados a la utility.</p>
+<div class="src">Fuente: <a href="https://www.satec-global.com/wp-content/uploads/2025/09/Case-Study-Utility-Refund.pdf">Utility Refund case study (PDF)</a></div></div>
+
+<div class="cs"><h4>Cadena de supermercados multi-sitio (Israel)</h4>
+<p>La mayor cadena retail de Israel: <span class="metric">240 tiendas, 520.000 m², 10.000 empleados</span>. Medidores con TOU en acometida, HVAC e iluminación de cada tienda, con logging horario en flash, enviando datos por TCP/IP (LAN) o módem celular a <span class="metric">Expertpower</span> (SaaS). Reportes: comparación factura utility vs medido, estado de factor de potencia, costos por tienda, consumo por m², consumo esperado (por estación/año/mes) y comparación entre departamentos. Logros: monitoreo continuo, mantenimiento preventivo por factor de potencia/sobretensiones/desequilibrios, y reducción de CO₂.</p>
+<div class="src">Fuente: <a href="https://www.satec-global.com/wp-content/uploads/2025/09/CaseStudy-Improved-Energy-Efficiency-in-Multi-site-Organizations-3.pdf">Multi-site energy efficiency (PDF)</a></div></div>
+
+<div class="cs"><h4>Control auxiliar de frecuencia (AFC) — Taipower BESS (Taiwán)</h4>
+<p>Taipower implementó BESS en contenedores (1–2 MW) a nivel de subestación de distribución para balancear la red compensando desviaciones de frecuencia. Requisitos: <b>muestrear la frecuencia 10+ veces/segundo</b> comunicando por <b>IEC 61850</b>, con banda muerta 59,98–60,02 Hz. Intelligent Cloud Plus (ICP) eligió el <span class="metric">PM335 PRO</span>: resolución de frecuencia 0,001 Hz, muestreo cada 20 ms y promedio de 4 muestras cada 100 ms. SATEC creó un <b>nodo lógico IEC 61850</b> para el valor, disponible también vía <b>GOOSE</b>. Respuesta: bajo 59,98 Hz el BESS inyecta (9–48% de capacidad entre 59,98–59,75 Hz; salida total bajo 59,50 Hz); sobre 60,02 Hz carga la batería. El setpoint se alcanza en < 1 segundo.</p>
+<div class="src">Fuente: <a href="https://www.satec-global.com/ancillary-frequency-control/">Ancillary Frequency Control</a></div></div>
+
+<div class="cs"><h4>Otras notas de aplicación (Knowledge Center)</h4>
+<p><b>Délestage automatique</b> (corte de carga automático para evitar penalidades por restricción o costo) y <b>Qualité de l'électricité pour les GRT</b> (calidad de energía para operadores de transmisión/TSO), ambas en francés, disponibles en PDF en el Knowledge Center.</p>
+<div class="src">Fuente: <a href="https://www.satec-global.com/knowledge-center/">knowledge-center</a></div></div>
+
+<h2 id="software">6 · Software PAS en profundidad</h2>
+<div class="cs"><h4>PAS — Power Analysis Software (gratuito, incluido con los equipos)</h4>
+<p><b>Qué es:</b> aplicación de escritorio Windows para configuración, monitoreo, recuperación de datos y análisis PQ de los medidores SATEC. Se entrega sin costo con cada instrumento.</p>
+<p><b>Requisitos (de la guía de instalación oficial):</b> <span class="chip warn">Solo Windows</span> .NET Framework 4.5+, Windows 7/8/10 (NO corre en XP/Vista ni nativamente en macOS). Instalador MSI (PasSetup.msi + setup.exe, ~116 MB). Usa base de datos <b>Microsoft Access .mdb</b> (PasConfig.mdb + carpeta Sites) y requiere driver ODBC. El driver USB de los equipos SATEC es <b>no firmado</b> en Windows 10 (requiere deshabilitar la verificación de firmas).</p>
+<p><b>Comunicación con equipos:</b> RS-232, módem, Ethernet, módem celular y USB. Protocolos: Modbus RTU/ASCII, DNP3, IEC 60870-5 y SATEC ASCII. Puertos TCP de referencia: <span class="mono">502</span> Modbus, <span class="mono">20000</span> DNP3.0, <span class="mono">2404</span> IEC 60870-5, <span class="mono">5002</span> Modbus ASCII.</p>
+<p><b>Flujo de trabajo (del manual Getting Started):</b> crear base de datos de sitio por medidor → configurar comunicación → preparar setup offline y descargarlo al equipo → control de dispositivo (autorización, control remoto de relés, flags de eventos, diagnóstico, sincronización de reloj RTC, reset de acumuladores, <b>actualización de firmware</b> —9–10 min por serial, ~20 s por USB—) → monitoreo en tiempo real (33 data sets × 40 parámetros, Min/Max, formas de onda 8 canales V1–V4 + I1–I4 a 128 muestras/ciclo) → recuperación de logs (bajo demanda o con scheduler diario/semanal/mensual, incl. archivos de estadística EN50160) → visualización (eventos, PQ, reporte EN50160, curva ITI/CBEMA, tendencias, espectro armónico, formas de onda sincronizadas, medición delta).</p>
+<p><b>Exportación:</b> datos y tendencias a XLS/CSV/MDB; capturas de forma de onda a <b>COMTRADE</b> y <b>PQDIF</b> (estándares de intercambio de transitorios y PQ); tablas de comparación EN50160 y G5/4 para BT/AT.</p>
+<div class="src">Fuente: <a href="https://www.satec-global.com/wp-content/uploads/2025/09/PAS-Getting-Started.pdf">PAS Getting Started (PDF)</a> · <a href="https://www.satec-global.com/wp-content/uploads/2025/09/PAS-Installation-Manual.pdf">PAS Installation Guide (PDF)</a> · <a href="https://www.satec-global.com/wp-content/uploads/PAS-Setup_v1.6.3.18.zip">PAS-Setup v1.6.3.18 (MSI)</a></div></div>
+
+<h2 id="conecta">7 · Ángulo CONECTA (fit con nuestro negocio)</h2>
+<div class="grid" style="margin-top:12px">
+  <div class="cell">
+    <h4>Encaje directo con el pipeline SCADA / RTU / PMU</h4>
+    <ul>
+      <li><b>PMU PRO y PM180 (PMU)</b> → cumplimiento de exigencias de PMU del Coordinador Eléctrico Nacional y monitoreo WAMS. Protocolos nativos C37.118.2 + IEC 61850-9-2 encajan con arquitecturas de subestación IEC 61850.</li>
+      <li><b>PQ Clase A (PM180/PM17x/PRO)</b> → medición de calidad de energía para reclamos y normativa (EN50160/IEEE 1159), brecha recurrente en cartas CEN.</li>
+      <li><b>Multi-protocolo (DNP3, IEC 60870-5-101/104, IEC 61850, Modbus)</b> → integración directa a SCADA/EMS sin conversores externos; registros Modbus asignables y notification client reducen trabajo de integración.</li>
+      <li><b>BFM-DFR / PM180 DFR</b> → registro de fallas con distancia a falla para subestaciones, área donde CONECTA ya actúa (PCI/RPTD, relés de protección).</li>
+      <li><b>Precedente LATAM directo (CREG Colombia):</b> SATEC ya implementó monitoreo PQ + reportes regulatorios automáticos (CEL/ET semanales, CS5/CS7/CS8 mensuales) con PM180 + Expertpower ante el regulador colombiano (Res. CREG 024/2005). Es exactamente el patrón de cumplimiento PQ/PMU que exige el Coordinador Eléctrico Nacional en Chile — caso de referencia reutilizable para la propuesta CONECTA.</li>
+    </ul>
+  </div>
+  <div class="cell">
+    <h4>Posicionamiento competitivo</h4>
+    <ul>
+      <li><b>PM180 = 4 equipos en 1</b> (PQ + PMU + DFR + controlador de bahía) → reduce costo, espacio de tablero y complejidad vs sumar fabricantes distintos.</li>
+      <li><b>HACS + BFM</b> → submedición multicircuito de alto valor para data centers y malls, diferenciador vs medidores individuales.</li>
+      <li><b>Medición virtual de pérdidas</b> (EM720/920) → ahorro de infraestructura de medición en alta tensión.</li>
+      <li><b>Interfaces MV sin TT/TC</b> (ABB/GWP/LPIT) → ventaja en celdas MT compactas y retrofit.</li>
+      <li><b>Expertpower en Azure</b> → capa de software EMS/MDM que completa la oferta de hardware.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="note"><b>Para decidir:</b> este análisis es informativo-técnico sobre el portafolio SATEC (fabricante de medidores/PQ/PMU). Antes de publicar o compartir cualquier dato de un cliente/proyecto específico, recordar la regla de intel comercial: siempre local/privado y confirmar con Víctor si la fuente o el destino justifica hacerlo público.</div>
+
+<div class="foot">
+  <p>Matriz generada el 27-ago-2026 desde el sitio oficial de SATEC Global. Fuentes primarias: catálogo de productos (<a href="https://www.satec-global.com/our-products/">our-products</a>), páginas de solución (<a href="https://www.satec-global.com/solutions/">solutions</a>) y notas de aplicación/casos de estudio publicados. Todos los valores de precisión, protocolos y capacidades provienen de las fichas oficiales de cada producto (enlaces ↳ en cada ficha).</p>
+  <p>Elaborado para CONECTA · Uso interno.</p>
+</div>
+
+</div>
+</body>
+</html>

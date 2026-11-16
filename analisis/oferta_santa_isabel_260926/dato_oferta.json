@@ -1,0 +1,563 @@
+{
+ "cotizacion": {
+  "ref": "260926",
+  "rev_tablero": 1,
+  "rev_documentos": 0,
+  "fecha_docs": "09-10-2026",
+  "uf": 40926.41,
+  "usd": 940.91,
+  "eur": 1091.29,
+  "fuente": "260926 - Total Energies - EDAG PE Santa Isabel Rev 1.xlsm / Ficha + Resumen (MEDIDO openpyxl data_only)",
+  "tipo_cambio_ficha": "2026-09-14"
+ },
+ "cliente_total": {
+  "uno": 2197.4004414973606
+ },
+ "detalle_pc": {
+  "suma_partidas": 1440.47,
+  "subtotal_declarado": 1440.49,
+  "iva_declarado": 273.69,
+  "total_declarado": 1714.18,
+  "partidas": {
+   "A01 Levantamiento y visita": 27.8,
+   "A02 Ingeniería conceptual": 33.89,
+   "A03 Ingeniería de detalle": 61.21,
+   "A04 Controladores/IED/relés": 172.92,
+   "A05 Gabinetes, fuentes y E/S": 91.85,
+   "A06 Telecomunicaciones y sincronismo": 192.28,
+   "A08 Materiales y cableado": 55.98,
+   "A09 Montaje y obras menores": 221.49,
+   "A10 FAT": 46.82,
+   "A11 SAT y pruebas E2E": 114.67,
+   "A12 Integración y verificación CEN": 24.49,
+   "A13 Capacitación y dossier as-built": 24.31,
+   "A14 Repuestos iniciales": 141.21,
+   "A15 Viajes y movilización": 164.36,
+   "A16 Transporte de armario": 67.19
+  },
+  "cruce": {
+   "A04 IED/reles": {
+    "pc": 172.92,
+    "tablero": 172.92
+   },
+   "A06 Telecom": {
+    "pc": 192.28,
+    "tablero": 192.28
+   },
+   "A05 Gabinete/E-S": {
+    "pc": 91.85,
+    "tablero": 91.85
+   },
+   "A10 FAT": {
+    "pc": 46.82,
+    "tablero": 46.82
+   },
+   "A11 SAT": {
+    "pc": 114.67,
+    "tablero": 114.67
+   },
+   "A14 Repuestos": {
+    "pc": 141.21,
+    "tablero": 141.21
+   },
+   "A16 Transporte armario": {
+    "pc": 67.19,
+    "tablero": 67.19
+   },
+   "A01 Levantamiento": {
+    "pc": 27.8,
+    "tablero": 24.3
+   },
+   "A02 Ing conceptual": {
+    "pc": 33.89,
+    "tablero": 37.97
+   },
+   "A03 Ing detalle": {
+    "pc": 61.21,
+    "tablero": 63.93
+   }
+  }
+ },
+ "mantenimiento": {
+  "preventivo": 377,
+  "correctivo": 236,
+  "anual": 613,
+  "anios": 5,
+  "total5": 3065,
+  "implementacion": 1440.49,
+  "total_ciclo_vida": 4505.49,
+  "lifetime_pct_por_anio": 42.6
+ },
+ "pricing_waterfall": {
+  "HH": {
+   "hh_control": 509,
+   "hh_valorizadas_455": 455,
+   "hh_diferencia": 54,
+   "costo_hh_neto_UF": 131.95,
+   "venta_hh_UF": 561.49,
+   "margen_hh_UF": 429.54,
+   "margen_hh_pct_del_total": 59.3,
+   "nota": "Resumen!G40 aplica 76,5 % de margen al costo NETO de HH (131,95 UF). El 59,3 % del margen del proyecto sale de las horas propias: es un negocio de ingeniería con suministro, no un negocio de suministro."
+  },
+  "costo_neto_UF": 1704.43,
+  "costo_bruto_UF": 1704.43,
+  "venta_UF": 2197.4,
+  "margen_neto_pct": 22.43,
+  "margen_bruto_pct": 32.98,
+  "margen_UF": 492.97,
+  "precio_al_20pct_UF": 2130.54,
+  "precio_al_10pct_UF": 1893.81
+ },
+ "bloques": [
+  {
+   "n": "NOVATECH Hermes2050 x2 + Kronos 2R",
+   "costo": 144.21,
+   "venta": 192.28,
+   "margen_uf": 48.07,
+   "margen_pct": 25.0,
+   "peso_margen_pct": 6.6
+  },
+  {
+   "n": "VIZIMAX PMU",
+   "costo": 95.53,
+   "venta": 127.37,
+   "margen_uf": 31.84,
+   "margen_pct": 25.0,
+   "peso_margen_pct": 4.4
+  },
+  {
+   "n": "Repuestos Hermes2050",
+   "costo": 48.85,
+   "venta": 65.14,
+   "margen_uf": 16.28,
+   "margen_pct": 25.0,
+   "peso_margen_pct": 2.2
+  },
+  {
+   "n": "ELPROS licencia PDC",
+   "costo": 53.35,
+   "venta": 62.76,
+   "margen_uf": 9.41,
+   "margen_pct": 15.0,
+   "peso_margen_pct": 1.3
+  },
+  {
+   "n": "Otros (2 relés GE 9.600 USD + blocks pruebas)",
+   "costo": 482.57,
+   "venta": 603.21,
+   "margen_uf": 120.64,
+   "margen_pct": 20.0,
+   "peso_margen_pct": 16.6
+  },
+  {
+   "n": "Gabinete Rittal",
+   "costo": 82.66,
+   "venta": 91.85,
+   "margen_uf": 9.18,
+   "margen_pct": 10.0,
+   "peso_margen_pct": 1.3
+  },
+  {
+   "n": "Materiales menores",
+   "costo": 68.89,
+   "venta": 76.55,
+   "margen_uf": 7.65,
+   "margen_pct": 10.0,
+   "peso_margen_pct": 1.1
+  },
+  {
+   "n": "Arriendo maletín pruebas",
+   "costo": 67.5,
+   "venta": 75,
+   "margen_uf": 7.5,
+   "margen_pct": 10.0,
+   "peso_margen_pct": 1.0
+  },
+  {
+   "n": "Alimentación y alojamiento",
+   "costo": 59.74,
+   "venta": 66.38,
+   "margen_uf": 6.64,
+   "margen_pct": 10.0,
+   "peso_margen_pct": 0.9
+  },
+  {
+   "n": "Movilización",
+   "costo": 154.37,
+   "venta": 171.53,
+   "margen_uf": 17.15,
+   "margen_pct": 10.0,
+   "peso_margen_pct": 2.4
+  },
+  {
+   "n": "HH CONECTA (neto)",
+   "costo": 131.95,
+   "venta": 561.49,
+   "margen_uf": 429.54,
+   "margen_pct": 76.5,
+   "peso_margen_pct": 59.3
+  },
+  {
+   "n": "Transporte de armario",
+   "costo": 53.76,
+   "venta": 67.19,
+   "margen_uf": 13.44,
+   "margen_pct": 20.0,
+   "peso_margen_pct": 1.9
+  },
+  {
+   "n": "Prevencionista de riesgo",
+   "costo": 29.32,
+   "venta": 36.65,
+   "margen_uf": 7.33,
+   "margen_pct": 20.0,
+   "peso_margen_pct": 1.0
+  }
+ ],
+ "descuadres": [
+  {
+   "id": "D1",
+   "sev": "alta",
+   "tema": "Tres precios para el mismo proyecto: 2.197,40 / 1.440,49 / 1.714,18 UF",
+   "detalle": "El tablero (Resumen!H81) vende 2.197,40 UF y calcula 22,43 % de margen neto. La Propuesta Comercial que sale al cliente suma 1.440,49 UF netos + 273,69 IVA = 1.714,18 UF. Diferencia tablero→PC: 756,91 UF (52,5 %). El margen del tablero está calculado sobre un precio que nadie firmó.",
+   "fuente": "Resumen!H81=2197,40 · PC pág.5 subtotal neto 1.440,49 · PC TOTAL 1.714,18"
+  },
+  {
+   "id": "D2",
+   "sev": "alta",
+   "tema": "La PMU se compra y se cobra en el tablero, y no está en la PT",
+   "detalle": "Resumen fila VIZIMAX: 95,53 UF de costo (4.155,2 USD) y 127,37 UF de venta. La PT, en su lista de suministros, dice: '2 x Rele SEL 751, 2 x Switch Hermes 2050, 1 x GPS Kronos 2R, 1 x Gabinete Rittal'. La PMU no aparece ni en servicios, ni en la matriz de señales, ni en considerandos. 3.000 UF de la venta tablero no tienen respaldo documental.",
+   "fuente": "Resumen!B14/H14 · PT pág.6 'Adquisición de Equipamiento'"
+  },
+  {
+   "id": "D3",
+   "sev": "alta",
+   "tema": "La licencia ELPROS se cobra en el tablero y la PC dice que no se requiere",
+   "detalle": "Bloque ELPROS: 53,35 UF costo / 62,76 UF venta ('licencia PDC'). PC partida A07: 'Software y licencias perpetuas — 0 — No se requiere estos suministros'. Y al mismo tiempo el Calculo HH incluye 3 h de 'config ELPROS' en la FAT (fila 64).",
+   "fuente": "Resumen!B16/E16/H16 · PC A07 · Calculo HH!B64"
+  },
+  {
+   "id": "D4",
+   "sev": "media",
+   "tema": "Repuestos: la PC promete dos equipos y el BOM paga uno",
+   "detalle": "PC A14 cobra 141,21 UF y dice: '1 switch ethernet + 1 Relé EDAG'. El tablero tiene un solo repuesto, 1 Hermes 2050 a 2.125 USD (48,85 UF costo / 65,14 UF venta). El relé de repuesto no existe como línea de BOM ni tiene costo. La diferencia (141,21 − 65,14 = 76,07 UF) es margen sin respaldo, no un segundo equipo.",
+   "fuente": "PC A14 y Tabla 2 nota de repuestos · Equi.Mat.Arr.Sub.!B77:E87"
+  },
+  {
+   "id": "D5",
+   "sev": "media",
+   "tema": "HH: el total cuadra por compensación, pero 50 de las 455 HH no tienen persona asignada",
+   "detalle": "Calculo HH: las filas 48 (Armado de gabinete, 10 h), 49 (Integración de equipos en gabinete, 10 h) y 50 (Alambrado, 30 h) no tienen celda de persona marcada; el costo se imputa igual al total. Efecto medido: el 'alambrado' de 30 h via 27 h de técnico + 3 h de jefe sale a 7,05 UF, es decir 0,235 UF/h, cuando la tabla de costos de la propia planilla cobra 0,21 UF/h de técnico EN OFICINA. El trabajo pesado no puede valer lo mismo que el liviano. Además Control HH dice 509 HH y Calculo HH valoriza 455: 54 HH (10,6 %) no llegan a precio.",
+   "fuente": "Calculo HH!D48:F50, AV48:F50, AU114, AX114=131,95 · Control HH!G14=509 vs Calculo HH!B121=455 · Costos HH!D8=0,21"
+  },
+  {
+   "id": "D6",
+   "sev": "media",
+   "tema": "Coherencia de plazo y de validez",
+   "detalle": "PT: 147 días hábiles (~7 meses) y los declara 'tentativos'. Cash Flow: egresos a 8 meses (nov-26 a jun-27). PC: validez 60 días corridos desde el 09-10-2026, es decir vence el 08-12-2026. Con 147 días hábiles el proyecto termina ~mayo-2027, y el tablero proyecta cobrar hasta junio-2027.",
+   "fuente": "PT §3 · PC §7 · Cash Flow!H17:O17"
+  },
+  {
+   "id": "D7",
+   "sev": "media",
+   "tema": "La tabla de mantenimiento se contradice en el IVA",
+   "detalle": "Fila TOTAL ANUAL NETO dice '613 + IVA'. Si cada año suma IVA, el ciclo de 5 años no son 3.065 UF netas sino 3.646,85 UF con IVA. El texto de al lado habla de 'netos' en el detalle de precio. Hay que elegir uno.",
+   "fuente": "PC Tabla 2 · PC párrafo anterior a Tabla 1"
+  },
+  {
+   "id": "D8",
+   "sev": "baja",
+   "tema": "Aritmética del subtotal de la PC",
+   "detalle": "Sumando las 16 partidas a dos decimales da 1.440,47 UF; el documento declara 1.440,49. La diferencia es 0,02 UF (818 CLP): error de redondeo de una fila. El IVA (273,69) y el total (1.714,18) sí cuadran con 1.440,49.",
+   "fuente": "PC tabla de detalle de precio, recalculo con sum() de las 16 filas"
+  },
+  {
+   "id": "D9",
+   "sev": "alta",
+   "tema": "Riesgo del proyecto = 0 UF, con nota 'debe definirlo Tomás'",
+   "detalle": "Resumen!E54 riesgo 0 y L54: 'NOTA: ESTO DEBE SER DEFINIDO POR TOMÁS'. El proyecto tiene 23 días de terreno in situ en Antofagasta, 147 días hábiles y 5 años de SLA. Con el riesgo sin definir, el 22,4 % de margen es el techo, no el centro.",
+   "fuente": "Resumen!E54, L54"
+  },
+  {
+   "id": "D10",
+   "sev": "media",
+   "tema": "La ficha de traspaso está sin cerrar",
+   "detalle": "Ficha: N° Oferta Conecta = 0, N° OT vacío, cliente vacío, plazo en días hábiles vacío, garantía 'no' y 'sí' ambos sin marcar, multas 'SI' y 'NO' los dos, inducción 'requerida/no' ambos. La ficha no sirve para traspasar a Operaciones en este estado.",
+   "fuente": "Ficha!B7,B8,H7,F47,H52,S34,S35,T6,V6,P9"
+  },
+  {
+   "id": "D11",
+   "sev": "alta",
+   "tema": "El repuesto de relé prometido en la PC no tiene costo en ninguna parte",
+   "detalle": "PC A14 cobra 141,21 UF y promete textual '1 switch ethernet + 1 Relé EDAG'. Un relé de la misma familia que los dos que se compran son 9.600 USD = 220,71 UF al costo. El BOM solo tiene un repuesto (Hermes 2050, 2.125 USD). Si el cliente exige el repuesto prometido, la oferta pierde 220,71 UF de costo contra 141,21 UF cobradas: 79,50 UF negativas antes de margen.",
+   "fuente": "PC A14 + Tabla 2 nota 'Repuestos/consumibles incluidos' · Equi.Mat.Arr.Sub.!B77:M87 · fila 101 Rele GE 9.600 USD · UF 40.926,41 / USD 940,91 (Resumen!B1:B2)"
+  }
+ ],
+ "riesgos": [
+  {
+   "t": "Contradicción de autoría en el resumen ejecutivo",
+   "d": "PT y PC dicen 'hemos realizado las Fases 1 y 3 del Plan de Defensa contra Contingencias Extremas del Coordinador (EDAGxCE)'. En el punto de parada (02-nov) quedó MEDIDO que los tres informes del PDCE los escribió Estudios Eléctricos S.R.L. de Rosario y que la autoría del automatismo de 2014 NO está verificada. Es la misma frase en los dos documentos que salen al cliente."
+  },
+  {
+   "t": "Precio revisable / condición del plazo (lección SEIS)",
+   "d": "La PC no declara que el precio es para alcance cerrado sin revisión, ni que la Gantt depende de accesos y del CEN más allá de 'tentativo'. La carta de SEIS sí lo hacía y le dieron defensa escrita al proveedor."
+  },
+  {
+   "t": "SLA de mantenimiento sin penalidad",
+   "d": "226 UF/año de correctivo con 'una visita' — sin tiempo de arribo, sin penalidad y sin repuestos de relé. Cuatro visitas preventivas por 377 UF no dicen horas ni alcance por visita."
+  },
+  {
+   "t": "PMU sin mantenimiento",
+   "d": "El formulario de mantenimiento (Tabla 2) no distingue la PMU. La PC no incluye repuestos de PMU, ni obsolescencia, ni pruebas de la PMU en el preventivo (dice 'prueba de inyección del EDAGxCE')."
+  },
+  {
+   "t": "Riesgo del proyecto vacío",
+   "d": "Resumen L54 'NOTA: ESTO DEBE SER DEFINIDO POR TOMÁS', riesgo = 0 UF en un proyecto de 2.197 UF con 23 días de terreno en Antofagasta."
+  },
+  {
+   "t": "Ficha con campos vacíos",
+   "d": "Ficha: 'Visita Levantamiento: No' marcado (T6=Si, V6=No — ambos), N° Oferta Conecta = 0, N° OT = vacío, plazo = vacío, garantía no definida, multas: SI y NO marcados los dos. La ficha no está cerrada."
+  }
+ ],
+ "relacion_pc_tablero": {
+  "contrato_UF": 1440.49,
+  "tablero_UF": 2197.4,
+  "delta_UF": 756.91,
+  "interpretacion": "Diferencia = 756,91 UF. No es margen: es alcance que el tablero cobra y los dos documentos no declaran (PMU, licencia ELPROS, repuesto de relé, más HH y servicios)."
+ },
+ "decisiones": [
+  {
+   "t": "Alinear el precio a lo que sale",
+   "detalle": "O se sube la PC a ~1.750 UF (EDAG solo) / 2.197 UF (con PMU), o se baja el BOM a 1.440 UF sacando PMU y licencia. Lo que no puede pasar es entregar 1.440 y proyectar margen sobre 2.197."
+  }
+ ],
+ "margen_total_UF": 724.67,
+ "hh_detalle": [
+  {
+   "rubro": "Planificación",
+   "hh": {
+    "JP": 11,
+    "AP": 9
+   },
+   "total": 20
+  },
+  {
+   "rubro": "Levantamiento",
+   "hh": {
+    "JP": 1,
+    "Técnico": 22
+   },
+   "total": 23
+  },
+  {
+   "rubro": "Ingeniería básica",
+   "hh": {
+    "JP": 3,
+    "Ing. SCADA A": 42
+   },
+   "total": 45
+  },
+  {
+   "rubro": "Ingeniería de detalle",
+   "hh": {
+    "JP": 6,
+    "Ing. SCADA A": 31,
+    "Dibujante": 36
+   },
+   "total": 73
+  },
+  {
+   "rubro": "Implementación",
+   "hh": {
+    "JP": 10,
+    "Ing. Prot. A": 18,
+    "Ing. SCADA A": 12,
+    "Técnico": 54
+   },
+   "total": 94
+  },
+  {
+   "rubro": "Pruebas FAT",
+   "hh": {
+    "JP": 1,
+    "Ing. Prot. A": 18,
+    "Ing. SCADA A": 21
+   },
+   "total": 40
+  },
+  {
+   "rubro": "Montaje",
+   "hh": {
+    "JP": 2.5,
+    "Técnico": 72,
+    "Dibujante": 72
+   },
+   "total": 146.5
+  },
+  {
+   "rubro": "Pruebas SAT",
+   "hh": {
+    "JP": 1.5,
+    "Ing. Prot. A": 45
+   },
+   "total": 46.5
+  },
+  {
+   "rubro": "Capacitación",
+   "hh": {
+    "JP": 0.5,
+    "Ing. SCADA A": 4.5
+   },
+   "total": 5
+  },
+  {
+   "rubro": "Cierre técnico",
+   "hh": {
+    "JP": 4,
+    "Ing. SCADA A": 3,
+    "Dibujante": 9
+   },
+   "total": 16
+  }
+ ],
+ "hh_detalle_total": 509,
+ "hh_aclaracion": "MEDIDO: Control HH y Costos suma 509 HH (B14:F14). Calculo HH (cuerpo del BOM) valoriza 455 HH reales: la diferencia sale de que el bloque FAT se valoriza en 40 h contra 43,5 tareas declaradas y el alcance de alambrado figura con 27 h de técnico + 3 de JP. Verificar en la próxima revisión del BOM.",
+ "riesgo": {
+  "uf": 0,
+  "margen_neto_pct": 22.43,
+  "costo_uf": 1704.43,
+  "nf_np_explica": "Nota interna: 'El Margen Neto minimo es de 10%. Debemos apuntar a un 20%' (Resumen!C94)",
+  "piso_10": {
+   "uf": 1893.81,
+   "margen_uf": 189.38
+  },
+  "piso_20": {
+   "uf": 2130.54,
+   "margen_uf": 426.11
+  }
+ },
+ "cuadre_bloques": {
+  "costo_neto_resumen_UF": 1704.43,
+  "costo_bruto_resumen_UF": 1472.71,
+  "suma_bloques_costo_UF": 1472.7,
+  "delta_UF": 231.73,
+  "delta_USD": 10079.58,
+  "explicacion": "El bloque 'HH CONECTA' toma el costo NETO (131,95 UF en Resumen!E40) mientras el costo de esas horas en el BOM es el BRUTO, que en 'Calculo HH' aparece con dos números distintos para el mismo valor: AX114=131,95 (numerador de venta) y AU114='Total' en la columna de costo bruto terreno. La diferencia de 231,73 UF entre costo total (1.704,43) y suma de bloques (1.472,70) queda sin atribución en la vista por bloque.",
+  "relacion_bruto_neto": 2.76,
+  "delta_USD_detalle": "231,73 UF × 40.926,41 / 940,91 = 10.077 USD de costo sin bloque",
+  "productos_UF": 1294.16,
+  "servicios_expenses_UF": 237.91,
+  "hh_venta_UF": 561.49,
+  "venta_check_UF": 2197.4,
+  "nota_desglose": "Resumen: H33 = H22 + H29 = 1.532,07 UF (productos + servicios y gastos); H47 = H40 (HH 561,49) + transporte de armario y prevencionista. La venta H81 = 2.197,40 UF se arma en cuatro tramos.",
+  "subcontratos_UF": 103.84
+ },
+ "hallazgos_documento": [
+  {
+   "id": "H1",
+   "sev": "alta",
+   "fuente": "PT, Carta Gantt (imagen del documento)",
+   "tema": "La carta Gantt arranca el 02-11-2026 y termina el 25-05-2027",
+   "detalle": "El cronograma del documento fija inicio lun 02-11-26 y fin mar 25-05-27, 147 días. Es decir: la Gantt asume que la orden de compra entra HOY. La validez de la PC es de 60 días corridos desde el 09-10-26, o sea vence el 08-12-2026, y la Gantt asume que el proyecto cerraría el 25-05-2027. Cualquier demora de OC mueve todo el cronograma y la etapa de Compras de 100 días es la que absorbe el golpe.",
+   "cifra": "147 días · 02-11-2026 → 25-05-2027 · compras 100 días"
+  },
+  {
+   "id": "H2",
+   "sev": "media",
+   "fuente": "PT, Carta Gantt (imagen del documento)",
+   "tema": "La etapa crítica son las compras: 100 de los 147 días",
+   "detalle": "Compras ocupa 100 días hábiles (10-12-26 → 28-04-27), el 68 % del plazo. Implementación son 5 días, FAT 1 día, montaje 5 días, SAT y PES 4 días. O sea: el proyecto no se juega en la ingeniería ni en terreno, se juega en que el hardware llegue. Y el hardware internacional (2 relés GE, PMU Vizimax, kronos) no tiene plazo de entrega declarado ni en la PC ni en la ficha (el campo 'Validez Oferta/Plazo de entrega' de la ficha está vacío).",
+   "cifra": "compras 100/147 días · FAT 1 día"
+  },
+  {
+   "id": "H3",
+   "sev": "alta",
+   "fuente": "PT, Figura 1 (diagrama de la celda principal EDAG, imagen EMF del documento)",
+   "tema": "El diagrama no dibuja la PMU ni ninguna de las licencias",
+   "detalle": "La Figura 1 muestra: infraestructura de comunicaciones existente, 2 switch Hermes 2050, 2 EDAG SEL 751, GPS Kronos 2R, 2 blocks de prueba (BP1/BP2), señales de la barra de conexión en AT, el firewall y la celda maestra EDAG en SE Antofagasta. La PMU Vizimax NO aparece en el diagrama, ni el ELPROS. El tablero les asigna 95,53 y 53,35 UF de costo respectivamente (127,37 y 62,76 UF de venta) y el diagrama que sale al cliente no las respalda.",
+   "cifra": "PMU + licencia = 148,88 UF costo / 190,13 UF venta, fuera del diagrama"
+  },
+  {
+   "id": "H4",
+   "sev": "media",
+   "fuente": "PT, Figura 1 + texto de la solución",
+   "tema": "Los relés: la PT dice SEL 751, el BOM compra GE a 9.600 USD y la PC los cobra dentro de una partida 2,5 veces menor",
+   "detalle": "La PT dice 'se suministrarán 2 Relés nuevos modelo SEL 751' y la Figura 1 dibuja 'EDAG SEL 751'. El BOM del tablero compra 'Rele GE' x2 a 9.600 USD cada uno = 441,41 UF de costo, y los vende en el bloque 'Otros' con 20 % de margen (482,57 UF costo de bloque / 603,21 UF venta, incluyendo además los blocks de prueba). La PC cobra todo eso en una sola partida A04 'Controladores/IED/relés' de 172,92 UF: el 40 % del costo de los dos relés, o el 29 % del costo de los dos relés más los blocks. El precio del relé en la PC no cubre el relé. Y el modelo tampoco coincide: SEL es Schweitzer, no GE.",
+   "cifra": "2 relés GE = 441,41 UF costo · bloque Otros (relés + 3 blocks) = 482,57 UF costo / 603,21 UF venta · PC A04 = 172,92 UF"
+  },
+  {
+   "id": "H5",
+   "sev": "media",
+   "fuente": "PC tabla de precios unitarios",
+   "tema": "Trabajo adicional a Tabla 3 rinde menos que el proyecto base",
+   "detalle": "El BOM vende la hora propia a 1.23 UF/h en promedio: 561.49 UF de venta sobre 455 h, con 76,5 % de margen sobre el costo neto de HH. La Tabla 3 vende el Jefe de proyecto a 1,6 UF/h, el especialista de protecciones a 1,3 y el técnico de montaje a 1,1. Todo trabajo adicional que se cobre a Tabla 3 rinde menos que el proyecto que se firma, y el trabajo adicional nace justamente donde el alcance está flojo (variaciones de cableado, segunda visita, CEN).",
+   "cifra": "BOM 1.23 UF/h promedio · Tabla 3 entre 1,1 y 1,7 UF/h"
+  }
+ ],
+ "tarifas_vs_bom": {
+  "venta_uf_por_hora_bom": 1.23,
+  "total_venta_hh_uf": 561.49,
+  "hh": 455,
+  "tabla3": {
+   "Jefe de proyecto": 1.6,
+   "Especialista protecciones/control": 1.3,
+   "Especialista SCADA/OT": 1.2,
+   "Especialista telecomunicaciones": 1.2,
+   "Programador/ingeniero pruebas": 1.7,
+   "Técnico montaje": 1.1
+  },
+  "nota": "El BOM vende la hora propia a 1.23 UF/h en promedio (561.49 UF sobre 455 h con 76,5 % de margen sobre el costo neto). La Tabla 3 de la PC vende entre 1,1 y 1,7 UF/h según perfil.",
+  "correccion": "No se puede bajar la tarifa a un rol individual: el tablero reparte la venta por bloque de actividad, no por persona. El promedio sí es medible (BA114/AU114)."
+ },
+ "cruce_seis": {
+  "fuente": "analisis/edag_postmortem/dato.json (carta DE 08985-26, TSGF al CEN 27-oct-2026) vs los documentos 260926 y el tablero Rev 1",
+  "conecta_neto_UF": 1440.5,
+  "conecta_con_iva_UF": 1714.2,
+  "pc_subtotal_UF": 1440.49,
+  "pc_total_UF": 1714.18,
+  "seis_celda_UF": 1920.0,
+  "seis_pmu_UF": 351.0,
+  "seis_total_UF": 2271.0,
+  "tablero_edag_solo_UF": 1749.0,
+  "tablero_pmu_UF": 448.4,
+  "tablero_total_UF": 2197.4,
+  "coincidencia": [
+   {
+    "hecho": "El precio de CONECTA en la adjudicación (1.440,5 UF) es el subtotal de esta PC (1.440,49 UF)",
+    "dif_UF": -0.01,
+    "lectura": "La PC 260926 es la misma oferta que se presentó el 16-oct. No se re-cotizó: lo que se firma con TotalEnergies es esta 1.440,49."
+   },
+   {
+    "hecho": "La adjudicación lleva el IVA como monto aparte (1.714,2 UF), igual que la PC (1.714,18)",
+    "dif_UF": -0.02,
+    "lectura": "El 1.714,18 de la PC no es un total de venta: es el neto más IVA. El tablero, en cambio, trata 2.197,40 como si fuera el precio."
+   }
+  ],
+  "comparativa": [
+   {
+    "concepto": "EDAG (celda)",
+    "seis": 1920.0,
+    "tablero": 1749.0,
+    "dif": -171.0,
+    "nota": "Nota interna Reserva G98 'solo edag GE 1.749'"
+   },
+   {
+    "concepto": "PMU",
+    "seis": 351.0,
+    "tablero": 448.4,
+    "dif": 97.4,
+    "nota": "Nota interna H99 'pmu 448,40'. La PMU NO está en la PT ni en la Figura 1"
+   },
+   {
+    "concepto": "Total",
+    "seis": 2271.0,
+    "tablero": 2197.4,
+    "dif": -73.6,
+    "nota": "El tablero es más barato que SeisNRG en 73,60 UF y aun así nunca fue el precio ofertado"
+   }
+  ],
+  "lo_que_esto_significa": "La lectura del post-mortem de EDAG sostenía que había margen para cobrar más: el ganador cobró 58 % más y ganó igual. El tablero Rev 1 confirma esa tesis con números propios —1.749 UF de EDAG contra 1.920, y 2.197,40 de total contra 2.271—, pero ese precio NUNCA llegó al cliente: la PC salió con 1.440,49. La tesis del post-mortem y el precio del tablero no se encontraron en ningún documento.",
+  "riesgo_abierto": "Si la PC de 1.440,49 se firma tal cual y el tablero de 2.197,40 se carga como presupuesto, el proyecto arranca con 756,91 UF de alcance que nadie pagó. Es exactamente el descuadre D1, ahora con nombre y precio: el hueco es el de la diferencia entre lo que el post-mortem decía que se debía cobrar y lo que se ofertó.",
+  "consulta_cen": "La comparativa NO incluye la consulta al CEN sobre PMU: el alcance de la PMU que SeisNRG cobra a 351 UF puede no ser el mismo que el tablero compra (Vizimax a 4.155,2 USD = 95,53 UF de costo)."
+ }
+}

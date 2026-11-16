@@ -1,0 +1,87 @@
+Asunto: EDAG Norte – PFV Santa Isabel: aclaraciones sobre el proceso y sobre el alcance PMU
+
+Estimada Aude:
+
+Gracias por la reunión y por las respuestas enviadas. Como quedamos, canalizo por este hilo las consultas que quedaron abiertas del proceso EDAG Norte. Van en dos bloques: primero, dos puntos del proceso que necesitamos entender para seguir participando con el mismo rigor en las RFQ que están en curso; segundo, diez consultas técnicas sobre el alcance del servicio adjudicado que nos gustaría dejar asentadas por escrito.
+
+===== 1. DOS PUNTOS DEL PROCESO =====
+
+1.1 La comparativa de la carta al Coordinador
+
+En la comunicación que TSGF envió al Coordinador Eléctrico Nacional (DE 08985-26, del 27 de octubre) figura una comparativa de dos ofertas para EDAG Norte: SeisNRG, con la que se declara seleccionada, y una línea atribuida a Conecta Ingeniería S.A.
+
+Sobre esa línea tenemos una duda concreta. La propuesta que CONECTA formalizó el 9 de octubre corresponde a una implementación de celda EDAG. No incluyó una PMU: no se nos pidió, no estaba en el alcance que recibimos en la RFQ, y no la ofertamos. El monto que aparece en esa comparativa, en cambio, está dimensionado como si incluyera la PMU.
+
+Te agradeceríamos confirmarnos:
+
+- qué versión del documento de CONECTA se usó para armar esa comparativa;
+- con qué alcance se valorizó esa línea;
+- si el monto atribuido a CONECTA considera la PMU y, de ser así, con qué base, siendo que no fue parte de nuestra propuesta.
+
+Lo preguntamos por una razón práctica: si la comparativa del proceso considera un alcance que nunca ofertamos, el resultado de la evaluación no se sostiene sobre las ofertas efectivamente presentadas. Es un punto que nos interesa entender bien, porque de aquí en adelante vamos a seguir compitiendo en las demás RFQ y necesitamos saber cómo se están leyendo nuestras propuestas.
+
+1.2 Alcance PMU
+
+Relacionado con lo anterior: la RFQ de PMU se lanzó el 13 de octubre y se cerró el 22 del mismo mes indicando que el proyecto ya había sido contratado por otra vía. Eso ocurrió mientras el proceso EDAG seguía abierto y su resultado aún no se comunicaba.
+
+Nuestra consulta es de método, no de resultado: si la PMU se contrata por otra vía y, en paralelo, se valora en la comparativa del EDAG, necesitamos saber cuál es el alcance que efectivamente queda bajo el contrato EDAG y cuál responde al otro proceso. Cuando ambas cosas se cruzan, no queda claro qué debe cubrir el proveedor y qué no.
+
+Una nota sobre esto, sin ánimo de reclamar: la PMU tiene requisitos propios que consumen el cronograma y el presupuesto del EDAG. Sin la PMU contratada, la puesta en servicio del EDAG igual queda condicionada a que exista medición fasorial funcionando en el punto. Lo decimos porque, si eso termina siendo responsabilidad del contrato EDAG, conviene que esté escrito desde ahora.
+
+===== 2. CONSULTAS TÉCNICAS SOBRE EL ALCANCE ADJUDICADO =====
+
+2.1 PMU sin régimen de mantenimiento
+
+El Anexo II compromete mantenimiento para el EDAG: preventivo, monitoreo remoto y correctivo. La PMU no tiene ninguno de los tres. No hay visitas programadas, no hay monitoreo con alarmas y no hay plazo de respuesta para una falla. Nuestra consulta: ¿la PMU queda cubierta por el contrato de mantenimiento del EDAG o queda entregada a su suerte una vez puesta en servicio? Sin régimen, el equipo se degrada sin que nadie lo detecte, y la medición fasorial deja de servir para lo que el Coordinador la exige.
+
+2.2 Repuestos, obsolescencia y continuidad
+
+El Anexo II no compromete stock de repuestos, ni plazo de reposición, ni gestión de obsolescencia del fabricante. Para un equipo del que depende una exigencia normativa del Coordinador, eso deja la continuidad operativa sin respaldo contractual. ¿Se puede agregar al alcance un compromiso de repuestos y una política de fin de vida del producto?
+
+2.3 El respaldo de ocho horas contra el banco de baterías excluido
+
+La propuesta exige ocho horas de autonomía para la PMU en caso de pérdida de suministro. En paralelo, la exclusión (d) deja fuera las adecuaciones en servicios auxiliares, incluido el banco de baterías y rectificador. Las dos cosas no caben juntas: se exige una prestación y se excluye el equipo que la sostiene. ¿Quién ejecuta esa adecuación y con qué plazo, considerando que la PMU debe estar operando al cierre del proyecto?
+
+2.4 Enlace a la Celda Maestra
+
+La exclusión (o) deja fuera los enlaces de comunicación entre la Celda Local y la Celda Maestra en S/E Antofagasta, de propiedad de Engie. El EDAG no opera sin ese enlace. Nuestra consulta: ¿ese enlace está contratado o en proceso? Porque si no lo está, la celda se instala, se prueba en fábrica y se queda sin conectar, y el hito de puesta en servicio no se alcanza aunque el suministro esté terminado.
+
+2.5 Señal de potencia disponible y adecuaciones SCADA
+
+La exclusión (l) deja fuera las adecuaciones a los sistemas de control y SCADA de los parques y subestaciones vinculadas. El EDAG necesita la señal de potencia disponible del parque para actuar. ¿Está definido quién entrega esa señal y quién adecua el SCADA que la publica? Hoy no tiene dueño declarado, y es una de las entradas del esquema.
+
+2.6 Estudios sistémicos: EFP, ET y ECAP
+
+La exclusión (b) deja fuera los estudios que el Coordinador exige para habilitar el EDAG: estabilidad de frecuencia y potencia (EFP), estudios técnicos (ET) y estudios de control de automatismos y protecciones (ECAP). Son obligación de TSGF para operar el EDAG, no del proveedor de la celda. Nuestra consulta: ¿están en curso y con qué plazo? Sin ellos el equipo queda instalado y no habilitado, y la fecha de habilitación depende de un tercero que no está en el contrato.
+
+2.7 Registros COMTRADE
+
+La exclusión (n) deja fuera los archivos COMTRADE de los ensayos de protección. Cualquier análisis de un evento posterior —y cualquier respuesta a una consulta del Coordinador sobre una perturbación— requiere esos registros. ¿Se van a generar y a quién se le entregan? Si no existen, el EDAG opera sin evidencia de lo que ocurrió, que es precisamente lo que el Coordinador va a pedir.
+
+2.8 Instalación y puesta en servicio dentro de las dependencias del Coordinador
+
+La propuesta establece que el personal para la instalación y la puesta en servicio no está en Chile y no se hará cargo de la instalación en dependencias del Coordinador. Nuestra consulta: ¿quién ejecuta y quién responde por la instalación física y los seguros asociados al ingreso a esas dependencias, y con qué personal acreditado? Es trabajo en una instalación crítica de tercero, con requisitos de seguridad y acreditación propios.
+
+2.9 Licencias del sistema de la celda
+
+La oferta cotiza las licencias ELPROS aparte y como ítem opcional, 76 UF. Nuestra consulta: ¿la celda puede reportar al sistema del Coordinador sin esa licencia? Porque si no puede, el ítem opcional es en realidad obligatorio y el precio adjudicado no cubre el alcance completo. Y si puede, nos gustaría entender cómo se integra sin ella.
+
+2.10 Tiempo de respuesta del mantenimiento
+
+El Anexo II publica sus plazos en días hábiles, de 08:00 a 18:00, sin compromiso fuera de ese horario. Un EDAG que falla a las 23:00 de un viernes espera hasta el lunes siguiente. Nuestra consulta: ¿existe un compromiso de atención fuera del horario hábil para eventos que afectan la prestación del servicio complementario? Es lo que el Coordinador va a medir cuando evalúe desempeño.
+
+===== 3. LO QUE ESTO SIGNIFICA PARA NOSOTROS =====
+
+Dejamos estos puntos por escrito por dos razones.
+
+La primera es que las diez consultas no son objeciones: son huecos de alcance que van a aparecer durante la ejecución, con el contrato ya firmado, cuando cuesten más y cuando el plazo ya esté corriendo. Preferimos que se sepan ahora.
+
+La segunda es que seguimos interesados en trabajar con ustedes. Tenemos las RFQ de SITR y PRS-SCADA, SLRP y Servicios Complementarios en curso, y las hemos tomado con la misma seriedad que el EDAG. Solo necesitamos entender el punto 1.1 para saber cómo se están leyendo nuestras propuestas.
+
+Quedamos atentos a tus comentarios y disponibles para una llamada si resulta más simple revisarlo conversando.
+
+Saludos cordiales,
+
+Víctor Vilche Díaz
+Gerente General
+CONECTA Ingeniería S.A.

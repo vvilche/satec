@@ -1,0 +1,53 @@
+Asunto: RFQ EDAG Norte – PFV Santa Isabel: solicitud de antecedentes y reconsideración
+
+Estimada Aude:
+
+Gracias por la conversación de ayer. Me quedaron dudas y las dejo por escrito, porque en la llamada se dijo que ambas partes tenemos claro lo que pasó y en nuestro caso no es así: lo que tenemos son los antecedentes del proceso, y de ahí surgen diferencias que necesitamos despejar.
+
+Un punto antes de entrar. Hasta ahora nadie nos ha comunicado nada formalmente. No recibimos una notificación de no adjudicación, ni el detalle de la evaluación, ni el resultado de la comparativa. Todo lo que sigue lo obtuvimos leyendo las comunicaciones que TSGF envió al Coordinador Eléctrico Nacional.
+
+===== 1. TRES COSAS QUE NO CALZAN =====
+
+El 9 de octubre enviamos nuestra oferta de EDAG, en respuesta a la RFQ cursada el 27 de agosto. El 19 de octubre enviamos el certificado de cuenta bancaria que nos pidió Pablo. Ese documento se pide a un proveedor con el que se va a emitir una orden de compra, no a uno que participa de una comparación.
+
+El 22 de octubre se nos comunicó que la propuesta no continuaba. En la comunicación al Coordinador del 27 de octubre aparece una comparativa con dos líneas: SeisNRG, declarada seleccionada, y otra a nombre de Conecta Ingeniería S.A.
+
+La línea de Conecta no corresponde a lo que enviamos el 9 de octubre. Está dimensionada como un paquete con PMU, y nuestra oferta de EDAG no incluía la PMU: no la cotizamos, no se nos pidió y no forma parte de lo que entregamos. Quisiéramos saber con qué alcance y con qué documento se valorizó esa línea.
+
+Hay además un antecedente que no se explica. El 14 de octubre recibimos una llamada en la que se nos comunicó que estábamos adjudicados en el EDAG. No la invocamos como un derecho adquirido —no hubo contrato ni orden de compra—, pero si el 14 se nos comunicó una cosa y el 22 la contraria, entre esas fechas se tomó una decisión que nos afecta y que no conocemos.
+
+===== 2. LA INTEGRIDAD COMO EDAG MÁS PMU NO SE SOSTIENE =====
+
+La comunicación al Coordinador señala que se considera a SeisNRG "debido a la integridad de los servicios solicitados por el CEN". Entendemos esa integridad como la suma de EDAG y PMU, los dos componentes que el CEN pide en ese punto: es la lectura más razonable y por eso mismo la que hay que contrastar.
+
+La oferta del proveedor seleccionado excluye, por escrito, estas seis materias:
+
+- estudios sistémicos EFP, ET y ECAP (b);
+- adecuaciones al rectificador y banco de baterías, el equipo que sostiene las ocho horas de respaldo que la propia oferta exige para la PMU (d);
+- adecuaciones a los sistemas de control y SCADA de los parques (l);
+- enlaces entre la Celda Local y la Celda Maestra en S/E Antofagasta, de propiedad de Engie (o);
+- equipos de patio y reservas en los núcleos de medida (h);
+- archivos COMTRADE de los ensayos de protección (n).
+
+Y una cláusula cierra todo lo demás: queda excluido "todo lo que no se encuentre expresado dentro de la presente propuesta".
+
+Si la integridad es EDAG más PMU, entonces el alcance que se declara íntegro deja fuera los estudios que habilitan el EDAG y el enlace sin el cual la celda no opera. Esa integridad no la entrega el contrato: la tiene que completar TSGF por otro lado, con otros proveedores y en otro plazo, o no se completa.
+
+La consulta no es por qué se excluyeron —es legítimo excluir lo que no se cotiza—. Es si esas exclusiones se evaluaron al decidir. Porque si se contabilizó EDAG más PMU sin descontar lo excluido, el criterio declarado no fue el que decidió.
+
+===== 3. NUESTRA OFERTA SIGUE EN PIE =====
+
+Ofrecimos EDAG y PMU por 1.621,6 UF contra las 2.271 UF del paquete adjudicado, con mantenimiento de 266,1 UF al año contra 1.270 UF, y 90 días corridos contra 140. Sigue en pie y estamos disponibles para reponerla y que se la evalúe con los mismos criterios.
+
+Por eso pedimos dos cosas:
+
+- que se nos informe con qué alcance y con qué documento se valoró la línea de Conecta en la comparativa, y si corresponde a la oferta que enviamos el 9 de octubre;
+- que se nos permita reponer nuestra oferta de EDAG y PMU y se la evalúe contra la adjudicada en igualdad de condiciones.
+
+Seguimos trabajando con ustedes en las demás RFQ, y por eso mismo necesitamos claridad en esta. Si te resulta más simple revisarlo conversando, estamos disponibles para una llamada o para una reunión cuando a ustedes les acomode.
+
+Saludos cordiales,
+
+Víctor Vilche Díaz
+Gerente General
+CONECTA Ingeniería S.A.

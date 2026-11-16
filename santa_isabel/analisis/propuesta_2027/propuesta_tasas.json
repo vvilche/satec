@@ -1,0 +1,123 @@
+{
+ "fuente_casuistico": "/Users/victorvilche/CONECTA_Proyecto/CONECTA_Conocimiento/prellenado_config_v2.json",
+ "fuente_equipos": "/Users/victorvilche/CONECTA_Proyecto/CONECTA_Conocimiento/inventario_hw/EDAG.json",
+ "implementacion": {
+  "edag": {
+   "hh": 536.5,
+   "uf_h_costo": 0.7,
+   "costo_uf": 375.5,
+   "margen_pct": 34.9,
+   "venta_uf": 576.9
+  },
+  "pmu": {
+   "hh": 324.0,
+   "uf_h_costo": 0.7,
+   "costo_uf": 226.8,
+   "margen_pct": 40.1,
+   "venta_uf": 378.6
+  },
+  "equipos": {
+   "costo_uf": 433.6,
+   "margen_pct": 34.9,
+   "venta_uf": 666.1
+  },
+  "total": {
+   "costo_uf": 1035.9,
+   "venta_uf": 1621.6,
+   "margen_pct": 36.1
+  }
+ },
+ "mantenimiento_anual": {
+  "hh": {
+   "remoto": 82,
+   "terreno": 56.0,
+   "retainer": 109.5,
+   "total": 247.5,
+   "detalle_incidentes": [
+    "P1: 4 eventos/anio x 8 h",
+    "P2: 10 eventos/anio x 3 h",
+    "P3: 20 eventos/anio x 1 h"
+   ],
+   "detalle_visitas": [
+    "Visita 1 (general): 24.0 h",
+    "Visita 2 (prueba integral): 32.0 h"
+   ],
+   "detalle_retainer": "guardia compartida entre 12 sitios: 8760 h / 12 x 15%"
+  },
+  "bloque": {
+   "hh": 247.5,
+   "uf_h_costo": 0.7,
+   "costo_uf": 173.2,
+   "margen_pct": 34.9,
+   "venta_uf": 266.1
+  },
+  "total_anual_costo_uf": 173.2,
+  "total_anual_venta_uf": 266.1,
+  "cinco_anios_venta_uf": 1330.5,
+  "supuestos": [
+   "Los eventos por severidad y las horas por evento son SUPUESTO propio, no medicion.",
+   "El retainer de guardia se reparte entre 12 sitios (15% de un FTE). Con menos sitios en cartera, sube.",
+   "No incluye repuestos: se cotizan por evento, igual que en el mercado."
+  ]
+ },
+ "puertas": [
+  {
+   "nombre": "Estudios sistemicos CEN: EFP, ET y ECAP",
+   "linea": "Protecciones",
+   "ref_interna": "exclusion b",
+   "hh": 385.5,
+   "uf_h_costo": 1.1,
+   "costo_uf": 424.1,
+   "margen_pct": 38.8,
+   "venta_uf": 692.9
+  },
+  {
+   "nombre": "Enlaces Celda Local-Celda Maestra en S/E Antofagasta",
+   "linea": "SCADA",
+   "ref_interna": "exclusion o",
+   "hh": 131.0,
+   "uf_h_costo": 0.7,
+   "costo_uf": 91.7,
+   "margen_pct": 41.9,
+   "venta_uf": 157.8
+  },
+  {
+   "nombre": "Adecuaciones de SCADA de parques y subestaciones vinculadas",
+   "linea": "SCADA",
+   "ref_interna": "exclusion l",
+   "hh": 131.0,
+   "uf_h_costo": 0.7,
+   "costo_uf": 91.7,
+   "margen_pct": 41.9,
+   "venta_uf": 157.8
+  }
+ ],
+ "puertas_total_uf": 1008.5,
+ "contraste": {
+  "seis": {
+   "implementacion_edag": 1920.0,
+   "pmu": 351.0,
+   "licencias_elpros": 76.0,
+   "total_implementacion": 2271.0,
+   "preventivo_anio": 578.0,
+   "soporte_anio": 692.0,
+   "mantenimiento_anio": 1270.0,
+   "mantenimiento_5a": 6350.0,
+   "correctivo_evento": 111.0,
+   "prueba_extra_evento": 144.5,
+   "plazo_dias": 140
+  },
+  "conecta": {
+   "implementacion_edag": 576.9,
+   "pmu": 378.6,
+   "total_implementacion": 1621.6,
+   "mantenimiento_anio": 266.1,
+   "mantenimiento_5a": 1330.5
+  },
+  "delta_pct": {
+   "implementacion": -28.6,
+   "mantenimiento": -79.0
+  }
+ },
+ "oferta_anterior_conecta_uf": 1440.5
+}

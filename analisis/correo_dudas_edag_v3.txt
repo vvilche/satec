@@ -1,0 +1,100 @@
+Asunto: RFQ EDAG Norte – PFV Santa Isabel: solicitud de aclaración sobre el proceso
+
+Estimada Aude:
+
+Gracias por la conversación de ayer. Me quedaron algunas dudas y prefiero dejarlas por escrito, porque en la llamada se dijo que ambas partes tenemos claro lo que pasó, y en nuestro caso no es así: lo que tenemos son los antecedentes del proceso, y de ahí surgen diferencias que necesitamos despejar.
+
+Un punto antes de entrar. Hasta ahora nadie nos ha comunicado nada formalmente. La información que tenemos la obtuvimos nosotros, leyendo las comunicaciones que TSGF envió al Coordinador Eléctrico Nacional. No recibimos una notificación de no adjudicación, ni el detalle de la evaluación, ni el resultado de la comparativa. Todo lo que sigue sale de esos documentos públicos y de lo que nosotros mismos enviamos en su momento.
+
+Con eso a la vista, hay tres hechos que no calzan.
+
+===== 1. NO SABEMOS SI NUESTRA PROPUESTA FUE EVALUADA, NI DÓNDE QUEDÓ =====
+
+El 9 de octubre enviamos nuestra oferta de EDAG, en respuesta a la RFQ que se nos cursó el 27 de agosto. Está en el hilo, adjunta, con copia a Pablo, a Israel y a Annelyd.
+
+El 19 de octubre enviamos además el certificado de cuenta bancaria que Pablo nos pidió. Un certificado de cuenta bancaria se pide a un proveedor con el que se va a emitir una orden de compra o pagar una factura, no a uno que está participando de una comparación.
+
+En la comunicación al Coordinador del 27 de octubre aparece una comparativa de dos líneas: SeisNRG, con la que se declara seleccionada, y una línea a nombre de Conecta Ingeniería S.A.
+
+Y el 22 de octubre se nos comunicó que la propuesta no continuaba.
+
+Entonces: si nuestra propuesta fue evaluada, quisiéramos saber con qué alcance se valorizó y de qué documento salió esa línea. Porque lo que nosotros enviamos el 9 de octubre no es lo que aparece reflejado ahí: la línea de la comparativa está dimensionada como un paquete con PMU, y nuestra oferta de EDAG no incluía la PMU. Nunca la cotizamos, en ese proceso no se nos pidió, y no forma parte de lo que entregamos.
+
+Si en cambio lo que figura en esa comparativa se armó con el presupuesto interno del tablero —que sí incluye PMU— entonces lo que se comparó no fue nuestra oferta, sino un número nuestro que no ofertamos. Y en ese caso necesitamos saberlo, porque cambia por completo la lectura del resultado.
+
+===== 2. DOS PROCESOS QUE TERMINARON SIENDO UNO =====
+
+El 13 de octubre recibimos dos invitaciones separadas: la RFQ de EDAG y la RFQ de PMU. Eran dos procesos distintos, con dos alcances, dos plazos y dos evaluaciones.
+
+El 22 de octubre la RFQ de PMU se cerró indicando que el proyecto ya había sido contratado por otra vía. Ese cierre ocurrió sin que mediara una evaluación o un cierre de cotización que nos conste, y ocurrió en paralelo al proceso EDAG, que seguía abierto.
+
+El 27 de octubre, en la comunicación al Coordinador, los dos procesos aparecen como uno solo, adjudicado a un solo proveedor, con un alcance que incluye la PMU.
+
+La consulta es directa: si la PMU ya estaba comprometida antes del 13 de octubre, la RFQ de PMU no era una licitación sino una formalidad, y necesitamos saberlo para no volver a invertir tiempo en un proceso que no es competitivo. Y si la PMU se incorporó al alcance después, necesitamos saber en qué momento, porque entonces CONECTA compitió contra un paquete más grande que el que se nos entregó para cotizar.
+
+===== 3. LA LLAMADA DEL 14 DE OCTUBRE =====
+
+El 14 de octubre recibimos una llamada en la que se nos comunicó que estábamos adjudicados en el EDAG. No la invocamos como un derecho adquirido: no hubo contrato ni orden de compra, y lo entendemos. La traemos porque no se explica con lo que vino después. Si el 14 se nos comunicó una cosa y el 22 la contraria, entre esas fechas se tomó una decisión que nos afecta y que no conocemos.
+
+¿Nos pueden confirmar cuál era el estado del proceso al 14 de octubre, y qué cambió entre esa fecha y el 22?
+
+===== 4. LA RAZÓN DECLARADA NO CALZA CON EL ALCANCE ADJUDICADO =====
+
+La comunicación al Coordinador señala que se considera a SeisNRG "debido a la integridad de los servicios solicitados por el CEN".
+
+Entendemos esa integridad como la suma de EDAG y PMU: los dos componentes que el CEN pide en ese punto. Es la lectura más razonable, y por eso mismo es la que hay que contrastar con el resto de la oferta.
+
+Porque el paquete EDAG más PMU se presenta como íntegro, pero la oferta del proveedor seleccionado excluye, por escrito, seis materias. Cuatro de ellas son parte de lo que el Coordinador exige para que el EDAG opere:
+
+- los estudios sistémicos EFP, ET y ECAP (exclusión b);
+- las adecuaciones al rectificador y banco de baterías (exclusión d);
+- las adecuaciones a los sistemas de control y SCADA de los parques (exclusión l);
+- los enlaces de comunicación entre la Celda Local y la Celda Maestra en S/E Antofagasta, de propiedad de Engie (exclusión o).
+
+[tarjeta] b|Estudios sistémicos|EFP, ET y ECAP: los que el Coordinador exige para habilitar el EDAG.
+[tarjeta] d|Rectificador y banco de baterías|Sostiene las ocho horas de respaldo que la propia oferta exige.
+[tarjeta] l|Control y SCADA del parque|La señal de potencia disponible que el esquema necesita para actuar.
+[tarjeta] o|Enlace a la Celda Maestra|S/E Antofagasta, de propiedad de Engie: sin enlace el EDAG no opera.
+
+Las otras dos también pesan, aunque el Coordinador no las exija como condición de instalación:
+
+- el suministro o las adecuaciones de equipos de patio, con reservas en los núcleos de medida (exclusión h);
+- los archivos COMTRADE de los ensayos de protección (exclusión n).
+
+Y hay una cláusula que cierra todo lo anterior: la oferta excluye "todo lo que no se encuentre expresado dentro de la presente propuesta".
+
+Aquí está el punto. Si la integridad significa EDAG más PMU, entonces el alcance que se está declarando íntegro excluye, entre otras cosas, los estudios que habilitan el EDAG y el enlace sin el cual la celda no opera. La integridad no la entrega el contrato: la tiene que completar TSGF por otro lado, con otros proveedores, en otro plazo, o no se completa.
+
+La consulta no es por qué se excluyeron —es legítimo excluir lo que no se cotiza—. La consulta es si esas seis exclusiones se evaluaron al momento de decidir. Porque si en el análisis de integridad se contabilizó EDAG más PMU y no se descontó lo excluido, entonces el criterio declarado no fue el que decidió. Y si las exclusiones no se evaluaron, entonces la comunicación al Coordinador está afirmando algo que el alcance adjudicado no respalda.
+
+===== 5. LO QUE OFRECEMOS, CON NÚMEROS =====
+
+Nuestra oferta de EDAG y PMU tenía mejor precio y mejor plazo que la adjudicada, y sigue en pie:
+
+- EDAG más PMU: 1.621,6 UF, contra 2.271 UF del paquete adjudicado. Son 649,4 UF menos, un 28,6 % por debajo.
+- Mantenimiento: 266,1 UF al año, contra 1.270 UF al año. Un 79 % menos, y con el correctivo incluido en la bolsa anual en vez de cobrado por evento.
+- Plazo: 90 días corridos, contra los 140 días de la oferta adjudicada.
+
+Estas cifras salen de nuestro casuístico de horas hombre y de la cotización de equipos, con la misma base con la que cotizamos los demás proyectos.
+
+Y hay algo que conviene tener a la vista. Según el artículo 2-47 de la NTSSCC, el valor que se reconoce en el cargo único de servicios complementarios para Nueva Infraestructura licitada es el valor adjudicado en la licitación. Es decir: la diferencia no la absorbe la empresa, la pagan todos los clientes eléctricos del país durante la vida útil de la instalación.
+
+===== 6. QUÉ PEDIMOS =====
+
+No es una queja. Es una solicitud de antecedentes y de participación.
+
+- Que se nos informe con qué alcance y con qué documento se valoró la línea de Conecta en la comparativa, y si esa línea corresponde a la oferta que enviamos el 9 de octubre.
+- Que se nos confirme el estado del proceso al 14 de octubre y el motivo del cambio posterior.
+- Que se nos informe cuándo y cómo se contrató la PMU, y si existió una evaluación que no se nos comunicó.
+- Que se nos permita reponer nuestra oferta de EDAG y PMU y que se la evalúe contra la adjudicada, con los mismos criterios.
+- Que se nos permita participar en las materias que el alcance adjudicado dejó fuera: los estudios sistémicos, las adecuaciones SCADA y el enlace a la celda maestra.
+
+CONECTA es especialista en PMU. Tenemos la ingeniería, el equipo propio y la experiencia de integración con el Coordinador para prestar el servicio en los plazos que exige el CEN, y estamos dispuestos a demostrarlo con una oferta formal.
+
+Seguimos trabajando con ustedes en las demás RFQ, y por eso mismo necesitamos claridad en esta. Si te resulta más simple revisarlo conversando, estamos disponibles para una llamada o para una reunión en sus oficinas, cuando a ustedes les acomode.
+
+Saludos cordiales,
+
+Víctor Vilche Díaz
+Gerente General
+CONECTA Ingeniería S.A.

@@ -4,3 +4,6 @@ __pycache__/
 
 # Bloqueos de LibreOffice al abrir un .docx del paquete
 .~lock.*#
+
+# 32 MB de fuentes de cliente: viven fuera del repo
+santa_isabel/analisis/scr/

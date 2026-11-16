@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Medición para Servicios Complementarios (SSCC) — Panorama completo</title>
+<style>
+  :root{
+    --bg:#f8fafc; --ink:#071324; --muted:#5b6b7f; --accent:#2563eb; --accent-soft:#eaf0fe;
+    --amber:#d97706; --amber-soft:#fdf3e3; --green:#059669; --green-soft:#e7f6f0;
+    --line:#e2e8f0; --card:#ffffff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.65;font-size:15px}
+  .wrap{max-width:960px;margin:0 auto;padding:28px 26px 80px}
+  h1{font-size:26px;line-height:1.25;margin:0 0 6px;letter-spacing:-.4px}
+  h2{font-size:19px;margin:40px 0 12px;letter-spacing:-.2px}
+  h3{font-size:15px;margin:20px 0 8px}
+  .kicker{color:var(--accent);font-weight:700;font-size:11.5px;letter-spacing:1.2px;text-transform:uppercase}
+  .sub{color:var(--muted);max-width:760px;margin-top:6px;font-size:14px}
+  .hero{background:linear-gradient(135deg,#0b1f3a 0%,#12335e 55%,#2563eb 135%);color:#fff;
+    border-radius:22px;padding:32px 32px 28px;margin-bottom:24px}
+  .hero .kicker{color:#9dc0ff}
+  .hero h1{color:#fff}
+  .hero .sub{color:#c7d6ef;margin-top:10px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin-bottom:14px}
+  .chip{display:inline-block;font-size:11.5px;font-weight:600;border-radius:100px;padding:3px 11px;border:1px solid var(--line);background:var(--bg);margin:2px 3px 0 0}
+  .chip.ok{background:var(--green-soft);color:var(--green);border-color:#bfe8d8}
+  .chip.warn{background:var(--amber-soft);color:var(--amber);border-color:#f0d9b8}
+  .chip.acc{background:var(--accent-soft);color:var(--accent);border-color:#c9dcff}
+  table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;font-size:13px;border:1px solid var(--line)}
+  th{background:#0b1f3a;color:#fff;text-align:left;padding:9px 11px;font-size:11px;letter-spacing:.4px;text-transform:uppercase}
+  td{padding:9px 11px;border-top:1px solid var(--line);vertical-align:top}
+  tr:nth-child(even) td{background:#fbfcfe}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+  @media(max-width:760px){.grid2{grid-template-columns:1fr}}
+  .box{padding:16px 18px;border-radius:14px;font-size:13.5px}
+  .box h4{margin:0 0 6px;font-size:13px;letter-spacing:.4px;text-transform:uppercase}
+  .box.blue{background:var(--accent-soft);border-left:3px solid var(--accent)}
+  .box.blue h4{color:var(--accent)}
+  .box.amber{background:var(--amber-soft);border-left:3px solid var(--amber)}
+  .box.amber h4{color:var(--amber)}
+  .box.green{background:var(--green-soft);border-left:3px solid var(--green)}
+  .box.green h4{color:var(--green)}
+  .flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin:16px 0}
+  .step{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;flex:1 1 130px;min-width:120px;font-size:12.5px}
+  .step b{display:block;font-size:13px;margin-bottom:3px}
+  .step .tag{font-size:10.5px;color:var(--accent);font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+  .step small{display:block;color:var(--muted);font-size:11.5px;margin-top:2px}
+  .arrow{align-self:center;color:var(--accent);font-size:20px;font-weight:700;padding:0 2px}
+  .mono{font-family:'SF Mono',ui-monospace,Menlo,monospace;font-size:12.5px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+  .note{background:#fff8eb;border:1px solid #f0d9b8;border-radius:14px;padding:14px 18px;font-size:13.5px;margin:16px 0}
+  .note b{color:var(--amber)}
+  ul{margin:6px 0;padding-left:20px}
+  li{margin:4px 0}
+  .foot{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="hero">
+  <div class="kicker">Panorama completo · Medición para Servicios Complementarios</div>
+  <h1>El medidor es solo una pieza: qué se necesita de verdad para que una planta cobre sus SSCC</h1>
+  <div class="sub">Documento técnico para dimensionar el sistema completo de medición que exige el Coordinador Eléctrico Nacional (CEN). No es un tema de "comprar un medidor mejor": es armar una cadena de medición + tiempo + reporte que termine en el CSV que el CEN procesa.</div>
+</div>
+
+<h2>1 · El contexto: qué son los SSCC y por qué importa medirlos</h2>
+<p>Los <b>Servicios Complementarios (SSCC)</b> son los servicios que las centrales entregan a la red para sostener su estabilidad (responder a desvíos de frecuencia, controlar tensión, tener reserva). El CEN los <b>remunera</b>, pero solo si la central <b>demuestra</b> —con medición certificable— que efectivamente los prestó. Sin esa medición, la planta queda <b>"No Verificable"</b>: presta el servicio pero no cobra, y queda fuera de la participación limpia en subastas de frecuencia.</p>
+<p>El dolor es <b>regulatorio y con plazo</b>: las cartas del CEN que instruyen la verificación (CPF/CSF/CTF/CT) dan plazos del orden de <b>30 días corridos</b>.</p>
+
+<h2>1.1 · Las cartas del CEN: el disparador de todo esto</h2>
+<div class="card">
+<p>El proceso no empieza por iniciativa propia: lo dispara una <b>carta del Coordinador Eléctrico Nacional</b> (las llamadas "cartas DE", de despacho). Funciona así:</p>
+<ul>
+  <li><b>Qué es:</b> una comunicación formal del CEN a la empresa/planta que le instruye <b>verificar su medición</b> para uno o más Servicios Complementarios (CPF, CSF, CTF o CT). Es el mecanismo por el cual el Coordinador exige que la instalación demuestre que puede medir y reportar lo que presta.</li>
+  <li><b>Por qué llega:</b> la central tiene una <b>obligación de SSCC</b> (por tipo de tecnología, punto de conexión o participación en el mercado) y su medición actual no cumple el estándar exigido para <b>verificar</b> el servicio.</li>
+  <li><b>Qué pide en concreto:</b> disponer de la cadena de medición (medidor de potencia/frecuencia + sincronización de tiempo + entrega del registro en el formato del CEN). Es justamente la arquitectura de la sección 4 de este documento.</li>
+  <li><b>El plazo:</b> del orden de <b>30 días corridos</b> desde la instrucción (base: Norma Técnica de SSCC, art. 1-9). No es un trámite que se pueda postergar.</li>
+  <li><b>La consecuencia si no se cumple:</b> la instalación queda <span class="chip warn">No Verificable</span> → presta el servicio pero <b>no cobra</b> el SSCC y no participa en limpio en las subastas de frecuencia.</li>
+</ul>
+<div class="note"><b>Lectura práctica:</b> si llegó una carta de este tipo, es el <b>momento exacto</b> para armar la cadena completa — no para comprar un medidor suelto. La carta exige la <b>verificación</b>, y la verificación se cumple con el sistema entero (medición + tiempo + reporte), no con una sola pieza.</div>
+</div>
+
+<h2>2 · Los 4 tipos de SSCC y qué mide cada uno</h2>
+<p>Todos se alimentan de los <b>mismos TCs/TPs de medición</b> (clase 0,2) que ya existen en el punto de conexión. La diferencia es <b>qué variable extraen</b> y <b>qué formato envían</b>:</p>
+<table>
+<thead><tr><th>SSCC</th><th>Qué hace</th><th>Qué mide el medidor</th><th>Exigencia</th></tr></thead>
+<tbody>
+<tr><td><b>CPF</b> · Control Primario de Frecuencia</td><td>Respuesta automática a desvíos de frecuencia (segundos)</td><td>P [MW] + f [Hz] + Po (referencia 50 Hz)</td><td>CSV t,f,p,po @ 1s · 0,2% · ±10 mHz → app Saturn2e</td></tr>
+<tr><td><b>CSF</b> · Control Secundario (AGC)</td><td>Sigue el setpoint del AGC del CEN</td><td>P siguiendo la señal AGC (Po = señal AGC)</td><td>Telemetría AGC</td></tr>
+<tr><td><b>CTF</b> · Control Terciario</td><td>Reserva de potencia para despacho</td><td>P neta (reserva = máx − mín)</td><td>Despacho económico</td></tr>
+<tr><td><b>CT</b> · Control de Tensión</td><td>Controla reactiva Q para sostener tensión</td><td>Q [MVAr] + V [pu] + fp</td><td>Curva P-Q / capacidad</td></tr>
+</tbody>
+</table>
+<p style="font-size:13px;color:var(--muted)">Parámetros típicos de respuesta CPF: estatismo (droop) 2–8%, banda muerta ~25 mHz. La exactitud de frecuencia de ±10 mHz importa porque el medidor debe resolver <b>muy por debajo</b> de esa banda muerta.</p>
+
+<h2>3 · El punto clave: el medidor solo NO alcanza (los dos canales)</h2>
+<p>La objeción más común es <i>"pero la planta ya envía datos al CEN por su RTU/SCADA"</i>. El error está en pensar que son lo mismo. Son <b>dos canales distintos</b>:</p>
+<div class="grid2">
+  <div class="box amber"><h4>Canal de operación — YA EXISTE</h4>
+    <p>RTU → DNP3/ICCP → SCADA del CEN. Datos de tiempo real (MW, MVAr, V, f, estados). Sirve para <b>operar</b> el sistema, no para verificar el desempeño.</p>
+  </div>
+  <div class="box green"><h4>Canal de verificación CPF — ES EL QUE FALTA</h4>
+    <p>Medidor P/f → CSV (t,f,p,po @ 1s) → app <b>Saturn2e</b>. Con setpoint y estampa de tiempo UTC. Sirve para <b>evaluar y pagar</b> el desempeño.</p>
+  </div>
+</div>
+<div class="note"><b>La analogía para explicarlo:</b> el RTU/SCADA es el tablero del auto (velocidad en vivo); el canal CPF es la <b>caja negra</b> (velocidad + acelerador + hora, segundo a segundo, para auditar). La planta tiene el tablero pero no la caja negra — por eso queda "No Verificable" aunque "ya envíe datos".</div>
+<p>Consecuencia práctica: <b>comprar solo un medidor nuevo no resuelve nada</b> si no hay quién lo sincronice en tiempo, lea la medición y genere el archivo CSV que el CEN procesa. El valor está en la <b>cadena completa</b>.</p>
+
+<h2>4 · La arquitectura completa de la solución</h2>
+<div class="flow">
+  <div class="step"><span class="tag">1 · Señal</span><b>TCs / TPs clase 0,2</b><small>Ya existen en el punto de conexión. No se reemplazan.</small></div>
+  <div class="arrow">→</div>
+  <div class="step"><span class="tag">2 · Medición</span><b>Medidor clase 0,2S</b><small>P y f de red. Resolución de frecuencia alta (±10 mHz).</small></div>
+  <div class="arrow">→</div>
+  <div class="step"><span class="tag">3 · Tiempo</span><b>Reloj GPS</b><small>Estampa UTC+0 (IRIG-B / NTP / PTP). Sin tiempo correcto, el CSV no vale.</small></div>
+  <div class="arrow">→</div>
+  <div class="step"><span class="tag">4 · Gateway</span><b>Gateway / RTU</b><small>Lee el medidor (Modbus), arma el CSV t,f,p,po y lo entrega.</small></div>
+  <div class="arrow">→</div>
+  <div class="step"><span class="tag">5 · Entrega</span><b>App Saturn2e (CEN)</b><small>El CSV cae en la carpeta correcta y el CEN verifica.</small></div>
+</div>
+<p style="font-size:13px;color:var(--muted)">La referencia de solución usa: medidor SATEC (PM180 o EM235, clase 0,2S con frecuencia de alta resolución) + reloj GPS NovaTech Kronos + gateway NovaTech Orion LX (que además soporta 40+ protocolos y cierra CPF + CSF + CTF + CT + SCADA a la vez).</p>
+
+<h2>5 · Por qué no se puede omitir ninguna pieza</h2>
+<table>
+<thead><tr><th>Pieza</th><th>Qué aporta</th><th>Qué pasa si falta</th></tr></thead>
+<tbody>
+<tr><td><b>Medidor 0,2S</b></td><td>La medición de P y f con la exactitud exigida</td><td>Medidor de facturación común (ej. ION) mide energía pero no frecuencia ±10 mHz ni setpoint a 1s → no sirve para CPF</td></tr>
+<tr><td><b>Reloj GPS</b></td><td>Estampa de tiempo UTC+0 confiable</td><td>Sin tiempo sincronizado, los registros no se alinean con el CEN y el archivo se rechaza</td></tr>
+<tr><td><b>Gateway</b></td><td>Genera y entrega el CSV en el formato exacto</td><td>El medidor por sí solo no produce el archivo CSV en la vía Saturn2e; un PMU mide fasores pero tampoco genera ese CSV</td></tr>
+<tr><td><b>Reporte correcto</b></td><td>El CSV t,f,p,po con el formato/nombre exigido</td><td>Un CSV mal formado (columnas, punto decimal, decimales, frame de 10 min) no se procesa</td></tr>
+</tbody>
+</table>
+
+<h2>6 · El protocolo CPF en detalle (qué se le exige exactamente al sistema)</h2>
+<div class="card">
+<ul>
+  <li><b>Variables:</b> P (MW), f (Hz), Po (setpoint a 50 Hz). El "po" <b>no lo mide el medidor</b>: sale del PPC/controlador o de la señal AGC.</li>
+  <li><b>Muestreo:</b> <span class="mono">1 segundo</span>, continuo y automático.</li>
+  <li><b>Exactitud:</b> <span class="mono">0,2%</span> · frecuencia <span class="mono">±10 mHz</span>.</li>
+  <li><b>Formato:</b> CSV, columnas <span class="mono">t, f, p, po</span> · punto decimal · ≥4 decimales en f, ≥2 en p.</li>
+  <li><b>Frame:</b> 10 min = 600 muestras, inicio en minuto múltiplo de 10.</li>
+  <li><b>Nombre de archivo:</b> <span class="mono">IDENTIFICADOR_YYYYMMDD_HHMM.csv</span> (UTC+0). 6 archivos por hora.</li>
+  <li><b>Destino:</b> aplicación <b>Saturn2e</b> del CEN, carpeta <span class="mono">__sat2e__/IDENTIFICADOR</span>.</li>
+</ul>
+</div>
+
+<h2>7 · DC vs AC: qué es regulatorio y qué no</h2>
+<div class="grid2">
+  <div class="box blue"><h4>Medición DC</h4>
+    <p>Solo en solares, <b>antes</b> del inversor (strings/combiner/inversor DC). Sirve para performance/PR y diagnóstico, <b>no es regulatorio</b>. Las eólicas son 100% AC (no hay medición DC al punto de conexión).</p>
+  </div>
+  <div class="box green"><h4>Medición AC</h4>
+    <p>En todas las plantas, en el <b>punto de conexión</b>. Es lo <b>regulatorio</b> (SSCC + facturación). El SSCC (CPF/CSF/CTF/CT) es <b>siempre AC</b>: mide frecuencia de red.</p>
+  </div>
+</div>
+
+<h2>8 · Qué cambia al tener el sistema completo</h2>
+<div class="card">
+<ul>
+  <li><span class="chip ok">Pasa de "No Verificable" a Verificable</span> → cobra el SSCC que ya presta y participa limpio en subastas de frecuencia.</li>
+  <li><span class="chip ok">Una sola cadena para todo</span> → el mismo medidor + gateway sirve para CPF + CSF + CTF + CT + SCADA a la vez (no se compra un equipo por servicio).</li>
+  <li><span class="chip ok">Menor fricción</span> → la infraestructura (TCs/TPs clase 0,2) ya existe; solo se agrega el eslabón que convierte la señal en el CSV que el CEN procesa.</li>
+  <li><span class="chip warn">Sin cadena completa, el medidor queda huérfano</span> → un medidor nuevo sin gateway ni tiempo sincronizado no habilita el cobro.</li>
+</ul>
+</div>
+
+<div class="foot">
+  Documento técnico informativo sobre la medición exigida por el Coordinador Eléctrico Nacional para Servicios Complementarios. Referencias: protocolo CPF del CEN (CEN-GO-DCO-SSCC) y requisitos de verificación (cartas DE). Sin precios ni información de proyectos específicos.
+</div>
+
+</div>
+</body>
+</html>

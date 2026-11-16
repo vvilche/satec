@@ -1,0 +1,241 @@
+<!doctype html><html lang='es'><head><meta charset='utf-8'>
+<title>Análisis de mejoras respecto de lo que presenta la competencia</title>
+<style>
+:root{--bg:#0e1116;--panel:#151a21;--line:#232b36;--txt:#d7dee7;--dim:#8b97a6;
+--accent:#4da3ff;--ok:#39a06a;--warn:#c8871a;--bad:#c0392b;--mono:ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);
+font:15px/1.55 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:40px 28px 80px}
+h1{font-size:26px;margin:0 0 6px;font-weight:650;letter-spacing:-.01em}
+h2{font-size:16px;margin:46px 0 16px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;
+color:var(--dim);border-bottom:1px solid var(--line);padding-bottom:8px}
+.sub{color:var(--dim);font-size:13.5px}
+.grid{display:grid;gap:14px}.g3{grid-template-columns:repeat(3,1fr)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:13px}
+.kpi .v{font-size:28px;font-weight:650;font-family:var(--mono);letter-spacing:-.02em}
+.kpi .l{font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+.kpi .n{font-size:12.5px;color:#7d8896;margin-top:6px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;font-weight:600;color:var(--dim);font-size:11.5px;text-transform:uppercase;
+letter-spacing:.05em;border-bottom:1px solid var(--line);padding:9px 10px}
+td{padding:9px 10px;border-bottom:1px solid #1b222b;vertical-align:top}
+td.n{text-align:right;font-family:var(--mono);white-space:nowrap}
+tr:hover td{background:#181e26}
+.mej{border-left:3px solid var(--line);padding-left:16px;margin-bottom:22px}
+.mej .h{display:flex;gap:10px;align-items:baseline;margin-bottom:10px}
+.mej .eje{font-weight:650;font-size:15px}
+.mej .id{font-family:var(--mono);font-size:12px;color:var(--dim)}
+.mej .dos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+.mej .col{padding:11px 13px;border-radius:7px;font-size:13px}
+.mej .col.s{background:#1d1418;color:#d9b0b0}
+.mej .col.c{background:#13201a;color:#b6d8c4}
+.mej .col b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;
+margin-bottom:5px;opacity:.9}
+.mej .gain{background:#16202c;border:1px solid #223145;border-radius:7px;padding:11px 13px;font-size:13.5px}
+.mej .gain b{color:var(--accent)}
+.mej .why{margin-top:9px;font-size:12.5px;color:#8b97a6;font-style:italic}
+.pill{font-family:var(--mono);font-size:12px;background:#1d2531;border:1px solid var(--line);
+padding:2px 8px;border-radius:20px;color:#a9b6c5}
+ul{margin:8px 0 0;padding-left:20px}li{margin:6px 0}
+.bad{color:var(--bad)}.ok{color:var(--ok)}.hi{color:var(--accent)}
+.foot{margin-top:54px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:#5c6674}
+</style></head><body><div class='wrap'>
+<h1>Análisis de mejoras respecto de lo que presenta la competencia</h1>
+<div class='sub'>Celda EDAG + mantenimiento · CONECTA frente al paquete presentado por el competidor</div>
+<div class='sub' style='margin-top:6px;font-size:12.5px'>Uso interno. El paquete del competidor se cita con su precio solo para contrastar; el precio de CONECTA se fija por costo propio.</div>
+<h2>La magnitud</h2><div class='grid g3'>
+<div class='card kpi'><div class='l'>Mantenimiento anual · competencia</div><div class='v'>1.270</div><div class='n'>UF · a 5 años 6.350 UF</div></div>
+<div class='card kpi'><div class='l'>Mantenimiento anual · CONECTA</div><div class='v ok'>301,6</div><div class='n'>UF · a 5 años 1.508,0 UF</div></div>
+<div class='card kpi'><div class='l'>Diferencia</div><div class='v hi'>−968</div><div class='n'>UF al año · −4.842 UF a 5 años</div></div>
+</div>
+<h2>Comparación directa</h2><div class='card'><table>
+<tr><th>Concepto</th><th>Competencia</th><th>CONECTA</th><th>Qué cambia</th></tr>
+<tr><td>Costo anual de mantenimiento</td><td style='color:#d9b0b0'>1270 UF</td><td style='color:#b6d8c4'>301.6 UF</td><td style='color:#8b97a6;font-size:12.5px'>−76 %</td></tr>
+<tr><td>Costo a cinco años</td><td style='color:#d9b0b0'>6350 UF</td><td style='color:#b6d8c4'>1508.0 UF</td><td style='color:#8b97a6;font-size:12.5px'>−76 %</td></tr>
+<tr><td>Viaje en caso de falla</td><td style='color:#d9b0b0'>111 UF por evento</td><td style='color:#b6d8c4'>dentro de la bolsa</td><td style='color:#8b97a6;font-size:12.5px'>sin cobro aparte</td></tr>
+<tr><td>Materias excluidas</td><td style='color:#d9b0b0'>6</td><td style='color:#b6d8c4'>10 condiciones con efecto declarado</td><td style='color:#8b97a6;font-size:12.5px'>riesgo acotado</td></tr>
+<tr><td>Verificación de condiciones</td><td style='color:#d9b0b0'>supuestos</td><td style='color:#b6d8c4'>levantamiento con informe</td><td style='color:#8b97a6;font-size:12.5px'>3 supuestos → 3 verificaciones</td></tr>
+<tr><td>Evidencia</td><td style='color:#d9b0b0'>plataforma del proveedor</td><td style='color:#b6d8c4'>en poder del Mandante</td><td style='color:#8b97a6;font-size:12.5px'>auditoría sin permiso</td></tr>
+<tr><td>Repuestos</td><td style='color:#d9b0b0'>a cotizar</td><td style='color:#b6d8c4'>plan + stock declarado</td><td style='color:#8b97a6;font-size:12.5px'>costo conocido</td></tr>
+<tr><td>Ciberseguridad</td><td style='color:#d9b0b0'>sin partida</td><td style='color:#b6d8c4'>partida propia</td><td style='color:#8b97a6;font-size:12.5px'>procedimiento con registro</td></tr>
+</table></div>
+<h2>Las nueve mejoras, una por una <span class='pill'>9</span></h2>
+<div class='mej'>
+<div class='h'><span class='id'>M1</span><span class='eje'>Precio</span></div>
+<div class='dos'>
+<div class='col s'><b>Lo que presenta el competidor</b>1270 UF al año y 6350 UF a cinco años, en tres partidas: preventivo 578, soporte 692 y correctivo 111 por evento.</div>
+<div class='col c'><b>Lo que propone CONECTA</b>301.6 UF al año y 1508.0 UF a cinco años, en cinco partidas.</div>
+</div>
+<div class='gain'><b>La mejora:</b> El costo anual baja 76 %. No por recortar servicio, sino porque el precio sale del costo propio (0.70 UF/h de la línea EDAG, margen 34.9 %) y no de una estructura comercial.</div>
+<div class='why'>Seis cobra 4.2 veces lo que cuesta prestar el servicio con nuestro casuístico.</div>
+</div>
+<div class='mej'>
+<div class='h'><span class='id'>M2</span><span class='eje'>Gestión del viaje</span></div>
+<div class='dos'>
+<div class='col s'><b>Lo que presenta el competidor</b>El viaje se cobra por evento: 111 UF cada vez que hay que ir a sitio. Si hay diez eventos al año, son diez cobros aparte del SLA pagado.</div>
+<div class='col c'><b>Lo que propone CONECTA</b>El viaje está dentro de la bolsa del ítem C. El Mandante no recibe una cotización nueva cada vez que la falla no se resuelve por teléfono.</div>
+</div>
+<div class='gain'><b>La mejora:</b> Desaparece la incertidumbre presupuestaria: el costo anual es un número, no un número más los eventos que ocurran. Con cuatro eventos al año, el competidor suma 444 UF adicionales no presupuestadas.</div>
+<div class='why'>Un contrato de operación con costos variables por evento no permite presupuestar.</div>
+</div>
+<div class='mej'>
+<div class='h'><span class='id'>M3</span><span class='eje'>Alcance declarado</span></div>
+<div class='dos'>
+<div class='col s'><b>Lo que presenta el competidor</b>6 materias excluidas, tres de ellas valorizadas en 1008.5 UF: estudios sistémicos, enlaces a la celda maestra y adecuaciones SCADA. Las otras tres sin valorizar.</div>
+<div class='col c'><b>Lo que propone CONECTA</b>10 condiciones declaradas, cada una con su efecto si no se resuelve y la vía para resolverla. Vienen valorizadas por separado como alcance propio.</div>
+</div>
+<div class='gain'><b>La mejora:</b> El riesgo cambia de dueño: no queda una cláusula general que lo traspase todo al Mandante, sino una lista con nombre, efecto y precio para cada materia. El Mandante decide qué toma y qué no, antes de firmar.</div>
+<div class='why'>Una exclusión sin efecto declarado aparece como sobrecosto en la etapa de pruebas.</div>
+</div>
+<div class='mej'>
+<div class='h'><span class='id'>M4</span><span class='eje'>Verificación previa</span></div>
+<div class='dos'>
+<div class='col s'><b>Lo que presenta el competidor</b>Asume que hay lugar en la sala, que existen reservas en los equipos de patio y que la distancia de conexionado no pasa de 25 m. Nada de eso se verifica.</div>
+<div class='col c'><b>Lo que propone CONECTA</b>El levantamiento comprueba respaldo de servicios auxiliares, reservas de núcleos y disponibilidad de enlaces, y entrega un informe con las condiciones verificadas antes de la etapa de pruebas.</div>
+</div>
+<div class='gain'><b>La mejora:</b> Tres supuestos se convierten en tres verificaciones. El trabajo adicional que pudiera aparecer se conoce al cierre del levantamiento, no el día del montaje.</div>
+<div class='why'>Es la diferencia entre descubrir un problema en la semana 3 con plazo, y en la semana 16 sin plazo.</div>
+</div>
+<div class='mej'>
+<div class='h'><span class='id'>M5</span><span class='eje'>Evidencia del Mandante</span></div>
+<div class='dos'>
+<div class='col s'><b>Lo que presenta el competidor</b>Los registros vivos en una plataforma del proveedor. El cliente no tiene la evidencia sin pasar por él.</div>
+<div class='col c'><b>Lo que propone CONECTA</b>12 entregables con código y etapa, incluyendo respaldos de configuración y dossier as-built. Los registros del IED, SOE y perturbaciones, quedan en poder del Mandante.</div>
+</div>
+<div class='gain'><b>La mejora:</b> La trazabilidad del esquema no depende de quien lo mantiene. El Mandante puede auditar sin pedir permiso.</div>
+<div class='why'>Si cambia de proveedor, el esquema no se queda sin memoria técnica.</div>
+</div>
+<div class='mej'>
+<div class='h'><span class='id'>M6</span><span class='eje'>Repuestos</span></div>
+<div class='dos'>
+<div class='col s'><b>Lo que presenta el competidor</b>Promete un plan de repuestos y deja los repuestos «a cotizar»: no hay precio ni plazo hasta que se rompe algo.</div>
+<div class='col c'><b>Lo que propone CONECTA</b>Plan de repuestos críticos con stock mínimo declarado y compromiso de obsolescencia a 10 años, como partida propia del servicio.</div>
+</div>
+<div class='gain'><b>La mejora:</b> El costo de mantener el equipo es conocido desde el primer año.</div>
+<div class='why'>Un SLA de arribo en 24 h sin repuesto en sitio depende del plazo de importación.</div>
+</div>
+<div class='mej'>
+<div class='h'><span class='id'>M7</span><span class='eje'>Ciberseguridad</span></div>
+<div class='dos'>
+<div class='col s'><b>Lo que presenta el competidor</b>La menciona en el alcance y no le asigna partida en la tabla de precios: no se sabe si está incluida o se cobra aparte.</div>
+<div class='col c'><b>Lo que propone CONECTA</b>Partida propia, con ventanas de parcheo aprobadas por el Mandante, respaldo previo y trazabilidad de cada cambio.</div>
+</div>
+<div class='gain'><b>La mejora:</b> El control de cambios deja de ser una conversación y pasa a ser un procedimiento con registro.</div>
+<div class='why'>Las auditorías del Coordinador piden versión de firmware y quién la cambió.</div>
+</div>
+<div class='mej'>
+<div class='h'><span class='id'>M8</span><span class='eje'>Doble control de calidad</span></div>
+<div class='dos'>
+<div class='col s'><b>Lo que presenta el competidor</b>El flujo de preventivo revisa internamente y cierra el informe sin intervención del Mandante.</div>
+<div class='col c'><b>Lo que propone CONECTA</b>El programa se aprueba con el Mandante antes de ejecutar, y el informe se revisa con él antes de cerrarlo.</div>
+</div>
+<div class='gain'><b>La mejora:</b> Dos puntos de control donde el Mandante interviene. Nada se ejecuta sin programa aprobado y nada se archiva con observaciones abiertas.</div>
+<div class='why'>El servicio se presta sobre un activo del cliente: su operador tiene que poder objetar el plan.</div>
+</div>
+<div class='mej'>
+<div class='h'><span class='id'>M9</span><span class='eje'>Transparencia de precio</span></div>
+<div class='dos'>
+<div class='col s'><b>Lo que presenta el competidor</b>Publica un precio único por celda, sin desglose de qué lo compone.</div>
+<div class='col c'><b>Lo que propone CONECTA</b>El documento declara la base de cada cifra: 536,5 HH del casuístico de 435 BOMs de servicio únicos por OT, deduplicados por revisión, 0.70 UF/h de la línea EDAG y margen del 34.9 %.</div>
+</div>
+<div class='gain'><b>La mejora:</b> El Mandante puede discutir la base del precio, no solo el número.</div>
+<div class='why'>Un precio que se puede auditar es un precio que se puede comparar.</div>
+</div>
+<h2>Dónde el competidor sí tiene más alcance <span class='pill'>partida por partida</span></h2>
+<div class='card'><div style='font-size:13.5px;color:#bfc9d4'>El ahorro de 968,4 UF al año no es equivalente a lo que se deja de recibir. Comparando partida por partida, el precio mayor de la competencia NO se explica por más servicio en A ni en B: se explica casi entero por la estructura comercial. Pero hay cuatro materias donde la competencia sí tiene un alcance que nosotros no declaramos.</div></div>
+<div class='card'><table><tr><th>Partida</th><th style='text-align:right'>Competencia</th><th style='text-align:right'>CONECTA</th><th style='text-align:right'>Razón</th><th>¿Tiene más alcance?</th></tr>
+<tr><td><b>A · Preventivo en sitio</b><br><span style='font-size:12px;color:#8b97a6'>Misma frecuencia (2 visitas/año: una general y una funcional con prueba integral). El competidor cobra 9,6 veces más por lo mismo. La única diferencia de redacción: él pone la verificación con la celda maestra explícitamente dentro de la visita; nosotros la dejamos en la metodología de SAT y en el monitoreo.</span></td><td class='n'>578</td><td class='n'>60,2</td><td class='n'>×9,6</td><td class='ok' style='font-size:12.5px'>No — mismo alcance</td></tr>
+<tr><td><b>B · Monitoreo y guardia remota</b><br><span style='font-size:12px;color:#8b97a6'>Misma guardia 24×7 para P1 y P2. Pero él incluye una plataforma propia con nombre (ADM) con licencia y soporte de fabricante dentro del precio. Nosotros ofrecemos monitoreo sin nombrar plataforma ni licencia, y no declaramos soporte de fabricante de IED ni de switch. El cliente ve una plataforma con nombre contra una función sin nombre.</span></td><td class='n'>692</td><td class='n'>205,9</td><td class='n'>×3,4</td><td class='bad' style='font-size:12.5px'>Sí, en dos cosas</td></tr>
+<tr><td><b>C · Correctivo</b><br><span style='font-size:12px;color:#8b97a6'>El competidor ancla el correctivo a una garantía de 10 años en los equipos y 24 meses en los servicios, y declara que las fallas atribuibles a él se atienden SIN CARGO. Nuestro correctivo es una bolsa de 24 HH sin garantía declarada: si falla un IED en el mes 3, el que paga es el Mandante.</span></td><td class='n'>111</td><td class='n'>25,8</td><td class='n'>×4,3</td><td class='bad' style='font-size:12.5px'>Sí, y es la más importante</td></tr>
+</table>
+<div class='src' style='margin-top:8px'>Ojo con las tres partidas: el total anual de 1.270 UF son A + B (578 + 692). El correctivo C es 111 UF por evento y no está sumado a ese total. Por eso las tres partidas juntas suman 1.381 y no 1.270: no es un error, es que C no es una cuota anual.</div></div>
+<h2>Las cuatro materias que ellos declaran y nosotros no</h2>
+<div class='mej'>
+<div class='h'><span class='id'>1</span><span class='eje'>Garantía de equipos y servicios</span></div>
+<div class='dos'>
+<div class='col s'><b>Competencia</b>10 años de fábrica en control, protecciones, comunicaciones y sincronismo; 24 meses en diseño, programación y configuración, desde la puesta en servicio.</div>
+<div class='col c'><b>CONECTA</b>No declara ninguna garantía en la propuesta técnica.</div>
+</div>
+<div class='gain' style='border-color:#3a2020;background:#1a1414'><b style='color:var(--bad)'>El riesgo:</b> Es la desventaja más grande del documento. Un Mandante experto compara garantía antes que precio. Cubrir 10 años de garantía de fabricante no cuesta más: es la garantía del proveedor del IED, no nuestra. Se puede declarar igual y sin costo.</div>
+</div>
+<div class='mej'>
+<div class='h'><span class='id'>2</span><span class='eje'>Servicios adaptativos durante la garantía</span></div>
+<div class='dos'>
+<div class='col s'><b>Competencia</b>Cambios de lógica, parámetros de control y parámetros de red, y actualizaciones de firmware, incluidos mientras dure la garantía.</div>
+<div class='col c'><b>CONECTA</b>No figuran como partida. El control de cambios del ítem D cubre parches y versiones, no cambios de lógica.</div>
+</div>
+<div class='gain' style='border-color:#3a2020;background:#1a1414'><b style='color:var(--bad)'>El riesgo:</b> Si el Coordinador cambia un criterio de coordinación, el cambio es un trabajo nuevo. En el competidor, está dentro.</div>
+</div>
+<div class='mej'>
+<div class='h'><span class='id'>3</span><span class='eje'>Plataforma de monitoreo con licencia y soporte</span></div>
+<div class='dos'>
+<div class='col s'><b>Competencia</b>Plataforma ADM propia, con licencia y soporte del fabricante incluidos en el ítem B.</div>
+<div class='col c'><b>CONECTA</b>Se ofrece monitoreo y una plataforma sin nombre, sin licencia declarada y sin soporte de fabricante.</div>
+</div>
+<div class='gain' style='border-color:#3a2020;background:#1a1414'><b style='color:var(--bad)'>El riesgo:</b> Es una diferencia de acreditación, no de capacidad. Si CONECTA tiene plataforma, hay que nombrarla y declarar licencia y soporte. Si no la tiene, no hay que prometerla: pero entonces el ítem B compite sin ese argumento.</div>
+</div>
+<div class='mej'>
+<div class='h'><span class='id'>4</span><span class='eje'>Verificación con la celda maestra en la visita preventiva</span></div>
+<div class='dos'>
+<div class='col s'><b>Competencia</b>La visita N2 incluye prueba integral con verificación coordinada con la celda maestra, dentro del ítem A.</div>
+<div class='col c'><b>CONECTA</b>La verificación con la celda maestra está en SAT (puesta en servicio) y en el monitoreo, no en la visita preventiva anual.</div>
+</div>
+<div class='gain' style='border-color:#3a2020;background:#1a1414'><b style='color:var(--bad)'>El riesgo:</b> Redacción. Se cierra agregando la verificación a la visita N2, sin horas adicionales significativas.</div>
+</div>
+<h2>Qué hacer con esto</h2><div class='card'><ul>
+<li>Declarar la garantía de fábrica de los equipos (la del proveedor del IED) y los 24 meses de servicios. No cuesta y cierra la brecha más grande.</li>
+<li>Agregar los servicios adaptativos dentro del período de garantía como prestación del ítem D.</li>
+<li>Nombrar la plataforma de monitoreo y declarar licencia y soporte, o retirar la mención.</li>
+<li>Agregar la verificación con la celda maestra a la visita N2 del ítem A.</li>
+</ul>
+<div class='src' style='margin-top:12px'>Los 968,4 UF de diferencia anual no corresponden a servicio no prestado. En A y B el alcance es equivalente y la diferencia es de 403,9 UF por la estructura comercial. La diferencia restante la explica una garantía que nosotros no declaramos y que no nos cuesta nada declarar.</div></div>
+<h2>Lo que afina el paquete de Acciona <span class='pill'>documento público del Coordinador</span></h2>
+<div class='card'><div style='font-size:13.5px;color:#bfc9d4'>El mismo esquema EDAG, en otro coordinado, con la estructura de precios desglosada ítem por ítem. Permite ver qué parte del servicio es precio y qué parte es estructura comercial, y confirma tres cosas que antes eran inferencia.</div><div class='src'>Carta ACC.ECH.142.26 de Acciona Energía al Coordinador y sus adjuntos (BOQ comparativo y anexo de mantenimiento), documentos públicos del CEN.</div></div>
+<h2>Tres cosas que confirma</h2>
+<div class='mej'>
+<div class='h'><span class='id'>1</span><span class='eje'>La estructura del enlace lo es todo</span></div>
+<div class='card' style='margin:0 0 10px;padding:12px 14px'><span class='src'>EL DATO</span><div style='font-size:13px;margin-top:5px;color:#bfc9d4'>Del total de 3.160 UF por parque, el 53,2 % son los dos enlaces MPLS (1.680 UF a 35 UF/mes × 24 meses). La celda es el 42,9 %.</div></div>
+<div class='gain'><b>Qué cambia:</b> El enlace de comunicaciones es el rubro más caro del esquema, no la celda. Nuestra propuesta técnica no le dedica una sola partida. Aunque no lo suministremos, tiene que estar declarado como materia con su magnitud: es donde el Mandante va a gastar más plata.</div>
+<div class='why'>Agregar una partida o condición explícita de enlace, con su magnitud de referencia.</div>
+</div>
+<div class='mej'>
+<div class='h'><span class='id'>2</span><span class='eje'>Hay siete ítems que se cotizan a cero y se declaran incluidos</span></div>
+<div class='card' style='margin:0 0 10px;padding:12px 14px'><span class='src'>EL DATO</span><div style='font-size:13px;margin-top:5px;color:#bfc9d4'>7 ítems a 0 UF, absorbidos en otros ítems: 1) levantamiento y diseño de firewall; 2) instalación y configuración de reglas; 3) SAT de failover; 4) dossier de firewall; 5) coordinación ENTEL; 6) suministro de routers MPLS; 7) dossier MPLS.</div></div>
+<div class='gain'><b>Qué cambia:</b> Es una técnica de presentación que funciona: el cliente ve 27 ítems cubiertos sin costo adicional. Nuestra propuesta agrupa en 5 partidas. Mostrar el detalle a cero hace el alcance visible sin subir el precio.</div>
+<div class='why'>Desglosar nuestras partidas en subítems, dejando a cero lo que ya está incluido.</div>
+</div>
+<div class='mej'>
+<div class='h'><span class='id'>3</span><span class='eje'>La SAT se cobra a 240 UF, 5,2 veces el FAT</span></div>
+<div class='card' style='margin:0 0 10px;padding:12px 14px'><span class='src'>EL DATO</span><div style='font-size:13px;margin-top:5px;color:#bfc9d4'>FAT 46 UF, SAT y puesta en servicio 240 UF. Instalación y montaje 287 UF. Los tres suman 573 UF, el 18 % del contrato.</div></div>
+<div class='gain'><b>Qué cambia:</b> El trabajo en terreno vale 5,2 veces lo de fábrica: SAT 240 UF contra FAT 46 UF. Cualquier promesa de plazo se juega en terreno, no en oficina. Y cualquier costo de viaje mal calculado se come el margen de la partida entera.</div>
+<div class='why'>Revisar que nuestras HH de montaje y SAT (140 + 46,5) resistan esa proporción.</div>
+</div>
+<h2>Tres alertas</h2>
+<div class='mej' style='border-left-color:#c0392b'>
+<div class='h'><span class='id'>1</span><span class='eje'>Su SLA publicado es de días hábiles 08:00–18:00, no 24×7</span></div>
+<div class='card' style='margin:0 0 10px;padding:12px 14px'><span class='src'>EL DATO</span><div style='font-size:13px;margin-top:5px;color:#bfc9d4'>El anexo de mantenimiento que el mismo proveedor usa en Acciona declara: «cobertura en horario hábil, de lunes a viernes, de 08:00 a 18:00», con urgencias de fin de semana «solo por teléfono». El correctivo en sitio «no se encuentra incluido y será cotizado en forma independiente».</div></div>
+<div class='gain'><b>Consecuencia:</b> Nuestra propuesta ofrece 24×7 en P1 y P2, con el viaje dentro de la bolsa. Eso es un salto de servicio real, no una promesa: el competidor no lo da ni en el papel. Pero hay que sostenerlo con personal de guardia, no solo escribirlo.</div>
+<div class='why bad'>Si el 24×7 se promete sin guardia real, el primer P1 de madrugada deja el SLA en evidencia.</div>
+</div>
+<div class='mej' style='border-left-color:#c0392b'>
+<div class='h'><span class='id'>2</span><span class='eje'>Cobrar monitoreo remoto sin decir de dónde viene la señal tiene antecedente</span></div>
+<div class='card' style='margin:0 0 10px;padding:12px 14px'><span class='src'>EL DATO</span><div style='font-size:13px;margin-top:5px;color:#bfc9d4'>El Coordinador preguntó expresamente a Acciona por qué se cobra el servicio remoto de monitoreo si las señales vienen de la celda maestra y no de cada celda local. Acciona tuvo que justificarlo por escrito.</div></div>
+<div class='gain'><b>Consecuencia:</b> La misma pregunta aplica a cualquier propuesta que cobre monitoreo. Nuestra partida B vale 205,9 UF/año y hay que poder explicar qué se monitorea: los IED locales, el enlace y el sincronismo, no la celda maestra.</div>
+<div class='why bad'>Si no se declara, el Mandante o el Coordinador lo preguntan después de firmar.</div>
+</div>
+<div class='mej' style='border-left-color:#c0392b'>
+<div class='h'><span class='id'>3</span><span class='eje'>La diferencia entre el monto evaluado y el adjudicado no fue un tipeo</span></div>
+<div class='card' style='margin:0 0 10px;padding:12px 14px'><span class='src'>EL DATO</span><div style='font-size:13px;margin-top:5px;color:#bfc9d4'>Acciona declaró al Coordinador una diferencia de 120 UF entre lo evaluado y lo adjudicado, atribuyéndola a un error de tipeo. Sobre 13.044 UF es el 0,92 %.</div></div>
+<div class='gain'><b>Consecuencia:</b> No es un dato de nuestro proceso, pero es un recordatorio: cualquier diferencia entre lo que se declara y lo que se cobra se pregunta. Nuestra propuesta técnica debe cuadrar con la comercial al centavo.</div>
+<div class='why bad'>Ninguno propio si se mantiene la regla de una cifra, un solo origen.</div>
+</div>
+<div class='card' style='border-color:#3a2a20;background:#1a1612'><b>Lo que esto no cambia:</b> El BOQ de Acciona es de un alcance distinto: tres parques, firewall propio y enlace MPLS suministrado. No sirve como precio de referencia para Santa Isabel ni para esta propuesta genérica. Solo sirve como estructura y como magnitud relativa.</div>
+<h2>Lo que no mejora <span class='pill'>declarado</span></h2>
+<div class='card'><ul>
+<li class='bad'>El plazo. El paquete del competidor declara un plazo concreto y nuestra propuesta técnica no compromete ninguno: se declara en la comercial. Es una desventaja si el cliente compara documentos técnicos.</li>
+<li class='bad'>La experiencia declarada. El competidor acredita haber ejecutado el estudio del PDCE para el Coordinador. CONECTA no tiene ese antecedente escrito en el mismo nivel.</li>
+<li class='bad'>La plataforma de monitoreo. El competidor tiene una propia y en operación; nosotros ofrecemos monitoreo, pero no una plataforma de marca. Hay que mostrarla o no prometerla.</li>
+</ul></div>
+<div class='foot'>El precio de CONECTA no se fija por lo que cobra el competidor: sale de costo propio ÷ (1 − margen de la línea). El contraste está arriba solo para mostrar magnitud, nunca para fijar valor.</div>
+</div></body></html>

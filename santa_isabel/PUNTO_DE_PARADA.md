@@ -1,137 +1,181 @@
-# PUNTO DE PARADA — Satec / Santa Isabel / SSCC
+# PUNTO DE PARADA — Satec / Santa Isabel · SSCC · Bombin
 
-**Fecha:** 30-oct-2026 · **Sesión:** 20261029_190253_3b8f96 · **HEAD:** `5f73621`
-**Lugar:** `~/orca/projects/Satec/santa_isabel/` (repo `~/orca/projects/Satec`)
+**Fecha:** 01-nov-2026 (segunda sesión del día) · **Sesión:** 20261101_194116_aa6b46
+**Contexto medido:** 150 % (192.147 / 128.000) — hay que reiniciar con `/new`
+**Lugar:** `~/orca/projects/Satec/santa_isabel/` (repo `~/orca/projects/Satec`, rama `main`, último commit `2ab5825`)
+**Estado:** **nada de esta sesión está commiteado.** Todo vive en el working tree.
 
-Este archivo existe porque la sesión llegó al 100 % de la ventana de contexto. Todo
-lo de abajo está verificado contra disco, no contra la memoria.
-
----
-
-## 1. Qué se entregó y dónde está
-
-Cuatro artefactos terminados, todos en `out/` y copiados al Escritorio:
-
-| Entregable | Archivo | Qué es |
-|---|---|---|
-| **Academia + catálogo SSCC** | `out/Academia_y_Catalogo_SSCC.docx` (16 págs) | El trabajo más reciente. Dos productos: academia (7 cursos, 24 módulos) y catálogo LEGO (16 piezas, 7 sets), más la arquitectura del servicio. |
-| **Arquitectura del servicio** | `out/servicio_sscc.svg` | 5 capas: conocimiento → diagnóstico → catálogo → ejecución → resultado, con lazo de retorno. |
-| **Licitación ContourGlobal** | `out/Licitacion_SSCC_ContourGlobal.docx` (8 págs) | Documento técnico **sin precios**. Ataca los tres frentes reales del cliente. |
-| **RFI genérica SSCC** | `out/RFI_SSCC_CONECTA.docx` (4 págs) | Cuestionario de 31 preguntas reutilizable. |
-| **Preguntas Santa Isabel** | `out/preguntas_cliente.docx` (4 págs) | Carta de consulta al Mandante, 26 preguntas. |
-
-Los cuatro están también en `~/Desktop/`.
-
-**Ojo con la licitación ContourGlobal:** pediste que fuera "un documento para que lo
-use la empresa, no de CONECTA", así que se sacaron todos los precios y la
-arquitectura se rehizo desde cero.
+El punto de parada anterior se archivó en
+`PUNTOS_DE_PARADA_hist/20261101_SSCC_academia_robustez.md` (md5 `b59fed06…`, idéntico al que
+reemplaza). Sigue vigente en todo lo que no contradiga este archivo: el método de bajada de
+anexos del CEN, las 11 planillas SCR, el corpus SSCC y la sección de Bombin.
 
 ---
 
-## 2. Cómo se opera
+## 1. Estado verificado al cerrar
 
 ```bash
 cd ~/orca/projects/Satec/santa_isabel
-make build    # regenera todo
-make verify   # 11 verificadores en verde · exit 0 esperado
-              # (verify/ tiene 13 archivos: 11 corren en make verify, 2 son auxiliares)
-make sscc     # solo la academia + catálogo + figura
-make abrir    # abre los HTML y los .docx
+make verify      # EXIT 0 · 620 OK · 0 FAIL · incluye los 35 de la propuesta
+make dossiers    # regenera analisis/**/*.html
 ```
 
-Los generadores corren desde cualquier cwd (usan `src/paths.py`).
+Verificado con el exit real del comando (no del `tail`): **exit 0, 620 líneas OK, 0 FAIL**.
+
+```bash
+open -a "Google Chrome" "$PWD/analisis/propuesta_2027/propuesta_santa_isabel.html"
+open -a "Google Chrome" ~/Desktop/SSCC_Santa_Isabel/mercado_sscc_mapa.html
+```
 
 ---
 
-## 3. Los datos medidos (esto es lo valioso)
+## 2. Lo que se entregó en esta sesión
 
-### Corpus del Coordinador
-- **13.915 cartas** en total (ene-2025 → 28-oct-2026)
-- **2.619 son de Servicios Complementarios**, de **206 empresas**
-- Archivo: `~/CONECTA_Proyecto/CONECTA_Conocimiento/cartas_cen_full_20261029.json`
-- Clasificación generada: `data/sscc_conceptos.json`
+### A. Mapa de mercado SSCC (escritorio, NO en el repo)
 
-**Corrección importante:** el archivo `cartas_sscc_cen.json` (2.356 registros) es
-**solo 2025**. El universo completo son los 2.619 de `cartas_cen_full`. Yo trabajé
-un rato con el número equivocado.
+`~/Desktop/SSCC_Santa_Isabel/mercado_sscc_mapa.html` — de 19 KB a 48 KB, 14 secciones.
 
-### Conteo por servicio (no excluyente: una carta toca varios)
-```
-Control de tensión y reactiva   462 cartas   105 empresas   ← el Nº1
-Control Terciario (CTF)         287            84
-Control Primario (CPF)          264            75
-Control Secundario (CSF/AGC)    134            55
-EDAG / ROCOF                     51            26
-Comunicaciones / SITR-SLRP       35            14
-Anexo Técnico IBR / art. 7-5     25            22
-Artículo 3-8 NTSyCS               0             0   ← NO EXISTE en las cartas
-```
+Cuatro bloques nuevos, generados desde `resumen_2609.json` (hoja RESUMEN del balance
+definitivo sep-2026, bajado del VPS):
 
-### Ciclo de vida del trámite (el 60 % de las cartas)
-```
-Proceso de verificación       2.037 cartas
-Resultado (aprobado/observado)  897
-Protocolos                       500
-Desempeño e indicadores          304
-Informes de verificación         271
-Atraso / reprogramación           98   de 53 empresas
-```
+- **Concentración:** top 5 reciben el 69,4 % (USD 466.081.443), top 10 el 90,3 %, HHI 1.207.
+- **Los 74 que solo pagan:** USD 193.559.604 al mes, con su evidencia documental.
+- **Capacidad de prestar:** **47 de 74 ya tienen el equipo** (USD 160.178.049/mes). 46 con
+  unidades generadoras, 11 con compensación/reactores. 27 sin equipo (USD 33.381.555).
+- **Nota de alcance:** los otros dos bloques del balance (SC y CO) que el documento NO cubre,
+  sin etiquetarlos en USD porque la fuente no lo declara.
 
-### Economía — el dato más fuerte
-- **Balance SSCC septiembre 2026** (PLABACOM/CEN, hoja `CPF_FD`):
-  **48 unidades con CPF "No Verificable"**, de las cuales **20 las 720 horas del mes**.
-- Archivo: `~/CONECTA_Proyecto/.../sscc_dolor/cpf_no_verificable_sep2026.json`
-- Padrón: `padron_dolor_sscc.json`, **238 empresas** (132 incumplimiento, 131 PMU,
-  86 observaciones, 4 ampliación).
+**Corrección de fondo:** decía "105 coordinados" y no sumaba (25+74=99). El balance tiene
+**104**. Corregido en las cuatro menciones; la tabla ahora suma: 25 + 74 + 5 = 104.
 
----
+Generadores: `gen_bloques_mercado.py`, `generar_mapa.py` (idempotente), `alias_empresas.py`,
+`cruzar_capacidad.py`.
 
-## 4. Las reglas que gobiernan este proyecto
+### B. Propuesta comercial Santa Isabel (`analisis/propuesta_2027/`)
 
-1. **Ninguna afirmación sin fuente.** Toda pieza y todo módulo del curso llevan sello
-   `MEDIDO` / `DEL_CLIENTE` / `SUPUESTO`. Los verificadores rechazan lo que no lo tenga.
-2. **Una cifra, un solo origen.** Los conteos se generan desde `data/*.json`; nunca se
-   escriben a mano dos veces.
-3. **Los verificadores se prueban por mutación.** Un verificador que solo pasa no vale:
-   se le mete el error a propósito y tiene que fallar.
-4. **Cuidado con los falsos verdes.** Varias veces el verificador comparaba el `.docx`
-   contra la fuente, y si la fuente venía mutada los dos coincidían. La solución fue
-   **anclar los conteos** (24 módulos, 16 piezas, 7 sets) y exigir que ninguna evidencia
-   esté vacía.
+| Concepto | UF |
+|---|---|
+| Implementación EDAG + PMU | 1.621,6 (margen 36,1 %) |
+| Mantenimiento año 1 | 266,1 (247,5 h) |
+| Tres alcances pendientes | 1.008,5 |
+| **Total primer año** | **2.896,2** |
+| Mantenimiento 5 años | 1.330,5 |
+
+Contraste interno: **implementación −28,6 %**, **mantenimiento −79,0 %** frente al paquete vigente.
+
+**El documento del cliente no menciona** la carta de adjudicación, ni el nombre del competidor,
+ni sus montos. Candado en `verificar.py` con 16 términos prohibidos, probado por mutación.
+
+### C. Carta DE 08985-26 incorporada al repo
+
+`analisis/scr/fuentes/cartas/DE08985-26_TSGF_adjudicacion_SEIS.pdf` (md5 verificado contra el
+original). Es la adjudicación interna de TSGF a SEISNRG con la propuesta 096-26 completa:
+alcance técnico, niveles de servicio y mantenimiento.
+
+`analisis/edag_postmortem/dato.json` ganó `naturaleza_del_documento` (es un *Awarding Request*
+de SAP, no el contrato) e `interlocutor_comercial` (Pablo Cortés González).
 
 ---
 
-## 5. Lo que quedó pendiente (en orden de retorno)
+## 3. Los datos medidos que importan (no re-descubrir)
 
-1. **Precios por pieza del catálogo LEGO.** Deliberadamente fuera del documento: define
-   alcance, no tarifa. El insumo está en `data/cotizacion.json` (885,4 HH, margen 40 %)
-   y en `costos_hardware.json`. Falta armar el precio por combinación de los 4
-   componentes (ingeniería, equipos, ensayos, soporte).
-2. **Contenido audiovisual de la academia.** Está el guion por módulo, no el video.
-3. **La norma leída de fuente.** Todo el sustento viene de cartas y del expediente, **no
-   del texto de la NTSyCS**. Si un cliente pide el artículo textual, hay que bajarlo.
-4. **Skills existentes que conviene cargar antes de seguir:**
-   - `calcular-perdida-sscc` — tiene el modelo de remuneración, la tabla de costo de
-     desgaste (RE CNE 443/2020) y los pitfalls de unidades US$/MW vs US$/MWh.
-   - `sscc` (evaluating-sscc-compliance) — requisitos AGC y SITR.
-5. **En Elaboró/Revisó/Aprobó** de los documentos va "—". Falta definir nombres.
+### La oferta de SEIS, leída completa
+
+```
+Implementación EDAG              1.920 UF   (unitario 1.980, con descuento)
+Implementación PMU 1 nodo          351 UF
+Licencias ELPROS                    76 UF   (opcional, por punto de conexión)
+Total s/IVA                      2.271 UF
+Mantenimiento A (2 visitas/año)    578 UF
+Mantenimiento B (24x7 + guardia)   692 UF
+Total anual                      1.270 UF · 5 años 6.350 UF
+Correctivo por evento              111 UF · prueba extra 144,5 UF
+Plazo                              140 días (la carta al CEN dice 120 → inconsistencia)
+Pago: 10/5/5/5/5/10/20/20/15/5
+```
+
+Exclusiones (punto 11): (b) estudios sistémicos EFP/ET/ECAP · (l) SCADA de parques y
+subestaciones vinculadas · (o) enlaces en S/E Antofagasta de Engie. **Ahí están los tres
+alcances que ofrece CONECTA.**
+
+### El número grande que quedó FUERA a propósito
+
+```
+Subastas          USD 671.162.122   (moneda confirmada por los encabezados del xlsm)
+SC               6.914.897.824      (moneda NO declarada en la fuente)
+CO               1.020.569.541      (moneda NO declarada en la fuente)
+```
+
+En el bloque SC solo **14 de 108 empresas reciben algo**; ENGIE se lleva el 31,2 %.
+**Decisión del usuario: no publicar SC/CO hasta confirmar la unidad en PLABACOM.**
+
+### Bombin: cobertura del listado SCL/K
+
+En `~/orca/projects/ValdiviaTech/bombin` (commits `68f2de3`, `56df1ad`):
+
+```
+subestaciones con barras en InfoTécnica : 1.107
+  aparecen en el listado                :   714
+  AUSENTES de verdad                    :   393
+      con barras ≥ 66 kV                :   216   ← el dato falta
+      solo < 66 kV                      :   177
+cobertura                               : 64,5 %
+```
+
+El ESCR **no se calcula** con ese listado: 303 de 927 barras (32,7 %) tienen K > SCL y 532
+(57,4 %) incumplirían el piso de 1,5 con una planta de 5 MW, sin tener nada conectado.
 
 ---
 
-## 6. Errores cometidos en esta sesión (para no repetirlos)
+## 4. Las reglas que gobiernan este proyecto (siguen vigentes)
 
-- **Trabajé con el universo SSCC equivocado** (2.356 de 349) durante varios turnos
-  porque usé el archivo recortado de 2025 en vez del completo.
-- **El clasificador inicial era excluyente**: "verificación" capturaba el 78 % y
-  escondía el dato. Cambiarlo a conteo no excluyente fue lo que reveló que control de
-  tensión es el tema Nº1.
-- **Reescribí el ruteo del SVG siete veces** antes de aceptar que el problema era la
-  geometría de las cajas, no el algoritmo. Si los enlaces cruzan cajas, primero
-  reordenar las cajas para que las conexiones sean rectas.
-- **La figura a 16 cm de ancho es ilegible**: 14 cajas con texto técnico necesitan
-  página apaisada aparte.
-- **`soffice` deja hojas mudas** cuando se mezcla una sección apaisada en medio del
-  flujo. Hay que cerrar la sección con un salto y aceptar que la figura ocupe la suya.
+1. **Ninguna afirmación sin fuente.** Sellos MEDIDO / DEL_CLIENTE / SUPUESTO.
+2. **Una cifra, un solo origen.** De los `dato.json` / `propuesta_tasas.json`, nunca a mano dos veces.
+3. **Los verificadores se prueban por mutación.** Los tres de esta sesión se probaron.
+4. **El documento del cliente no delata la fuente interna.** Candado con lista de términos.
+5. **Los análisis no comparten pipeline con la licitación.** Cada uno en su carpeta.
+6. **El precio no se fija por lo que cobra el competidor.** Costo propio ÷ (1 − margen de la línea).
+7. **Nunca comparar un prefijo en HTML escapado** (vigente del parada anterior): comparar el
+   texto completo con `html.escape` / `html.unescape` en ambos lados.
+
+---
+
+## 5. Errores cometidos en esta sesión (para no repetirlos)
+
+- **Propuse un SLA de 60 h/año para un servicio 24×7.** No cubría lo que se prometía. Ahora son
+  247,5 h (82 remoto + 56 terreno + 109,5 retainer) y hay un chequeo `sla_suficiente_para_24x7`
+  que impide volver atrás.
+- **Conté 585, después 397, después 393 subestaciones ausentes** en tres corridas por cambiar la
+  normalización a mano. Se fijó en un solo script (`medir_cobertura_scl.py`).
+- **`EMOAC` salía "sin equipo" teniendo 66 unidades**: en InfoTécnica figura como `SAGESA`. Y
+  `GR Power` matcheaba con las 50 empresas `GR Alerce`, `GR Boldo`…
+- **El `.pyc` de macOS vive en `~/Library/Caches/com.apple.python/`**, no en `__pycache__`.
+  Restaurar con `cp` conserva el mtime viejo y Python sigue corriendo el código mutado: perseguí
+  un bug inexistente. Borrar ese caché antes de verificar.
+- **Dije que las páginas 4-22 de la carta estaban vacías.** Sí tenían texto: mi filtro cortaba en
+  200 caracteres. Casi me pierdo la propuesta completa de SEIS.
+- **Dos veces mi propio script de verificación tenía el bug, no el documento** (comparaba con
+  mayúsculas contra HTML en minúscula, y se me escapó "seis" de la lista de prohibidos).
+
+---
+
+## 6. Pendiente para mañana (en orden de retorno)
+
+1. **Supuestos del SLA con Operaciones.** Los eventos por severidad (4×P1, 10×P2, 20×P3 al año) y
+   el retainer compartido entre 12 sitios son SUPUESTO propio, no medición. Si son otros, el
+   precio se mueve. **Es lo único que falta para que la propuesta salga.**
+2. **Decidir el envío** de la propuesta a Pablo Cortés (TSGF). Está lista y sin rastros internos.
+3. **Confirmar la unidad de SC y CO** en PLABACOM (`Descargas > PLABACOM > 2026 > 09_Septiembre >
+   SSCC > Definitivo > v_1`). Con eso el mercado se multiplica por 10.
+4. **Commitear.** Separar en commits atómicos: (a) mapa SSCC del escritorio ·
+   (b) `analisis/propuesta_2027/` + Makefile · (c) carta DE 08985-26 + campos del post-mortem.
+5. **Las 15 empresas sin mapear** del padrón (USD 8,5 M): SGA, OPDENERGY, NEOELECTRA, Innergex,
+   Tamakaya, EVOL, PV_Salvador, KDM, SCOH, Ener Services, SPVP4, Enerquinta, Lebu, Ucuquer Dos,
+   Linxergy. Con la razón social se resuelven en un minuto.
+6. **Del parada anterior, sigue abierto:** visión sobre los ~189 planos ambiguos de Bombin, los
+   159 "no substat" del listado CEN, el BOM de la oferta EDAG de CONECTA, el texto del art. 3-8
+   de la NTSyCS, IEEE 2800-2022 §C 2.2, y los entregables de la academia (precios LEGO,
+   audiovisual, nombres de Elaboró/Revisó/Aprobó).
 
 ---
 
@@ -139,17 +183,27 @@ Atraso / reprogramación           98   de 53 empresas
 
 ```bash
 cd ~/orca/projects/Satec/santa_isabel
-git log --oneline -3          # confirmar que estás en 5f73621 o posterior
-make verify                   # 11 verificadores, debe dar exit 0
-make abrir                    # ver los entregables
+git status --short                    # todo sin commitear
+make verify                           # 620 OK, exit 0 esperado
+make dossiers                         # regenera los 3 HTML de analisis/
+ls analisis/propuesta_2027/           # calcular.py · generar.py · verificar.py · 2 json · el html
+
+# la propuesta
+open -a "Google Chrome" "$PWD/analisis/propuesta_2027/propuesta_santa_isabel.html"
+
+# el mapa (fuera del repo)
+open -a "Google Chrome" ~/Desktop/SSCC_Santa_Isabel/mercado_sscc_mapa.html
+
+# la oferta de SEIS, página de oferta económica
+~/.hermes/hermes-agent/venv/bin/python -c "
+import pymupdf,re
+d=pymupdf.open('analisis/scr/fuentes/cartas/DE08985-26_TSGF_adjudicacion_SEIS.pdf')
+print(re.sub(r'\n{2,}','\n',d[7].get_text()))"
+
+# Bombin
+cd ~/orca/projects/ValdiviaTech/bombin && python3 verificar_robustez.py
 ```
 
-Para leer las fuentes medidas sin redescubrirlas:
-
-```bash
-python3 -c "import json;d=json.load(open('data/sscc_conceptos.json'));print(d['universo_sscc'],d['empresas'])"
-```
-
-**Pregunta abierta para el próximo turno:** ¿el catálogo LEGO lleva precio por pieza
-o se mantiene como documento de alcance y el precio va en propuesta aparte? Esa
-decisión define si el siguiente trabajo es un motor de precios o un dossier comercial.
+**Pregunta abierta para el próximo turno:** ¿los supuestos del SLA (4 P1 / 10 P2 / 20 P3 al año,
+guardia compartida entre 12 sitios) reflejan lo que Operaciones realmente atiende? Es lo único
+entre la propuesta y su envío.
