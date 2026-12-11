@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roadmap de cursos para SATEC</title>
+<style>
+  :root {
+    --fondo:#0f1216; --panel:#171c23; --panel2:#1d242d; --linea:#2a333f;
+    --texto:#e8eef5; --tenue:#8b9aab; --acento:#4aa8e0; --verde:#38c98a;
+    --ambar:#e8b44a; --rojo:#e0655a; --violeta:#8b7ce8;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--fondo); color:var(--texto); line-height:1.6; font-size:15px;
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; }
+  header { padding:40px 40px 28px; border-bottom:1px solid var(--linea);
+    background:linear-gradient(160deg,#171c23,#0f1216); }
+  header h1 { margin:0 0 8px; font-size:30px; font-weight:600; letter-spacing:-.5px; }
+  header .st { color:var(--tenue); font-size:15px; max-width:860px; }
+  header .ver { margin-top:12px; font-size:12px; color:var(--tenue); letter-spacing:.4px; }
+  .aviso { margin-top:16px; padding:10px 14px; border-radius:8px; font-size:12.5px;
+    background:rgba(232,180,74,.09); border-left:3px solid var(--ambar); color:#d9c48d; max-width:940px; }
+  main { max-width:1200px; margin:0 auto; padding:8px 40px 80px; }
+  .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:26px 0 8px; }
+  .kpi { background:var(--panel); border:1px solid var(--linea); border-radius:10px; padding:14px 16px; }
+  .kl { font-size:11px; text-transform:uppercase; letter-spacing:.7px; color:var(--tenue); }
+  .kv { font-size:26px; font-weight:600; margin:4px 0 2px; }
+  .kp { font-size:11.5px; color:var(--tenue); }
+  .bloque { margin-top:44px; }
+  .cab { display:flex; align-items:baseline; gap:12px; margin-bottom:16px;
+    border-bottom:1px solid var(--linea); padding-bottom:10px; }
+  .num { font-size:12px; font-weight:700; color:var(--acento); letter-spacing:1px; min-width:26px; }
+  .cab h2 { margin:0; font-size:18px; font-weight:600; letter-spacing:-.2px; }
+  p { margin:0 0 12px; max-width:940px; }
+  .lead { font-size:15.5px; color:#cfdbe8; }
+  h3 { font-size:13px; text-transform:uppercase; letter-spacing:.7px;
+    color:var(--acento); margin:20px 0 10px; font-weight:600; }
+  .tesis { background:var(--panel2); border-left:3px solid var(--acento); border-radius:0 10px 10px 0;
+    padding:16px 20px; font-size:16px; line-height:1.55; margin-bottom:14px; }
+  ul.bullets { margin:8px 0; padding-left:20px; max-width:960px; }
+  ul.bullets li { margin-bottom:7px; }
+  .tw { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th { text-align:left; padding:9px 11px; font-size:11px; text-transform:uppercase;
+    letter-spacing:.5px; color:var(--tenue); border-bottom:1px solid var(--linea); font-weight:600; }
+  td { padding:12px 11px; border-bottom:1px solid rgba(42,51,63,.6); vertical-align:top; }
+  .chip { display:inline-block; font-family:'SF Mono',Menlo,monospace; font-size:11px;
+    color:var(--acento); background:rgba(74,168,224,.12); padding:1px 6px; border-radius:4px; margin:1px 3px 1px 0; }
+  .verif { font-size:11.5px; color:var(--tenue); }
+  .panel { background:var(--panel); border:1px solid var(--linea); border-radius:10px; padding:16px 18px; margin-top:14px; }
+  .reglas { margin-top:16px; }
+  .reglas h3, .noia h3, .noacepta h3, .adv h3 { margin-top:0; }
+  .cursos { display:grid; gap:14px; }
+  .curso { background:var(--panel); border:1px solid var(--linea); border-radius:10px; overflow:hidden; }
+  .ch { display:flex; align-items:center; gap:10px; padding:13px 18px; background:var(--panel2); flex-wrap:wrap; }
+  .cid { font-family:'SF Mono',Menlo,monospace; font-size:11.5px; color:var(--acento);
+    background:rgba(74,168,224,.14); padding:2px 7px; border-radius:4px; }
+  .cnom { font-weight:600; font-size:14.5px; flex:1; min-width:200px; }
+  .cmeta { font-size:11.5px; color:var(--tenue); }
+  .cb { padding:14px 18px 8px; }
+  .row { display:grid; grid-template-columns:150px 1fr; gap:12px; margin-bottom:10px; }
+  .rl { font-size:11px; text-transform:uppercase; letter-spacing:.5px; color:var(--tenue); padding-top:3px; }
+  .rv { font-size:13.5px; }
+  .rv.eq { color:var(--verde); }
+  .ley { background:rgba(139,124,232,.08); border-left:3px solid var(--violeta);
+    border-radius:0 8px 8px 0; padding:11px 14px; margin:12px 0 14px; }
+  .lh { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px; }
+  .lnorm { font-weight:600; font-size:13px; color:#b9aeee; }
+  .lart { font-family:'SF Mono',Menlo,monospace; font-size:11px; color:var(--violeta);
+    background:rgba(139,124,232,.16); padding:1px 6px; border-radius:4px; }
+  .lniv { font-size:10.5px; color:var(--tenue); margin-left:auto; }
+  .lgancho { font-size:13px; color:#d5dceb; }
+  .dos { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .fila { display:flex; justify-content:space-between; gap:14px; padding:7px 0;
+    border-bottom:1px solid rgba(42,51,63,.5); font-size:13px; }
+  .fila span:first-child { color:var(--tenue); font-size:12px; text-transform:uppercase; letter-spacing:.4px; }
+  .small { font-size:12.5px; color:#c4d0dc; text-align:right; }
+  .acum { margin-top:14px; border-left:3px solid var(--verde); font-size:14.5px; }
+  .noia { border-left:3px solid var(--ambar); }
+  .noia h3 { color:var(--ambar); }
+  .pide { border-left:3px solid var(--acento); }
+  .da { border-left:3px solid var(--verde); }
+  .noacepta { border-left:3px solid var(--rojo); }
+  .noacepta h3 { color:var(--rojo); }
+  .adv { border-left:3px solid var(--rojo); }
+  .adv li { color:#e8c4bf; }
+  .numal { font-family:'SF Mono',Menlo,monospace; color:var(--verde); }
+  .est { font-size:11.5px; color:var(--ambar); }
+  .caso { background:rgba(56,201,138,.07); border-left:3px solid var(--verde);
+    border-radius:0 8px 8px 0; padding:11px 14px; margin:12px 0 14px; }
+  .ch2 { font-weight:600; font-size:12.5px; color:var(--verde); text-transform:uppercase;
+    letter-spacing:.6px; margin-bottom:6px; }
+  .cq { font-size:13.5px; margin-bottom:6px; }
+  .can { font-size:12px; color:var(--tenue); margin-bottom:6px; }
+  .cw { font-size:12.5px; color:#c8d6e2; font-style:italic; }
+  footer { border-top:1px solid var(--linea); padding:22px 40px 50px; color:var(--tenue); font-size:12px; }
+  @media (max-width:880px) { .kpis,.dos { grid-template-columns:1fr; } .row { grid-template-columns:1fr; gap:3px; } main { padding:8px 20px 60px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Roadmap de cursos para SATEC</h1>
+  <div class="st">Qué se enseña, con qué equipo SATEC, a quién, y qué pasa después de cada curso</div>
+  <div class="ver">Versión para conversación con SATEC · diciembre 2026</div>
+  <div class="aviso">Los cursos son del laboratorio de la USACH. C-SES SpA representa a SATEC en Chile. Este documento muestra el mercado que la donación de equipos abre: cohortes, alumnos y aplicaciones, no ingresos del laboratorio.</div>
+</header>
+<main>
+  
+      <div class="kpis">
+        <div class="kpi"><div class="kl">Cursos</div><div class="kv">8</div><div class="kp">en el catálogo del año 1</div></div>
+        <div class="kpi"><div class="kl">Equipos SATEC</div><div class="kv">9</div><div class="kp">cada uno con al menos un curso</div></div>
+        <div class="kpi"><div class="kl">Leyes y normas</div><div class="kv">7</div><div class="kp">una por curso, como mínimo</div></div>
+        <div class="kpi"><div class="kl">Alumnos a 3 años</div><div class="kv">400–480</div><div class="kp">estimado de dimensionamiento</div></div>
+      </div>
+  <section class="bloque"><div class="cab"><span class="num">01</span><h2>La tesis</h2></div>
+      <div class="tesis">No le pedimos equipos a SATEC: le mostramos cuántos ingenieros van a tocar sus equipos en tres años, en qué empresas trabajan y qué van a pedir cuando vuelvan a su planta.</div>
+      <p>Un fabricante que dona instrumentación quiere ver, en una página, cuánta gente califica y dónde. Por eso el roadmap se cuenta en cohortes y alumnos, y cada curso va atado a un equipo concreto: si un curso no puede dictarse sin un SATEC en la sala, el curso justifica el equipo.</p>
+      <div class="panel reglas">
+        <h3>Reglas con las que se armó este roadmap</h3>
+        <ul class="bullets"><li>Cada curso tiene que poder dictarse SOLO con equipos SATEC. Si necesita otro instrumento, no entra aquí.</li><li>Cada curso declara qué equipo habilita, y ningún equipo aparece sin al menos un curso que lo use.</li><li>Cada curso termina en algo que el alumno se lleva: un informe, un expediente o una configuración verificada en equipo.</li><li>El alumno sale sabiendo hacer algo que en su empresa no se puede hacer sin el instrumento. Esa es la condición para que vuelva a pedirlo.</li></ul>
+      </div></section>
+  <section class="bloque"><div class="cab"><span class="num">02</span><h2>Equipos y el curso que los justifica</h2></div>
+      <p class="lead">Cada curso existe porque hay un equipo que lo hace posible, y cada equipo entra porque hay un curso que lo necesita. Si un equipo no tiene curso, no entra; si un curso necesita otro instrumento, no está en este roadmap.</p>
+      <div class="tw"><table class="equipos"><thead><tr><th>Equipo SATEC</th><th>Para qué sirve</th><th>Cursos que lo usan</th><th>Banco</th></tr></thead><tbody><tr><td><strong>PM180</strong></td><td>PQ clase A, PMU, registrador de fallas y control de bahía en un solo equipo</td><td><span class="chip">C1</span> <span class="chip">C3</span> <span class="chip">C6</span></td><td>B1, B3, B5</td></tr><tr><td><strong>PM335 PRO / EM235 PRO</strong></td><td>Medición AC + DC, 820 V directo, 1.500 V con VRM, Hall hasta 4.000 A</td><td><span class="chip">C2</span></td><td>B2</td></tr><tr><td><strong>VRM</strong></td><td>Módulo de relación de tensión DC sobre 820 V</td><td><span class="chip">C2</span></td><td>B2</td></tr><tr><td><strong>PMU PRO</strong></td><td>Sincrofasores P/M-Class C37.118.1, 200/240 fps, PTP e IRIG-B</td><td><span class="chip">C3</span></td><td>B3</td></tr><tr><td><strong>RGM180 G3 / ETC One Plus</strong></td><td>HMI táctil y gateway de transporte para la práctica de integración</td><td><span class="chip">C4</span></td><td>B4</td></tr><tr><td><strong>BFM-DFR / DFR del PM180</strong></td><td>Registro de fallas 40×In sobre secundario de TC de protección, COMTRADE</td><td><span class="chip">C5</span></td><td>B5</td></tr><tr><td><strong>BFM-II / BFM136</strong></td><td>Submedición multicircuito: 18×3f / 54×1f, facturación multi-arrendatario</td><td><span class="chip">C7</span></td><td>B1</td></tr><tr><td><strong>PM130 PLUS / EM132</strong></td><td>Medición compacta DIN, protocolo del ente en el equipo, DC por shunt</td><td><span class="chip">C4</span> <span class="chip">C8</span></td><td>B4</td></tr><tr><td><strong>PM180 + PMU PRO (frecuencia y ROCOF)</strong></td><td>Frecuencia y ROCOF por isla: verificar la respuesta del coordinado ante variaciones de frecuencia</td><td><span class="chip">C6</span></td><td>B1, B3, B5</td></tr></tbody></table></div></section>
+  <section class="bloque"><div class="cab"><span class="num">03</span><h2>Los cursos</h2></div><div class="cursos">
+      <article class="curso">
+        <div class="ch"><span class="cid">C1</span><span class="cnom">Calidad de energía y causa raíz</span>
+          <span class="cmeta">36 h · 9 sesiones · 2×/año · 12–15 por cohorte</span></div>
+        <div class="cb">
+          <div class="row"><span class="rl">Qué enseña</span><span class="rv">Medir lo que se le reclama a una instalación: armónicos, flicker, desbalance, huecos y transitorios con instrumento clase A. Distinguir calidad de energía de facturación. Redactar un informe con causa raíz y plan de mitigación.</span></div>
+          <div class="row"><span class="rl">Equipo SATEC</span><span class="rv eq">PM180 (clase A Ed.3, 1024 muestras/ciclo)</span></div>
+          <div class="row"><span class="rl">Por qué ese y no otro</span><span class="rv">La clase A es lo que exige cualquier cliente industrial para que el informe sirva. Un medidor de clase B mide, pero el informe no se sostiene.</span></div>
+          <div class="ley">
+            <div class="lh"><span class="lnorm">Ley 21.305 de Eficiencia Energética</span>
+              <span class="lart">Artículo 2</span>
+              <span class="lniv">texto verificado en el corpus</span></div>
+            <div class="lgancho">Los grandes consumidores deben reportar anualmente al Ministerio de Energía sus consumos por uso y su intensidad energética. Reportar por uso exige medir por uso: no hay reporte sin instrumento.</div>
+          </div>
+          <div class="row"><span class="rl">Quién lo compra</span><span class="rv">EPCs, mineras, industria, hospitales, distribuidoras</span></div>
+          
+        </div>
+      </article>
+      <article class="curso">
+        <div class="ch"><span class="cid">C2</span><span class="cnom">Medición DC en parques solares y BESS</span>
+          <span class="cmeta">24 h · 6 sesiones · 2×/año · 12 por cohorte</span></div>
+        <div class="cb">
+          <div class="row"><span class="rl">Qué enseña</span><span class="rv">Los tres caminos de entrada DC y por qué dan lecturas distintas; cómo se diagnostica un desfase entre PAS, gateway y DAS; por qué un cociente constante entre fuentes significa escala y no ruido.</span></div>
+          <div class="row"><span class="rl">Equipo SATEC</span><span class="rv eq">PM335 PRO / EM235 PRO + VRM + sensor Hall</span></div>
+          <div class="row"><span class="rl">Por qué ese y no otro</span><span class="rv">Es el único equipo de la línea que mide AC y DC con tres caminos de entrada y escala distinta. El error que se investiga en terreno se reproduce a voluntad en la sala.</span></div>
+          <div class="ley">
+            <div class="lh"><span class="lnorm">Ley 21.721 y DS 32 (almacenamiento y despacho)</span>
+              
+              <span class="lniv">marco verificado; el detalle del DS 32 no está en el corpus</span></div>
+            <div class="lgancho">Con almacenamiento entrando al despacho, la medición de lo que carga y descarga un BESS deja de ser un dato interno y pasa a ser un dato con consecuencia comercial.</div>
+          </div>
+          <div class="row"><span class="rl">Quién lo compra</span><span class="rv">EPCs de FV, dueños de PMGD, operadores de BESS</span></div>
+          
+        </div>
+      </article>
+      <article class="curso">
+        <div class="ch"><span class="cid">C3</span><span class="cnom">PMU, sincrofasores y el Coordinador</span>
+          <span class="cmeta">24 h · 6 sesiones · 1×/año · 10–12 por cohorte</span></div>
+        <div class="cb">
+          <div class="row"><span class="rl">Qué enseña</span><span class="rv">Qué es un fasor medido y qué no; TVE, tasa de reporte y C37.118.2; PTP frente a IRIG-B; qué exige el Coordinador cuando instala una PMU y por qué el EDAG la necesita.</span></div>
+          <div class="row"><span class="rl">Equipo SATEC</span><span class="rv eq">PMU PRO (200/240 fps, TVE&lt;0.05%) y PM180 en modo PMU</span></div>
+          <div class="row"><span class="rl">Por qué ese y no otro</span><span class="rv">La diferencia entre una PMU y un medidor que reporta fasores se entiende operando las dos cosas, no leyendo el datasheet.</span></div>
+          <div class="ley">
+            <div class="lh"><span class="lnorm">NTSSCC y normativa del Coordinador (EDAG, SSCC)</span>
+              <span class="lart">Art. 2-4 y 2-28</span>
+              <span class="lniv">texto verificado en el corpus</span></div>
+            <div class="lgancho">El Coordinador instruye la instalación de PMU y exige medición; el laboratorio enseña con el instrumento que responde a esa exigencia.</div>
+          </div>
+          <div class="row"><span class="rl">Quién lo compra</span><span class="rv">Generadoras, transmisoras, coordinados con EDAG instruido</span></div>
+          
+        </div>
+      </article>
+      <article class="curso">
+        <div class="ch"><span class="cid">C4</span><span class="cnom">Protocolos, SCADA e IEC 61850</span>
+          <span class="cmeta">36 h · 9 sesiones · 1×/año · 12–15 por cohorte</span></div>
+        <div class="cb">
+          <div class="row"><span class="rl">Qué enseña</span><span class="rv">Modelo de datos IEC 61850, GOOSE, mapeo de registros Modbus, DNP3 e IEC 60870-5-104 publicados desde el medidor; por qué el protocolo va en el equipo y no en el gateway; ciberseguridad de la integración.</span></div>
+          <div class="row"><span class="rl">Equipo SATEC</span><span class="rv eq">PM180 (IEC 61850 + GOOSE + PLC IEC 61131), RGM180 G3, ETC One Plus, PM130 PLUS / EM132</span></div>
+          <div class="row"><span class="rl">Por qué ese y no otro</span><span class="rv">La línea PRO y la 13x publican el protocolo del ente desde el equipo. Sin eso la práctica obliga a comprar una RTU que el alumno no va a encontrar en su planta.</span></div>
+          <div class="ley">
+            <div class="lh"><span class="lnorm">Ley 21.663 de Ciberseguridad</span>
+              <span class="lart">Artículo 4 y siguientes</span>
+              <span class="lniv">existencia y ámbito verificados; el detalle de deberes no está en el corpus</span></div>
+            <div class="lgancho">Los operadores de servicios esenciales tienen obligaciones de ciberseguridad. Un SCADA con acceso remoto mal gobernado es el primer hallazgo de cualquier auditoría.</div>
+          </div>
+          <div class="row"><span class="rl">Quién lo compra</span><span class="rv">Transmisoras, integradores, utilities, operadores de SCADA</span></div>
+          
+        </div>
+      </article>
+      <article class="curso">
+        <div class="ch"><span class="cid">C5</span><span class="cnom">Protecciones, COMTRADE y análisis de eventos</span>
+          <span class="cmeta">24 h · 6 sesiones · 1×/año · 12 por cohorte</span></div>
+        <div class="cb">
+          <div class="row"><span class="rl">Qué enseña</span><span class="rv">Generar un registro de falla, leerlo, nombrarlo según la exigencia del Coordinador y sacar conclusiones. Ajuste de relés con inyección secundaria y verificación de funciones ROCOF.</span></div>
+          <div class="row"><span class="rl">Equipo SATEC</span><span class="rv eq">BFM-DFR (40×In) y el DFR del PM180</span></div>
+          <div class="row"><span class="rl">Por qué ese y no otro</span><span class="rv">Producir el registro en vivo es distinto a explicarlo. El alumno se lleva su propio COMTRADE, no uno de ejemplo.</span></div>
+          <div class="ley">
+            <div class="lh"><span class="lnorm">NTSSCC y exigencias del Coordinador sobre registro de eventos</span>
+              
+              <span class="lniv">marco verificado</span></div>
+            <div class="lgancho">El registro de falla es obligación del coordinado y es una de las exclusiones típicas de los proveedores: el registro queda sin dueño.</div>
+          </div>
+          <div class="row"><span class="rl">Quién lo compra</span><span class="rv">Minería, industria, distribuidoras, coordinados con SLRP</span></div>
+          
+        </div>
+      </article>
+      <article class="curso">
+        <div class="ch"><span class="cid">C6</span><span class="cnom">Servicios complementarios y cumplimiento: el curso del coordinado</span>
+          <span class="cmeta">48 h · 12 sesiones · 2×/año · 15–18 por cohorte</span></div>
+        <div class="cb">
+          <div class="row"><span class="rl">Qué enseña</span><span class="rv">Qué le pide el Coordinador a un coordinado que presta o va a prestar servicios complementarios, y cómo se demuestra con medición. Cubre las cuatro categorías (CRF, CPF, CSF y CTF), el ensayo que verifica cada una, el instrumento que se necesita para poder demostrarlo, y el armado del expediente completo. Se dicta sobre un caso real anonimizado de instrucción y verificación.</span></div>
+          <div class="row"><span class="rl">Equipo SATEC</span><span class="rv eq">PM180 (registro y PQ clase A), PMU PRO (frecuencia y ROCOF), BFM-DFR (registro de eventos)</span></div>
+          <div class="row"><span class="rl">Por qué ese y no otro</span><span class="rv">La verificación de CPF exige medir variaciones rápidas y pequeñas de frecuencia y convalidar el error de estado permanente: eso no lo hace un medidor de facturación. Y el 2-36 reconoce como inversión eficiente justamente los equipos de medición que permiten verificar la disponibilidad del servicio.</span></div>
+          <div class="ley">
+            <div class="lh"><span class="lnorm">NTSSCC y Anexo Técnico de Verificación de Instalaciones para la Prestación de SSCC</span>
+              <span class="lart">NTSSCC arts. 2-4, 2-27, 2-28, 2-36, 2-47; AT arts. 19, 22 y 24</span>
+              <span class="lniv">texto verificado en el corpus: 2-4, 2-27, 2-28, 2-36, 2-47 y el articulado del Anexo Técnico de Verificación</span></div>
+            <div class="lgancho">Al coordinado se le instruye el servicio, se le exige el ensayo que lo verifica y se le reconoce por tarifa el valor adjudicado. El curso se dicta desde ese lado: qué me van a pedir, con qué se mide y cómo se demuestra antes de que llegue la carta.</div>
+          </div>
+          <div class="row"><span class="rl">Quién lo compra</span><span class="rv">Coordinados: generadoras, BESS, instalaciones que prestan o van a prestar SSCC, y el personal que responde las cartas del Coordinador</span></div>
+          <div class="caso"><div class="ch2">Caso real anonimizado</div><div class="cq">Un caso real de instrucción y verificación de SSCC, anonimizado: la instrucción, lo que se pidió demostrar, lo que la instalación tenía para medirlo y lo que le faltaba.</div><div class="can">Anonimización verificable: sin razón social, sin nombre de instalación, sin RUT, sin número de carta y sin fecha exacta. Los datos de medición van normalizados. Se usa con autorización del cliente y no sale del laboratorio en versión identificable.</div><div class="cw">Es lo que separa este curso de un resumen de la norma: el alumno ve la carta, el requerimiento y la brecha de instrumentación, en ese orden.</div></div>
+        </div>
+      </article>
+      <article class="curso">
+        <div class="ch"><span class="cid">C7</span><span class="cnom">Submedición y gestión energética en edificios e industria</span>
+          <span class="cmeta">24 h · 6 sesiones · 2×/año · 12–15 por cohorte</span></div>
+        <div class="cb">
+          <div class="row"><span class="rl">Qué enseña</span><span class="rv">Diseñar y verificar una instalación de submedición por uso: qué se mide, dónde se instala, cómo se factura a varios arrendatarios y cómo se reporta al Ministerio.</span></div>
+          <div class="row"><span class="rl">Equipo SATEC</span><span class="rv eq">BFM-II (18×3f / 54×1f) y BFM136</span></div>
+          <div class="row"><span class="rl">Por qué ese y no otro</span><span class="rv">La submedición multicircuito es exactamente lo que la norma de eficiencia obliga a instalar, y el BFM lo hace con un equipo donde otros necesitan dieciocho.</span></div>
+          <div class="ley">
+            <div class="lh"><span class="lnorm">Ley 21.305 (reporte por uso) y RIC N°14 (supervisión de energía eléctrica)</span>
+              <span class="lart">RIC N°14, punto 5.2.1</span>
+              <span class="lniv">texto verificado en el corpus</span></div>
+            <div class="lgancho">La RIC N°14 exige instalar dispositivos de medición en edificios nuevos para supervisar por separado siete usos: energía total, HVAC y agua caliente sanitaria, iluminación interior, iluminación exterior, circuitos de enchufes, sistema sanitario y ascensores. Eso es un diseño de submedición, no un medidor.</div>
+          </div>
+          <div class="row"><span class="rl">Quién lo compra</span><span class="rv">Inmobiliarias, retail, administradores de edificios, industria, ESCOs</span></div>
+          
+        </div>
+      </article>
+      <article class="curso">
+        <div class="ch"><span class="cid">C8</span><span class="cnom">Instrumentación compacta y monitoreo de continuidad</span>
+          <span class="cmeta">16 h · 4 sesiones · 2×/año · 15 por cohorte</span></div>
+        <div class="cb">
+          <div class="row"><span class="rl">Qué enseña</span><span class="rv">Medición compacta DIN para tableros y salas eléctricas; verificación de respaldo y de calidad en puntos donde no cabe un analizador de laboratorio; transmisión del dato al sistema del cliente.</span></div>
+          <div class="row"><span class="rl">Equipo SATEC</span><span class="rv eq">PM130 PLUS (DC por shunt), EM132, EM133</span></div>
+          <div class="row"><span class="rl">Por qué ese y no otro</span><span class="rv">Es la línea que entra donde el PM180 no cabe: tableros, salas pequeñas, puntos secundarios de un edificio o de una planta.</span></div>
+          <div class="ley">
+            <div class="lh"><span class="lnorm">Ley 21.305 y RIC N°14</span>
+              
+              <span class="lniv">marco verificado</span></div>
+            <div class="lgancho">El reporte por uso y la supervisión de energía requieren puntos de medida donde no hay espacio para un equipo de laboratorio.</div>
+          </div>
+          <div class="row"><span class="rl">Quién lo compra</span><span class="rv">Instaladores eléctricos, integradores, administradores de edificios</span></div>
+          
+        </div>
+      </article></div></section>
+  <section class="bloque"><div class="cab"><span class="num">04</span><h2>Cobertura normativa</h2></div>
+      <p class="lead">Cada curso se ancla en una norma o ley concreta. Así el roadmap no vende cursos de instrumento: vende cumplimiento con instrumento.</p>
+      <div class="tw"><table class="leyes"><thead><tr><th>Ley o norma</th><th>Qué exige</th><th>Cursos</th><th>Cómo se verificó</th></tr></thead><tbody><tr><td><strong>Ley 21.305 · Eficiencia Energética</strong></td><td>Los grandes consumidores deben tener gestor energético o sistema de gestión de energía con medición y verificación, y reportar anualmente consumos por uso e intensidad energética sobre 50 tera-calorías.</td><td><span class="chip">C1</span> <span class="chip">C7</span> <span class="chip">C8</span></td><td><span class="verif">Texto verificado en el corpus: 'consumo energetico total para uso final igual o superior a 50 tera-calorias deberan reportar anualmente' y 'gestor energetico no necesariamente exclusivo, control operacional, medicion y verificacion'.</span></td></tr><tr><td><strong>RIC N°14 · Eficiencia energética para edificios</strong></td><td>Instalar dispositivos de medición en edificios nuevos para supervisar por separado energía total, HVAC y ACS, iluminación interior, iluminación exterior, circuitos de enchufes, sistema sanitario y ascensores.</td><td><span class="chip">C7</span> <span class="chip">C8</span></td><td><span class="verif">Texto verificado en el corpus, punto 5.2.1 completo con sus siete literales.</span></td></tr><tr><td><strong>Ley 21.663 · Ciberseguridad</strong></td><td>Obligaciones de ciberseguridad para instituciones que prestan servicios esenciales y para operadores de importancia vital.</td><td><span class="chip">C4</span></td><td><span class="verif">Ámbito y artículo 4 verificados en el corpus. El detalle de los deberes no está en el corpus: no citarlo de memoria.</span></td></tr><tr><td><strong>NTSSCC · Servicios Complementarios</strong></td><td>Materialización por licitación cuando hay competencia (2-4); instrucción directa y remuneración por tarifa de Nueva Infraestructura (2-28); reconocimiento al valor adjudicado (2-47).</td><td><span class="chip">C3</span> <span class="chip">C5</span> <span class="chip">C6</span></td><td><span class="verif">Citas textuales verificadas en el corpus en 3, 10 y 3 chunks respectivamente.</span></td></tr><tr><td><strong>Ley 21.721 y DS 32 · Almacenamiento y despacho</strong></td><td>El almacenamiento entra al despacho centralizado y a las redes de distribución; su medición pasa a tener consecuencia comercial.</td><td><span class="chip">C2</span></td><td><span class="verif">Marco verificado en cartas CEN y en el análisis previo. El texto del DS 32 no está en el corpus: no citar artículos.</span></td></tr><tr><td><strong>Ley 20.936 · Transmisión</strong></td><td>Planificación del sistema con proyecciones de oferta y demanda y holguras; es el marco donde viven los estudios y la medición del sistema.</td><td><span class="chip">C6</span></td><td><span class="verif">Verificada en el corpus en su parte de planificación.</span></td></tr><tr><td><strong>NTSSCC · Servicios Complementarios y verificación de la prestación</strong></td><td>El servicio se materializa por licitación cuando hay competencia (2-4) o por instrucción directa con remuneración por tarifa (2-28); el valor reconocido es el adjudicado (2-47); y el titular debe realizar ensayos y mediciones que verifiquen la prestación (AT arts. 19, 22 y 24), reconociéndose como inversión eficiente los equipos de medición que permiten verificar la disponibilidad (2-36).</td><td><span class="chip">C6</span></td><td><span class="verif">Texto verificado en el corpus: NTSSCC art. 2-36 (equipos de medición como costo de inversión eficiente) y Anexo Técnico de Verificación de Instalaciones, arts. 19, 22 y 24 (verificación de la prestación de CF, CRF y CPF).</span></td></tr></tbody></table></div>
+      <div class="panel noia">
+        <h3>Lo que no se usa como gancho</h3>
+        <ul class="bullets"><li>Ley 21.719 de protección de datos: el dato de consumo puede ser personal en submedición residencial o multiarrendatario, pero usarlo como gancho de curso excede lo que el laboratorio puede enseñar sin un abogado. Mencionarla solo si aparece un cliente concreto con ese problema.</li><li>DS 248 sobre relaves: el chunk del corpus que se llama así contiene texto de otro tratado, no la norma. No citarlo hasta verificar la fuente primaria.</li><li>Ley 21.435 de aguas y DS 132 de seguridad minera: fuera del alcance de la instrumentación SATEC. No forzarlas.</li></ul>
+      </div></section>
+  <section class="bloque"><div class="cab"><span class="num">05</span><h2>El roadmap</h2></div>
+      <p class="lead">Tres años, con el año 1 mes a mes. Las cohortes y alumnos son ESTIMADO de dimensionamiento, no compromiso. Se recalibran después de dictar la primera cohorte de cada curso.</p>
+      <h3>Año 1 · mes a mes</h3>
+      <div class="tw"><table class="anio1"><thead><tr><th>Mes</th><th>Hito</th><th>Alumnos</th><th>Equipo en uso</th><th>Estado</th></tr></thead><tbody><tr><td><strong>M1–M2</strong></td><td>Curso C1 dictado en modo piloto (1 cohorte reducida) y C7 armado en paralelo</td><td><span class="numal">10</span></td><td>PM180, BFM-II</td><td><span class="est">Piloto</span></td></tr><tr><td><strong>M3–M4</strong></td><td>C2 dictado; maqueta de medición DC usada como material de clase</td><td><span class="numal">12</span></td><td>PM335/EM235 + VRM</td><td><span class="est">Dictado</span></td></tr><tr><td><strong>M5–M6</strong></td><td>C8 dictado; C1 abre su primera cohorte completa; primera venta in-company de C1</td><td><span class="numal">30</span></td><td>PM130/EM132, PM180</td><td><span class="est">Dictado + in-company</span></td></tr><tr><td><strong>M7–M8</strong></td><td>C4 dictado; C7 abre cohorte; C2 abre su primera venta cerrada a EPC</td><td><span class="numal">38</span></td><td>PM180, RGM180, BFM-II</td><td><span class="est">Dictado + in-company</span></td></tr><tr><td><strong>M9–M10</strong></td><td>C3 y C5 dictados; C6 fusionado (SSCC + cumplimiento) dictado con el caso real anonimizado; cierre del ciclo</td><td><span class="numal">40</span></td><td>PMU PRO, PM180, BFM-DFR</td><td><span class="est">Dictado</span></td></tr><tr><td><strong>M11–M12</strong></td><td>C6 dictado como curso integrador; cierre de año con 8 cursos en catálogo, 7 dictados al menos una vez</td><td><span class="numal">45</span></td><td>Todos</td><td><span class="est">Consolidado</span></td></tr></tbody></table></div>
+      <div class="dos">
+        <div class="panel">
+          <h3>Año 2</h3>
+          <div class="fila"><span>Catálogo</span><b>8 cursos</b></div>
+          <div class="fila"><span>Dictados</span><b>8 cursos</b></div>
+          <div class="fila"><span>Cohortes</span><b>C1 ×2, C2 ×2, C6 ×2, C7 ×2, C8 ×2, C3 ×1, C4 ×1, C5 ×1 = 13 cohortes</b></div>
+          <div class="fila"><span>Alumnos</span><b>entre 145 y 170 en el año</b></div>
+          <div class="fila"><span>Nuevo</span><span class="small">Segunda cohorte de C3 y C5; primera versión in-company de C4 y C6</span></div>
+        </div>
+        <div class="panel">
+          <h3>Año 3</h3>
+          <div class="fila"><span>Catálogo</span><b>9 cursos</b></div>
+          <div class="fila"><span>Dictados</span><b>10 cursos</b></div>
+          <div class="fila"><span>Cohortes</span><b>14 a 16 cohortes</b></div>
+          <div class="fila"><span>Alumnos</span><b>entre 170 y 200 en el año</b></div>
+          <div class="fila"><span>Nuevo</span><span class="small">Se agrega un curso del catálogo extendido; C6 abre su tercera y cuarta cohorte</span></div>
+        </div>
+      </div>
+      <div class="panel acum">Entre 400 y 480 ingenieros formados en instrumentación SATEC, cada uno con un entregable medido en mano.</div></section>
+  <section class="bloque"><div class="cab"><span class="num">06</span><h2>Catálogo extendido</h2></div>
+      <p class="lead">Cursos que no entran en el año 1 porque requieren un equipo que hoy no está en la donación o porque dependen de una norma que hay que verificar primero.</p>
+      <div class="tw"><table class="extendido"><thead><tr><th>Curso</th><th>Por qué todavía no</th></tr></thead><tbody><tr><td><strong>Auditoría energética según Ley 21.305</strong></td><td>Requiere un equipo de análisis durante semanas por sitio, no una sesión de laboratorio. Mejor como servicio que como curso.</td></tr><tr><td><strong>Comunicaciones y telemetría para transmisión</strong></td><td>Necesita un banco de integración con IEC 60870-5-104 contra un centro de control real. Depende de un socio o de un cliente piloto.</td></tr><tr><td><strong>Medición en instalaciones de cliente y facturación responsable</strong></td><td>Toca datos personales (Ley 21.719). Antes de dictarlo hay que resolver el tratamiento de esos datos, y eso es materia de abogado, no de laboratorio.</td></tr><tr><td><strong>Almacenamiento: ensayos y verificación</strong></td><td>El banco HIL es de 20 kW y no cubre BESS de escala. Requiere socio o ampliación, y el roadmap no debe prometerlo con el equipo actual.</td></tr><tr><td><strong>Protecciones con inyección primaria</strong></td><td>El laboratorio no tiene inyección primaria. La práctica de C5 es de registro y ajuste, no de ensayo de alta potencia.</td></tr></tbody></table></div></section>
+  <section class="bloque"><div class="cab"><span class="num">07</span><h2>Lo que se pide y lo que se da</h2></div>
+      <p class="lead">La propuesta a SATEC es una donación con contraprestación declarada, no un pedido.</p>
+      <div class="dos">
+        <div class="panel pide">
+          <h3>Lo que se pide</h3>
+          <ul class="bullets"><li>Donación de los equipos de los cinco bancos, con sus accesorios (VRM, sensores Hall, RGM180, gateways).</li><li>PAS sin costo para las estaciones de configuración del laboratorio.</li><li>Un contacto técnico de SATEC para resolver dudas de configuración durante el primer año.</li></ul>
+        </div>
+        <div class="panel da">
+          <h3>Lo que se da</h3>
+          <ul class="bullets"><li>Visibilidad de marca en el laboratorio, en el material de cada curso y en los informes que produzcan los alumnos.</li><li>Casos de referencia documentados: cada cohorte produce datos reales de ensayo que se pueden publicar como caso.</li><li>La formación de los ingenieros de las empresas donde se compran medidores: el roadmap completo.</li><li>C-SES como representante comercial en Chile, con la cartera que sale de esas cohortes.</li></ul>
+        </div>
+      </div>
+      <div class="panel noacepta">
+        <h3>Lo que no se pide ni se acepta en la primera ronda</h3>
+        <ul class="bullets"><li>Exclusividad: C-SES no debe amarrarse a un solo fabricante antes de tener cartera propia.</li><li>Compromiso de volumen anual: convierte la donación en deuda y presiona el precio de los primeros servicios.</li><li>Que la donación sea a C-SES y no a la USACH: la universidad es la que da el respaldo institucional y el beneficio tributario de la donación.</li></ul>
+      </div></section>
+  <section class="bloque"><div class="cab"><span class="num">08</span><h2>Advertencias</h2></div>
+      <div class="panel adv">
+        <ul class="bullets"><li>Los cursos son de la USACH. C-SES no puede facturar formación con marca universitaria sin convenio con la VRIIC: ese convenio es condición previa, no un trámite posterior.</li><li>La donación a una universidad sin fines de lucro tiene tratamiento tributario propio. No afirmar que 'no paga impuestos' sin que el jurídico de la USACH lo confirme por escrito.</li><li>Ningún curso de este roadmap entrega una acreditación con validez regulatoria. Las prácticas son de formación y verificación, no de ensayo acreditado ISO 17025.</li><li>El banco HIL de 20 kW no cubre equipos de potencia media ni de MW. Ningún curso debe prometer ensayos de esa escala.</li><li>Las cifras de alumnos y cohortes son estimaciones de dimensionamiento. Presentarlas como compromiso es el error que rompe la relación con el donante en el año 2.</li></ul>
+      </div></section>
+</main>
+<footer>
+  Documento generado desde <code>dato_roadmap.json</code>. Cada afirmación normativa indica cómo se verificó:
+  texto verificado en el corpus, marco verificado sin texto, o no verificado. Los cursos son del laboratorio de la USACH;
+  C-SES SpA representa a SATEC. Las cohortes y alumnos son estimaciones de dimensionamiento, no compromisos.
+</footer>
+</body>
+</html>

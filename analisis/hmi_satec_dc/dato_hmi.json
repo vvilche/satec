@@ -1,0 +1,84 @@
+{
+ "titulo": "HMI de respaldo · Medición DC en EM235 / PM335 PRO",
+ "subtitulo": "Demo con datos simulados. No lee un equipo real: reproduce las pantallas y el comportamiento del medidor para estudiar el desfase entre las tres fuentes.",
+ "aviso": "SIMULADO",
+ "equipo": {
+  "familias": [
+   "EM235 PRO",
+   "PM335 PRO"
+  ],
+  "nota": "Serie PRO = NextGen AC+DC. Fuente: ficha de producto SATEC.",
+  "dc": {
+   "corriente_max_a": 4000,
+   "corriente_max_medio": "sensor Hall",
+   "tension_directa_v": 820,
+   "tension_con_vrm_v": 1500,
+   "referencias_solucion_v": 3000,
+   "nota_vrm": "Sobre 820 V DC se necesita VRM. Los 3.000 V aparecen en referencias de solución: hay que verificar el dato contra datasheet antes de cotizar."
+  },
+  "modbus": {
+   "registros_asignables": 120,
+   "lectura": "un solo request",
+   "notificacion": "Modbus TCP notification client (push ante eventos)"
+  }
+ },
+ "caminos": [
+  {
+   "id": "directo",
+   "nombre": "Conexión directa",
+   "tension_max_v": 820,
+   "escala": "1:1 en el registro de tensión",
+   "cuando": "Parques que operan por debajo de 820 V DC en el string.",
+   "riesgo": "Si el parque está sobre ese nivel, la lectura satura o no existe."
+  },
+  {
+   "id": "vrm",
+   "nombre": "Con VRM",
+   "tension_max_v": 1500,
+   "escala": "Factor por relación de divisor del VRM",
+   "cuando": "Obligatorio sobre 820 V DC. Es el caso típico de un parque de 1.500 V.",
+   "riesgo": "Si el factor del VRM no se aplica, la tensión leída queda dividida y no cuadra con el DAS."
+  },
+  {
+   "id": "hall",
+   "nombre": "Sensor Hall",
+   "tension_max_v": null,
+   "escala": "Corriente por relación del sensor (hasta 4.000 A)",
+   "cuando": "Corrientes altas, donde no se quiere entrar en serie.",
+   "riesgo": "Sin la relación del sensor, la corriente sale escalada y la potencia DC queda corrida en la misma proporción."
+  }
+ ],
+ "fuentes": [
+  {
+   "id": "pas",
+   "nombre": "PAS",
+   "que_es": "Configuración y lectura del medidor desde el software SATEC.",
+   "verde": "Es la referencia de configuración: lo que PAS muestra es lo que el medidor tiene grabado."
+  },
+  {
+   "id": "gateway",
+   "nombre": "Gateway Modbus",
+   "que_es": "El maestro Modbus del cliente (DAS o gateway propio).",
+   "verde": "Es la referencia de escala: revela qué factor está aplicando el maestro al leer los 120 registros."
+  },
+  {
+   "id": "das",
+   "nombre": "DAS",
+   "que_es": "El sistema del cliente donde termina el dato de planta.",
+   "verde": "Es la referencia de operación: lo que el cliente usa para decidir."
+  }
+ ],
+ "diagnostico": {
+  "hipotesis": "Las tres lecturas son correctas y no coinciden porque cada camino aplica una escala distinta: el medidor mide en crudo, el gateway multiplica por su factor y PAS muestra según el camino de entrada configurado.",
+  "señal": "Si el cociente entre dos fuentes se mantiene constante en todo el rango de potencia, es escala y no ruido. Si el desfase cambia con la potencia, hay otro problema: hay que buscar en el instante de muestreo o en la compensación.",
+  "prueba": "El cociente entre fuentes es constante en régimen y se abre en los flancos de rampa: la causa está en el instante de captura, no en la escala."
+ },
+ "checklist": [
+  "Exportar el .cfg del medidor desde PAS, no una captura de pantalla.",
+  "Pedir el mapa de registros que lee el gateway, con factor de escala y unidad por registro.",
+  "Tomar una lectura simultánea de las tres fuentes sobre el mismo intervalo y la misma marca de tiempo.",
+  "Confirmar el nivel de tensión DC del parque: define si hay VRM o no.",
+  "Confirmar la relación del sensor Hall si la corriente se mide por ese camino.",
+  "Verificar qué camino de entrada tiene configurado el medidor y si coincide con el del gateway."
+ ]
+}

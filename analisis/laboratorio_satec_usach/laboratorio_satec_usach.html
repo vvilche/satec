@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratorio SATEC en el laboratorio USACH</title>
+<style>
+  :root {
+    --fondo:#0f1216; --panel:#171c23; --panel2:#1d242d; --linea:#2a333f;
+    --texto:#e8eef5; --tenue:#8b9aab; --acento:#4aa8e0; --verde:#38c98a;
+    --ambar:#e8b44a; --rojo:#e0655a; --violeta:#8b7ce8;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--fondo); color:var(--texto); line-height:1.6; font-size:15px;
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; }
+  header { padding:40px 40px 30px; border-bottom:1px solid var(--linea);
+    background:linear-gradient(160deg,#171c23,#0f1216); }
+  header h1 { margin:0 0 8px; font-size:30px; font-weight:600; letter-spacing:-.5px; }
+  header .st { color:var(--tenue); font-size:15px; max-width:820px; }
+  header .ver { margin-top:14px; font-size:12px; color:var(--tenue); letter-spacing:.4px; }
+  .aviso { margin-top:16px; padding:10px 14px; border-radius:8px; font-size:12.5px;
+    background:rgba(232,180,74,.09); border-left:3px solid var(--ambar); color:#d9c48d; max-width:900px; }
+  main { max-width:1200px; margin:0 auto; padding:8px 40px 80px; }
+  .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:26px 0 8px; }
+  .kpi { background:var(--panel); border:1px solid var(--linea); border-radius:10px; padding:14px 16px; }
+  .kl { font-size:11px; text-transform:uppercase; letter-spacing:.7px; color:var(--tenue); }
+  .kv { font-size:26px; font-weight:600; margin:4px 0 2px; }
+  .kp { font-size:11.5px; color:var(--tenue); }
+  .bloque { margin-top:44px; }
+  .cab { display:flex; align-items:baseline; gap:12px; margin-bottom:16px;
+    border-bottom:1px solid var(--linea); padding-bottom:10px; }
+  .num { font-size:12px; font-weight:700; color:var(--acento); letter-spacing:1px; min-width:26px; }
+  .cab h2 { margin:0; font-size:18px; font-weight:600; letter-spacing:-.2px; }
+  p { margin:0 0 12px; max-width:920px; }
+  .lead { font-size:15.5px; color:#cfdbe8; }
+  h3 { font-size:13.5px; text-transform:uppercase; letter-spacing:.7px;
+    color:var(--acento); margin:22px 0 10px; font-weight:600; }
+  .tesis { background:var(--panel2); border-left:3px solid var(--acento); border-radius:0 10px 10px 0;
+    padding:16px 20px; font-size:16px; line-height:1.55; margin-bottom:8px; }
+  .fuente { font-size:11.5px; color:var(--tenue); margin:10px 0 0; padding:8px 12px;
+    background:rgba(139,154,171,.07); border-radius:6px; }
+  ul.bullets { margin:8px 0; padding-left:20px; max-width:900px; }
+  ul.bullets li { margin-bottom:6px; }
+  ul.bullets.chico li { font-size:13.5px; color:#c4d0dc; }
+  .tw { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th { text-align:left; padding:9px 11px; font-size:11px; text-transform:uppercase;
+    letter-spacing:.5px; color:var(--tenue); border-bottom:1px solid var(--linea); font-weight:600; }
+  td { padding:12px 11px; border-bottom:1px solid rgba(42,51,63,.6); vertical-align:top; }
+  .bid { font-family:'SF Mono',Menlo,monospace; font-size:11.5px; color:var(--acento);
+    background:rgba(74,168,224,.12); padding:2px 7px; border-radius:4px; }
+  ul.mini { margin:0; padding-left:16px; font-size:12.5px; color:#c4d0dc; }
+  .dos { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:18px; }
+  .panel { background:var(--panel); border:1px solid var(--linea); border-radius:10px; padding:16px 18px; }
+  .brechas { margin-top:14px; }
+  .brechas li { color:var(--verde); }
+  .aps { display:grid; gap:12px; }
+  .ap { background:var(--panel); border:1px solid var(--linea); border-radius:10px; overflow:hidden; }
+  .aph { padding:13px 18px; background:var(--panel2); font-weight:600; font-size:14.5px;
+    display:flex; align-items:center; gap:10px; }
+  .apn { font-family:'SF Mono',Menlo,monospace; font-size:11.5px; color:var(--acento);
+    background:rgba(74,168,224,.14); padding:2px 7px; border-radius:4px; }
+  .apb { padding:14px 18px 6px; }
+  .row { display:grid; grid-template-columns:130px 1fr; gap:12px; margin-bottom:10px; }
+  .rl { font-size:11px; text-transform:uppercase; letter-spacing:.5px; color:var(--tenue); padding-top:3px; }
+  .rv { font-size:13.5px; }
+  .prods { display:grid; gap:14px; margin-top:16px; }
+  .prod { background:var(--panel); border:1px solid var(--linea); border-radius:10px; overflow:hidden; }
+  .ph { display:flex; align-items:center; gap:10px; padding:14px 18px; background:var(--panel2); }
+  .pid { font-family:'SF Mono',Menlo,monospace; font-size:11.5px; color:var(--acento);
+    background:rgba(74,168,224,.14); padding:2px 7px; border-radius:4px; }
+  .pnom { font-weight:600; font-size:14.5px; flex:1; }
+  .ptag { font-size:10px; letter-spacing:.6px; text-transform:uppercase; padding:3px 8px;
+    border-radius:20px; background:rgba(139,124,232,.16); color:var(--violeta); }
+  .pmeta { padding:10px 18px 0; font-size:12.5px; color:#c4d0dc; }
+  .pbody { padding:12px 18px 8px; }
+  .precio { color:var(--verde); font-size:14px; }
+  .base { font-size:12px; color:var(--tenue); }
+  .riesgo { color:var(--ambar); }
+  .ancla { margin-top:16px; }
+  .implicancia { margin-top:12px; font-size:14px; color:#cfdbe8; }
+  .porquee { margin-top:14px; border-left:3px solid var(--verde); font-size:14px; }
+  .nopromete { margin-top:12px; border-left:3px solid var(--rojo); }
+  .nopromete h3 { color:var(--rojo); margin-top:0; }
+  ul.preguntas { list-style:none; padding:0; }
+  ul.preguntas li { padding:12px 16px; background:var(--panel); border:1px solid var(--linea);
+    border-radius:8px; margin-bottom:9px; font-size:14px; }
+  ul.preguntas li:before { content:"?"; color:var(--ambar); font-weight:700; margin-right:10px; }
+  footer { border-top:1px solid var(--linea); padding:22px 40px 50px; color:var(--tenue); font-size:12px; }
+  @media (max-width:880px) { .kpis,.dos { grid-template-columns:1fr 1fr; } .row { grid-template-columns:1fr; gap:3px; } main { padding:8px 20px 60px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Laboratorio SATEC en el laboratorio USACH</h1>
+  <div class="st">Propuesta de laboratorio, aplicaciones docentes y oferta académica asociada</div>
+  <div class="ver">Borrador para revisión · diciembre 2026</div>
+  <div class="aviso">Las cifras marcadas ESTIMADO son supuestos de dimensionamiento, no cotizaciones. Las marcadas FUENTE salen de documentos verificados del Mac y se citan al pie de cada bloque.</div>
+</header>
+<main>
+  <div class="kpis"><div class="kpi"><div class="kl">Bancos</div><div class="kv">5</div><div class=kp>equipos que habilitan currículo</div></div><div class="kpi"><div class="kl">Aplicaciones</div><div class="kv">6</div><div class=kp>cada una con banco asignado</div></div><div class="kpi"><div class="kl">Productos académicos</div><div class="kv">4</div><div class=kp>cuatro públicos distintos</div></div><div class="kpi"><div class="kl">Perfiles</div><div class="kv">6</div><div class=kp>incluye el alumno objetivo</div></div></div>
+  <section class="bloque"><div class="cab"><span class="num">01</span><h2>De dónde viene esto</h2></div>
+      <p class="lead">El laboratorio tiene activos de ensayo de escala distribución (20 kW) y de demostración (1 a 2 kW), pero la instrumentación de medida es el eslabón débil: hay concentradores de datos y monitoreo de frecuencia, y el inventario declara que la capa SCADA 'requiere actualización a IEC 61850'. Un laboratorio que enseña calidad de energía, protecciones y cumplimiento no puede hacerlo sin analizadores de clase A y sin equipos con el protocolo del Coordinador dentro.</p>
+      <p>La línea de formación y certificación es la segunda oportunidad mejor puntuada en el análisis previo (score 93, tier A), con 45% de ingreso a tres años, alto fit y alta recurrencia. Y se declara explícitamente como oferta de arranque que no depende de terreno ni de cartera heredada: 'se vende a EPCs, utilities y profesionales; el aula y el laboratorio son de C-SES'.</p>
+      <div class="fuente"><b>Fuentes:</b> Brochure C-SES Capacidades Técnicas (6 líneas: estudios, HIL, BESS, modelación, PMGD, protecciones) · CSESLAB/informe/data/modelo.json — oportunidad O10 'Formación técnica, diplomados y certificación de competencias', score 93, tier A · CSESLAB/informe/contenido/03_inventario.md §2.2 — inventario de equipos y límites declarados · CSESLAB/transicion/contenido/03_cses.md §5.3 — la oferta de arranque incluye formación con aula y laboratorio propios</div></section>
+  <section class="bloque"><div class="cab"><span class="num">02</span><h2>La tesis</h2></div>
+      <div class="tesis">El laboratorio no necesita comprar un banco de ensayos nuevo: necesita instrumentar el que ya tiene. SATEC cubre la capa de medida, protocolo y registro que hoy falta, y con eso se habilitan cuatro aplicaciones docentes y una oferta académica que se vende sola porque cada curso produce datos de planta reales.</div>
+      <h3>Por qué SATEC y no otro</h3>
+      <ul class="bullets"><li>Multi-protocolo nativo en el equipo, no en un gateway: IEC 61850, DNP3, IEC 60870-5-101/104 y C37.118.2. Es lo que permite enseñar 'cómo le habla un medidor al Coordinador' sin comprar una RTU.</li><li>PAS es gratuito con los equipos, así que la estación de configuración no cuesta licencia por alumno.</li><li>La misma familia cubre PQ clase A, PMU, DC con Hall/VRM, revenue y submedición multicircuito: un solo fabricante para todo el laboratorio, no cinco.</li><li>El PRO Series mide AC y DC en el mismo equipo, y los ensayos del laboratorio son justamente de parques FV y BESS.</li></ul></section>
+  <section class="bloque"><div class="cab"><span class="num">03</span><h2>El laboratorio: cinco bancos, uno por currículo</h2></div>
+      <p class="lead">Cada equipo entra al laboratorio porque habilita una práctica concreta. No se compra catálogo: se compra currículo.</p>
+      <div class="tw"><table class="bancos"><thead><tr><th></th><th>Banco</th><th>Equipos</th><th>Qué habilita</th><th>Por qué entra al laboratorio</th><th>Qué reutiliza del actual</th></tr></thead><tbody><tr><td><span class="bid">B1</span></td><td><strong>Banco de calidad de energía y cumplimiento</strong></td><td><ul class="mini"><li>PM180 (PQ clase A + PMU + DFR en un equipo)</li><li>PM174 PRO (IEEE 1159) o PM175 PRO (EN50160) como variante</li></ul></td><td>Medición clase A Ed.3, armónicos, flicker, huecos y transitorios; captura de fallas con distancia a falla; informe con causa raíz.</td><td>Es el equipo que hace que el laboratorio pueda dictar calidad de energía con instrumento de clase A, que es lo que exige cualquier cliente industrial. También permite la aplicación A1 y A2.</td><td>El banco FV de 20 kW trifásico ya existente, como fuente de perturbaciones controladas.</td></tr><tr><td><span class="bid">B2</span></td><td><strong>Banco de medición DC para FV y BESS</strong></td><td><ul class="mini"><li>EM235 PRO o PM335 PRO (AC + DC)</li><li>VRM (módulo de relación de tensión DC)</li><li>Sensor Hall</li></ul></td><td>Medición DC hasta 4.000 A con Hall, 820 V directo y 1.500 V con VRM; tres caminos de entrada con escalamiento distinto; diagnóstico de desfase entre PAS, gateway y DAS.</td><td>Es la práctica que ningún otro laboratorio del país puede dictar con equipo en la mano. El error de escala que se investiga en terreno se puede reproducir a voluntad en la sala.</td><td>La fuente DC programable de 15 kW y el banco FV.</td></tr><tr><td><span class="bid">B3</span></td><td><strong>Banco de PMU y sincrofasores</strong></td><td><ul class="mini"><li>PMU PRO (P/M-Class C37.118.1, 200/240 fps)</li><li>PM180 en modo PMU</li><li>GPS Kronos como referencia de tiempo (ya existe en USACH)</li></ul></td><td>Concepto de fasor, TVE, tasa de reporte, C37.118.2, PTP e IRIG-B, y la diferencia entre una PMU y un medidor que reporta fasores.</td><td>El Coordinador exige PMU en los EDAG y el laboratorio ya compró un PDC y un GPS Kronos a través de CONECTA. Hoy falta el instrumento en el otro extremo del cable.</td><td>PDC y GPS Kronos ya adquiridos; simulador en tiempo real para generar perturbaciones.</td></tr><tr><td><span class="bid">B4</span></td><td><strong>Banco de protocolos, SCADA y subestación digital</strong></td><td><ul class="mini"><li>PM180 (IEC 61850 + GOOSE + PLC IEC 61131)</li><li>RGM180 G3 como HMI táctil (32 RS-485 / 36 ETH)</li><li>ETC One Plus como gateway de transporte</li></ul></td><td>Modelo de datos IEC 61850, GOOSE, mapeo de 120 registros Modbus, DNP3 e IEC 60870-5-104 publicados desde el medidor.</td><td>El inventario propio declara que el SCADA del laboratorio 'requiere actualización a IEC 61850'. Este banco es esa actualización, y de paso elimina la dependencia de una RTU para la práctica.</td><td>El SCADA de subestaciones existente.</td></tr><tr><td><span class="bid">B5</span></td><td><strong>Banco de protecciones y registro de fallas</strong></td><td><ul class="mini"><li>BFM-DFR (registrador de fallas 40×In sobre secundario de TC de protección)</li><li>PM180 DFR</li></ul></td><td>Extracción y análisis de COMTRADE, oscilografía, distancia a falla, ajuste de relés y prueba de funciones ROCOF.</td><td>El análisis de COMTRADE es obligación de los coordinados y hoy es una de las exclusiones típicas de los proveedores. Enseñarlo con equipo que lo produce en vivo es distinto a enseñarlo en un manual.</td><td>Los relés de protección que el laboratorio ya tiene; no requiere inyección primaria para la práctica de registro.</td></tr></tbody></table></div>
+      <div class="dos">
+        <div class="panel">
+          <h3>Dotación mínima para arrancar</h3>
+          <p>Si el presupuesto no permite los cinco bancos desde el día uno, el orden de entrada es B1, B2 y B4: habilitan las cuatro aplicaciones docentes con más demanda y reutilizan lo que el laboratorio ya tiene.</p>
+          <ul class="bullets"><li>PM180 ×2 (B1)</li><li>EM235 o PM335 PRO ×2 + VRM (B2)</li><li>PM180 ×1 adicional para IEC 61850 o RGM180 G3 (B4)</li></ul>
+        </div>
+        <div class="panel">
+          <h3>Lo que no se compra porque ya existe</h3>
+          <ul class="bullets chico"><li>Sala de ensayos con banco FV de 20 kW trifásico conectado a red</li><li>Fuente DC programable de 15 kW para emular paneles</li><li>Simulador en tiempo real de 20 kW para perturbaciones</li><li>Banco FV aislado y sistemas FV menores para las prácticas de baja escala</li><li>PDC y GPS Kronos para la práctica de PMU</li><li>Licencias de DIgSILENT, MATLAB/Simulink, ETAP y NEPLAN para la parte de modelación</li><li>PAS: gratuito con los equipos, Windows-only</li></ul>
+        </div>
+      </div>
+      <div class="panel brechas">
+        <h3>Brechas del laboratorio que esta propuesta cierra</h3>
+        <ul class="bullets"><li>Medida clase A: hoy no declarada en inventario</li><li>IEC 61850 nativo en la capa de medida: hoy declarado como 'requiere actualización'</li><li>Instrumento de PMU en el extremo del cable: hoy hay PDC y GPS, falta la PMU</li><li>Registro de fallas y COMTRADE propio: hoy no declarado</li><li>Medición DC de parque solar: hoy no declarada</li></ul>
+      </div></section>
+  <section class="bloque"><div class="cab"><span class="num">04</span><h2>Aplicaciones docentes</h2></div><div class="aps">
+        <article class="ap">
+          <div class="aph"><span class="apn">A1</span>Calidad de energía y causa raíz</div>
+          <div class="apb">
+            <div class="row"><span class="rl">Qué enseña</span><span class="rv">Medir lo que se le reclama a una instalación industrial: armónicos, flicker, desbalance, huecos, transitorios. Distinguir PQ de facturación. Redactar un informe con causa raíz y plan de mitigación.</span></div>
+            <div class="row"><span class="rl">Con qué banco</span><span class="rv">B1 (PM180 + banco FV como fuente de perturbaciones) y B5 (registro de eventos)</span></div>
+            <div class="row"><span class="rl">Quién lo compra</span><span class="rv">Mineras, data centers, industria, hospitales, distribuidoras</span></div>
+            <div class="row"><span class="rl">Mercado</span><span class="rv">La auditoría de calidad de energía es la oportunidad mejor puntuada del análisis previo (O3, score 94, tier A), con ticket de USD 3.000–12.000 por sitio y hasta USD 40.000 en data centers y minería. FUENTE: CSESLAB/informe/data/modelo.json</span></div>
+          </div>
+        </article>
+        <article class="ap">
+          <div class="aph"><span class="apn">A2</span>Medición DC en parques solares y BESS</div>
+          <div class="apb">
+            <div class="row"><span class="rl">Qué enseña</span><span class="rv">Los tres caminos de entrada DC y por qué dan lecturas distintas; cómo se diagnostica un desfase entre PAS, gateway y DAS; por qué el cociente constante entre fuentes significa escala y no ruido.</span></div>
+            <div class="row"><span class="rl">Con qué banco</span><span class="rv">B2 (EM235/PM335 PRO + VRM + Hall) sobre la fuente DC programable</span></div>
+            <div class="row"><span class="rl">Quién lo compra</span><span class="rv">EPCs, desarrolladores FV, dueños de PMGD, operadores de BESS</span></div>
+            <div class="row"><span class="rl">Mercado</span><span class="rv">Caso vivo en operación: una distribuidora chilena pidió asesoría exactamente por este problema en dos parques solares (diciembre 2026). El procedimiento y el discriminador están escritos en la skill SATEC de CONECTA.</span></div>
+          </div>
+        </article>
+        <article class="ap">
+          <div class="aph"><span class="apn">A3</span>PMU, sincrofasores y el Coordinador</div>
+          <div class="apb">
+            <div class="row"><span class="rl">Qué enseña</span><span class="rv">Qué es un fasor medido y qué no; TVE, tasa de reporte, C37.118.2; PTP frente a IRIG-B; qué exige el CEN cuando instala una PMU y por qué el EDAG la necesita.</span></div>
+            <div class="row"><span class="rl">Con qué banco</span><span class="rv">B3 (PMU PRO + PDC + GPS Kronos) y el simulador en tiempo real</span></div>
+            <div class="row"><span class="rl">Quién lo compra</span><span class="rv">Generadoras, transmisoras, coordinados con EDAG instruido</span></div>
+            <div class="row"><span class="rl">Mercado</span><span class="rv">El laboratorio ya tiene el PDC y el GPS Kronos adquiridos; la PMU es lo que falta para que la práctica sea completa. COMPRADO: ofertas de PDC (260106) y GPS Kronos (260718) a USACH vía CONECTA.</span></div>
+          </div>
+        </article>
+        <article class="ap">
+          <div class="aph"><span class="apn">A4</span>Protocolos, SCADA e IEC 61850</div>
+          <div class="apb">
+            <div class="row"><span class="rl">Qué enseña</span><span class="rv">Modelo de datos IEC 61850, GOOSE, mapeo de registros Modbus, DNP3 e IEC 60870-5-104 publicados desde el medidor; por qué el protocolo va en el equipo y no en el gateway; ciberseguridad de la integración.</span></div>
+            <div class="row"><span class="rl">Con qué banco</span><span class="rv">B4 (PM180 + RGM180 G3 + ETC One Plus) sobre el SCADA existente</span></div>
+            <div class="row"><span class="rl">Quién lo compra</span><span class="rv">Transmisoras, integradores, utilities, personal que opera SCADA de subestación</span></div>
+            <div class="row"><span class="rl">Mercado</span><span class="rv">La integración SCADA es la oportunidad O6 (score 82, tier B), con proyectos de USD 25.000–150.000 por subestación. FUENTE: modelo.json</span></div>
+          </div>
+        </article>
+        <article class="ap">
+          <div class="aph"><span class="apn">A5</span>Protecciones, COMTRADE y análisis de eventos</div>
+          <div class="apb">
+            <div class="row"><span class="rl">Qué enseña</span><span class="rv">Generar un registro de falla, leerlo, nombrarlo según la exigencia del Coordinador y sacar conclusiones. Ajuste de relés con inyección secundaria y verificación de funciones ROCOF.</span></div>
+            <div class="row"><span class="rl">Con qué banco</span><span class="rv">B5 (BFM-DFR y PM180 DFR) y los relés del laboratorio</span></div>
+            <div class="row"><span class="rl">Quién lo compra</span><span class="rv">Minería, industria, distribuidoras, coordinados con SLRP</span></div>
+            <div class="row"><span class="rl">Mercado</span><span class="rv">Los archivos COMTRADE son una de las exclusiones típicas de los proveedores: el coordinado queda con el registro sin dueño. Enseñar a producirlo y leerlo es una puerta de entrada comercial.</span></div>
+          </div>
+        </article>
+        <article class="ap">
+          <div class="aph"><span class="apn">A6</span>Cumplimiento regulatorio como práctica</div>
+          <div class="apb">
+            <div class="row"><span class="rl">Qué enseña</span><span class="rv">Lo que el Coordinador exige y cómo se demuestra: EDAG, SSCC, SITR, PMU/PDC. Cada alumno entrega un expediente armado con datos medidos en el laboratorio, no un ensayo teórico.</span></div>
+            <div class="row"><span class="rl">Con qué banco</span><span class="rv">B1 a B5 — es la aplicación integradora, usa todos los bancos</span></div>
+            <div class="row"><span class="rl">Quién lo compra</span><span class="rv">Generadoras, PMGD, coordinados notificados por el CEN</span></div>
+            <div class="row"><span class="rl">Mercado</span><span class="rv">El propio análisis previo lo marca como oferta de arranque: 'cumplimiento regulatorio como servicio (SITR, PMU/PDC, SSCC)'. FUENTE: 03_cses.md §5.3</span></div>
+          </div>
+        </article></div></section>
+  <section class="bloque"><div class="cab"><span class="num">05</span><h2>Oferta académica</h2></div>
+      <p class="lead">Cuatro productos con público, duración y precio distintos, pero una sola infraestructura. Cada curso deja un activo: el alumno se lleva su expediente, el laboratorio se queda con los datos, C-SES se queda con la relación.</p>
+      <div class="prods">
+        <article class="prod">
+          <div class="ph"><span class="pid">P1</span><span class="pnom">Laboratorio abierto de instrumentación eléctrica</span>
+            <span class="ptag estimado">ESTIMADO</span></div>
+          <div class="pmeta"><span><b>Formato</b> Sesión única de 4 horas, presencial en el laboratorio</span></div>
+          <div class="pbody">
+            <div class="row"><span class="rl">Público</span><span class="rv">Ingenieros junior, técnicos, estudiantes de último año, vendedores técnicos de distribuidores</span></div>
+            <div class="row"><span class="rl">Contenido</span><span class="rv">Conexión segura de un analizador, lectura de magnitudes, configuración de un equipo con PAS, qué significa cada dato. Una sola aplicación por sesión.</span></div>
+            <div class="row"><span class="rl">Precio</span><span class="rv"><strong class="precio">CLP 180.000–250.000 por persona por sesión</strong><br><span class="base">Sin fuente: se calibra contra el curso corto de 10,5 h de la competencia (CLP 450.000 lista), ajustando por duración y por ser introductorio.</span></span></div>
+            <div class="row"><span class="rl">Margen</span><span class="rv">Alto: la sala y el equipo ya existen; el costo variable es el instructor y los materiales.</span></div>
+            <div class="row"><span class="rl">Riesgo</span><span class="rv riesgo">Es el producto más fácil de copiar. Su defensa es el sello USACH y el equipo en la mano.</span></div>
+          </div>
+        </article>
+        <article class="prod">
+          <div class="ph"><span class="pid">P2</span><span class="pnom">Curso de especialización en medición, protocolos y cumplimiento</span>
+            <span class="ptag estimado">ESTIMADO</span></div>
+          <div class="pmeta"><span><b>Formato</b> 36 horas, 9 sesiones de 4 h, con evaluación práctica</span></div>
+          <div class="pbody">
+            <div class="row"><span class="rl">Público</span><span class="rv">Ingenieros eléctricos con 2–5 años de experiencia en operación, integración o consultoría</span></div>
+            <div class="row"><span class="rl">Contenido</span><span class="rv">Cubre A1, A2, A4 y A5 en profundidad. Cada alumno configura un equipo real, lo integra a SCADA y entrega un informe de calidad de energía con causa raíz.</span></div>
+            <div class="row"><span class="rl">Precio</span><span class="rv"><strong class="precio">CLP 1.100.000–1.400.000 por persona</strong><br><span class="base">Entre el curso corto de la competencia (CLP 450.000 por 10,5 h) y su diplomado (CLP 1.800.000 por 156 h), escalado por horas (FUENTE: CSESLAB/fuentes/data/registro.json, P08 y P09, nivel A).</span></span></div>
+            <div class="row"><span class="rl">Margen</span><span class="rv">Medio-alto. A 15 alumnos es el producto que sostiene el laboratorio por sí solo.</span></div>
+            <div class="row"><span class="rl">Riesgo</span><span class="rv riesgo">Requiere diseño instruccional serio y evaluación verificable; sin eso es un curso de fabricante.</span></div>
+          </div>
+        </article>
+        <article class="prod">
+          <div class="ph"><span class="pid">P3</span><span class="pnom">Diplomado en medición y cumplimiento para el sistema eléctrico</span>
+            <span class="ptag estimado">ESTIMADO</span></div>
+          <div class="pmeta"><span><b>Formato</b> 120–156 horas, formato modular, con proyecto final medido en el laboratorio</span></div>
+          <div class="pbody">
+            <div class="row"><span class="rl">Público</span><span class="rv">Ingenieros que necesitan acreditar competencia ante empleador o ante el Coordinador</span></div>
+            <div class="row"><span class="rl">Contenido</span><span class="rv">A1–A6 completo, más regulación, más el proyecto final: un expediente de cumplimiento armado por el alumno con sus propios datos de ensayo.</span></div>
+            <div class="row"><span class="rl">Precio</span><span class="rv"><strong class="precio">CLP 1.800.000–2.200.000 por persona</strong><br><span class="base">El diplomado de la competencia en producción, distribución y almacenamiento cuesta CLP 1.800.000 por 156 h (FUENTE: registro.json, P08, nivel A). Se propone igualarlo y diferenciarlo por laboratorio, no por precio.</span></span></div>
+            <div class="row"><span class="rl">Margen</span><span class="rv">El producto de mayor ticket y el que da marca. Su costo real es el tiempo de los investigadores.</span></div>
+            <div class="row"><span class="rl">Riesgo</span><span class="rv riesgo">Compromete horas académicas y compite con la carga de los cinco investigadores. Sin un coordinador académico dedicado, no se sostiene más de una cohorte al año.</span></div>
+          </div>
+        </article>
+        <article class="prod">
+          <div class="ph"><span class="pid">P4</span><span class="pnom">Curso cerrado in-company y certificación de competencias</span>
+            <span class="ptag estimado">ESTIMADO</span></div>
+          <div class="pmeta"><span><b>Formato</b> A medida, en aula del cliente o en el laboratorio; 16 a 40 horas</span></div>
+          <div class="pbody">
+            <div class="row"><span class="rl">Público</span><span class="rv">EPCs, utilities, mineras, distribuidoras, equipos de operación y mantenimiento</span></div>
+            <div class="row"><span class="rl">Contenido</span><span class="rv">Se elige de A1–A6 según el dolor del cliente: el integrador que no sabe IEC 61850, la minera que no sabe leer un COMTRADE, el EPC que no cuadra la medición DC.</span></div>
+            <div class="row"><span class="rl">Precio</span><span class="rv"><strong class="precio">USD 5.000–20.000 por cohorte</strong><br><span class="base">Rango del análisis previo para in-company (FUENTE: modelo.json, O10, modelo de ingreso).</span></span></div>
+            <div class="row"><span class="rl">Margen</span><span class="rv">Alto y con baja inversión: se reutiliza el material de P2 y P3.</span></div>
+            <div class="row"><span class="rl">Riesgo</span><span class="rv riesgo">El cliente manda en el calendario y en el alcance. Hay que tener plantillas de curso cerrado listas para no cotizar desde cero cada vez.</span></div>
+          </div>
+        </article></div>
+      <div class="panel ancla">
+        <h3>Ancla de precio de mercado</h3>
+        <p>La competencia directa en formación técnica con respaldo universitario ya tiene precio público en Chile.</p>
+        <div class="tw"><table class=""><thead><tr><th>Referencia</th><th>Precio verificado</th><th>Nivel</th></tr></thead><tbody><tr><td>Diplomado en Producción, Distribución y Almacenamiento de Energía Eléctrica (PUCV, 2026)</td><td><strong>CLP 1.800.000 por 156 h</strong></td><td>A — precio público</td></tr><tr><td>Curso corto de almacenamiento de 10,5 h</td><td><strong>CLP 450.000 lista; CLP 360.000 con descuento</strong></td><td>A — precio público</td></tr></tbody></table></div>
+        <p class="implicancia">La oferta académica del laboratorio no puede inventar precio: tiene que posicionarse contra estos dos anclas. La ventaja no es el precio, es que el alumno trabaja con equipo de clase A y sale con un expediente medido.</p>
+        <div class="fuente"><b>Fuente:</b> CSESLAB/fuentes/data/registro.json, precios P08 y P09, nivel A</div>
+      </div></section>
+  <section class="bloque"><div class="cab"><span class="num">06</span><h2>Perfiles asociados</h2></div><div class="tw"><table class="perfiles"><thead><tr><th>Rol</th><th>Dedicación</th><th>Perfil</th><th>Por qué hace falta</th></tr></thead><tbody><tr><td><strong>Coordinador académico del laboratorio</strong></td><td>1 jornada completa</td><td>Ingeniero eléctrico con experiencia docente y en operación de laboratorios; responsable de malla, evaluación, acreditación interna y relación con la VRIIC.</td><td>Sin este rol, la oferta académica no se sostiene: los investigadores dictan, no coordinan. Es la primera contratación.</td></tr><tr><td><strong>Instructor técnico senior SATEC</strong></td><td>0,5 jornada + sesiones</td><td>Ingeniero eléctrico con dominio de PAS, protocolos (IEC 61850, DNP3, 104, C37.118.2) y medición de calidad de energía. No requiere ser experto en SATEC de fábrica: la certificación se obtiene con el distribuidor.</td><td>Es el perfil que hoy no existe en el laboratorio: sabe operar el equipo y sabe enseñarlo. Puede formarse internamente si hay alguien con base en protocolos.</td></tr><tr><td><strong>Ingeniero de laboratorio (ensayos y datos)</strong></td><td>1 jornada completa</td><td>Ingeniero o técnico eléctrico que monta los bancos, conecta, cuida la seguridad de la sala y extrae los datos de cada sesión para que el alumno los use. También genera el material de casos.</td><td>Cada curso produce datos; alguien tiene que convertirlos en material reutilizable o cada cohorte empieza de cero.</td></tr><tr><td><strong>Diseñador instruccional</strong></td><td>Por proyecto, 40–60 h por curso nuevo</td><td>Profesional de educación de adultos con experiencia en competencias técnicas; arma objetivos, actividades y rúbricas, y verifica que la evaluación mida lo que el curso promete.</td><td>La diferencia entre un curso de fabricante y un producto académico es la evaluación. Sin rúbricas, no hay certificación que valga.</td></tr><tr><td><strong>Comercial de formación</strong></td><td>0,5 jornada</td><td>Perfil comercial B2B con cartera en utilities, EPCs y minería; vende cursos cerrados y diplomados a empresas, no a personas.</td><td>El análisis previo es explícito: el riesgo de O10 es que 'canibaliza horas académicas y requiere gestión comercial constante'. El margen depende de la matrícula y la matrícula no llega sola.</td></tr><tr><td><strong>Alumno objetivo — perfil de entrada</strong></td><td>No aplica</td><td>Tres perfiles distintos que no se pueden mezclar en la misma sala: (1) el ingeniero junior que necesita instrumento, (2) el operador experimentado que necesita protocolo, (3) el jefe de proyecto que necesita cumplimiento y no medición.</td><td>Es el error de diseño más común en formación técnica: un solo curso para los tres. P1, P2 y P3 existen justamente porque los públicos no son intercambiables.</td></tr></tbody></table></div></section>
+  <section class="bloque"><div class="cab"><span class="num">07</span><h2>Modelo de negocio</h2></div>
+      <div class="tw"><table class="ingresos"><thead><tr><th>Fuente de ingreso</th><th>Qué es</th><th>Riesgo</th></tr></thead><tbody><tr><td>Académica abierta</td><td>P1, P2 y P3 con matrícula individual</td><td>Estacional y sensible a la matrícula</td></tr><tr><td>In-company y certificación</td><td>P4 vendido a empresas</td><td>Depende de la red comercial</td></tr><tr><td>Servicios que nacen del laboratorio</td><td>Auditorías de calidad de energía (A1) y campañas de ensayo (A2–A5) con el mismo equipo</td><td>Compite por horas con la docencia</td></tr></tbody></table></div>
+      <div class="panel porquee">El laboratorio no se paga solo con cursos. El análisis previo da a la auditoría de calidad de energía un ticket de USD 3.000–12.000 por sitio: un solo trabajo en terreno paga el semestre de un curso. La docencia da marca y canal; el servicio da caja.</div>
+      <div class="panel nopromete">
+        <h3>Lo que esta propuesta no promete</h3>
+        <ul class="bullets"><li>Acreditación ISO 17025: el análisis previo la puntúa tier C (score 69) con 18–36 meses y alta inversión. Esta propuesta no la incluye y no debería insinuarla.</li><li>Certificación de producto: mismo motivo.</li><li>Ensayos de inversores de potencia media o MW: el banco HIL es de 20 kW y sigue siendo de 20 kW después de esta propuesta.</li></ul>
+      </div></section>
+  <section class="bloque"><div class="cab"><span class="num">08</span><h2>Riesgos</h2></div><div class="tw"><table class="riesgos"><thead><tr><th>Riesgo</th><th>Cómo se detecta</th><th>Mitigación</th></tr></thead><tbody><tr><td>Se compra el equipo y no se arma la malla</td><td>El equipo llega antes que el diseño instruccional</td><td>No comprar el segundo lote hasta que P1 y P2 tengan su primera cohorte dictada y evaluada</td></tr><tr><td>El curso se convierte en demo de fabricante</td><td>La evaluación es un cuestionario de especificaciones</td><td>Cada producto exige una entrega medible: informe de causa raíz, expediente de cumplimiento o configuración verificada en equipo</td></tr><tr><td>Canibaliza horas académicas</td><td>Los investigadores dictan más horas que las que el laboratorio factura</td><td>Coordinador académico dedicado; los investigadores aportan contenido, no logística</td></tr><tr><td>Se promete más de lo que se puede acreditar</td><td>Un cliente pide un ensayo con validez regulatoria</td><td>Declarar por escrito que los ensayos del laboratorio son de formación y verificación, no de acreditación ISO 17025</td></tr><tr><td>El precio se inventa</td><td>Se cotiza sin mirar las anclas de mercado</td><td>Partir de CLP 1.800.000 / 156 h (diplomado PUCV) y CLP 450.000 / 10,5 h (curso corto), ya verificados</td></tr></tbody></table></div></section>
+  <section class="bloque"><div class="cab"><span class="num">09</span><h2>Secuencia de entrada</h2></div><div class="tw"><table class="secuencia"><thead><tr><th>Fase</th><th>Duración</th><th>Entregable</th><th>Quién</th></tr></thead><tbody><tr><td><strong>0 · Definir</strong></td><td>4 semanas</td><td>Malla de P1 a P4 con objetivos y evaluación; lista definitiva de equipos justificada contra esa malla</td><td>Coordinador académico + dirección</td></tr><tr><td><strong>1 · Comprar el mínimo</strong></td><td>8–10 semanas (lead time de importación)</td><td>B1, B2 y B4 instalados y operando; PAS funcionando en al menos un PC del laboratorio</td><td>CONECTA como suministrador e instalador</td></tr><tr><td><strong>2 · Dictar la primera cohorte</strong></td><td>6 semanas</td><td>P1 y P2 dictados, evaluados y con encuesta de alumnos; ajustes de malla</td><td>Instructor senior + ingeniero de laboratorio</td></tr><tr><td><strong>3 · Abrir la venta cerrada</strong></td><td>Continuo desde el mes 5</td><td>Dos P4 vendidos a EPC o utility; primer informe de auditoría facturado con el mismo equipo</td><td>Comercial de formación</td></tr><tr><td><strong>4 · Completar el laboratorio</strong></td><td>Mes 7 en adelante</td><td>B3 y B5; primera cohorte de P3</td><td>Dirección</td></tr></tbody></table></div></section>
+  <section class="bloque"><div class="cab"><span class="num">10</span><h2>Preguntas abiertas</h2></div>
+      <p class="lead">Son las decisiones que no se pueden tomar en este documento porque no dependen de criterio técnico: dependen de cómo se estructure el convenio.</p>
+      <ul class="preguntas"><li>¿El laboratorio es de la USACH o de C-SES? El modelo de convenio (laboratorio, PI, marca) está en la ruta de los 90 días y define quién es dueño de los equipos y de los ingresos.</li><li>¿La formación se factura por la universidad o por C-SES? Cambia el IVA, el margen y quién emite la certificación.</li><li>¿Quién compra los equipos: la universidad con presupuesto, C-SES con caja propia, o un tercero que arrienda al laboratorio?</li><li>¿Existe restricción de uso comercial de la marca USACH en cursos con precio? La VRIIC lo tiene que decir antes de armar el catálogo.</li><li>¿CONECTA suma como distribuidor y socio técnico, o solo como proveedor de los equipos? Lo segundo es una venta; lo primero es un acuerdo que hay que definir.</li></ul></section>
+</main>
+<footer>
+  Documento de trabajo generado desde <code>dato_laboratorio.json</code>. Las cifras marcadas FUENTE salen de
+  documentos verificados del Mac citados en cada bloque; las marcadas ESTIMADO son supuestos de dimensionamiento
+  y requieren cotización del distribuidor antes de presentarse como precio.
+</footer>
+</body>
+</html>

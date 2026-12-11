@@ -1,0 +1,422 @@
+{
+ "portada": {
+  "titulo": "Roadmap de cursos para SATEC",
+  "subtitulo": "Qué se enseña, con qué equipo SATEC, a quién, y qué pasa después de cada curso",
+  "version": "Versión para conversación con SATEC · diciembre 2026",
+  "aviso": "Los cursos son del laboratorio de la USACH. Este documento muestra el mercado que la donación de equipos abre: cohortes, alumnos y aplicaciones, no ingresos del laboratorio."
+ },
+ "tesis": {
+  "en_una_frase": "No le pedimos equipos a SATEC: le mostramos cuántos ingenieros van a tocar sus equipos en tres años, en qué empresas trabajan y qué van a pedir cuando vuelvan a su planta.",
+  "por_que_este_documento": "Un fabricante que dona instrumentación quiere ver, en una página, cuánta gente califica y dónde. Por eso el roadmap se cuenta en cohortes y alumnos, y cada curso va atado a un equipo concreto: si un curso no puede dictarse sin un SATEC en la sala, el curso justifica el equipo."
+ },
+ "reglas_del_roadmap": [
+  "Cada curso tiene que poder dictarse SOLO con equipos SATEC. Si necesita otro instrumento, no entra aquí.",
+  "Cada curso declara qué equipo habilita, y ningún equipo aparece sin al menos un curso que lo use.",
+  "Cada curso termina en algo que el alumno se lleva: un informe, un expediente o una configuración verificada en equipo.",
+  "El alumno sale sabiendo hacer algo que en su empresa no se puede hacer sin el instrumento. Esa es la condición para que vuelva a pedirlo."
+ ],
+ "equipos_y_su_curso": [
+  {
+   "equipo": "PM180",
+   "para_que": "PQ clase A, PMU, registrador de fallas y control de bahía en un solo equipo",
+   "cursos": [
+    "C1",
+    "C3",
+    "C6"
+   ],
+   "bancos": "B1, B3, B5"
+  },
+  {
+   "equipo": "PM335 PRO / EM235 PRO",
+   "para_que": "Medición AC + DC, 820 V directo, 1.500 V con VRM, Hall hasta 4.000 A",
+   "cursos": [
+    "C2"
+   ],
+   "bancos": "B2"
+  },
+  {
+   "equipo": "VRM",
+   "para_que": "Módulo de relación de tensión DC sobre 820 V",
+   "cursos": [
+    "C2"
+   ],
+   "bancos": "B2"
+  },
+  {
+   "equipo": "PMU PRO",
+   "para_que": "Sincrofasores P/M-Class C37.118.1, 200/240 fps, PTP e IRIG-B",
+   "cursos": [
+    "C3"
+   ],
+   "bancos": "B3"
+  },
+  {
+   "equipo": "RGM180 G3 / ETC One Plus",
+   "para_que": "HMI táctil y gateway de transporte para la práctica de integración",
+   "cursos": [
+    "C4"
+   ],
+   "bancos": "B4"
+  },
+  {
+   "equipo": "BFM-DFR / DFR del PM180",
+   "para_que": "Registro de fallas 40×In sobre secundario de TC de protección, COMTRADE",
+   "cursos": [
+    "C5"
+   ],
+   "bancos": "B5"
+  },
+  {
+   "equipo": "BFM-II / BFM136",
+   "para_que": "Submedición multicircuito: 18×3f / 54×1f, facturación multi-arrendatario",
+   "cursos": [
+    "C7"
+   ],
+   "bancos": "B1"
+  },
+  {
+   "equipo": "PM130 PLUS / EM132",
+   "para_que": "Medición compacta DIN, protocolo del ente en el equipo, DC por shunt",
+   "cursos": [
+    "C4",
+    "C8"
+   ],
+   "bancos": "B4"
+  },
+  {
+   "equipo": "PM180 + PMU PRO (frecuencia y ROCOF)",
+   "para_que": "Frecuencia y ROCOF por isla: verificar la respuesta del coordinado ante variaciones de frecuencia",
+   "cursos": [
+    "C6"
+   ],
+   "bancos": "B1, B3, B5"
+  }
+ ],
+ "cursos": [
+  {
+   "id": "C1",
+   "nombre": "Calidad de energía y causa raíz",
+   "que_ensena": "Medir lo que se le reclama a una instalación: armónicos, flicker, desbalance, huecos y transitorios con instrumento clase A. Distinguir calidad de energía de facturación. Redactar un informe con causa raíz y plan de mitigación.",
+   "equipo_que_habilita": "PM180 (clase A Ed.3, 1024 muestras/ciclo)",
+   "por_que_es_este_y_no_otro": "La clase A es lo que exige cualquier cliente industrial para que el informe sirva. Un medidor de clase B mide, pero el informe no se sostiene.",
+   "ley": {
+    "nombre": "Ley 21.305 de Eficiencia Energética",
+    "articulo": "Artículo 2",
+    "gancho": "Los grandes consumidores deben reportar anualmente al Ministerio de Energía sus consumos por uso y su intensidad energética. Reportar por uso exige medir por uso: no hay reporte sin instrumento.",
+    "nivel": "texto verificado en el corpus"
+   },
+   "forma": "36 h · 9 sesiones",
+   "cohortes_anio": 2,
+   "alumnos": "12–15 por cohorte",
+   "publico": "EPCs, mineras, industria, hospitales, distribuidoras"
+  },
+  {
+   "id": "C2",
+   "nombre": "Medición DC en parques solares y BESS",
+   "que_ensena": "Los tres caminos de entrada DC y por qué dan lecturas distintas; cómo se diagnostica un desfase entre PAS, gateway y DAS; por qué un cociente constante entre fuentes significa escala y no ruido.",
+   "equipo_que_habilita": "PM335 PRO / EM235 PRO + VRM + sensor Hall",
+   "por_que_es_este_y_no_otro": "Es el único equipo de la línea que mide AC y DC con tres caminos de entrada y escala distinta. El error que se investiga en terreno se reproduce a voluntad en la sala.",
+   "ley": {
+    "nombre": "Ley 21.721 y DS 32 (almacenamiento y despacho)",
+    "articulo": "—",
+    "gancho": "Con almacenamiento entrando al despacho, la medición de lo que carga y descarga un BESS deja de ser un dato interno y pasa a ser un dato con consecuencia comercial.",
+    "nivel": "marco verificado; el detalle del DS 32 no está en el corpus"
+   },
+   "forma": "24 h · 6 sesiones",
+   "cohortes_anio": 2,
+   "alumnos": "12 por cohorte",
+   "publico": "EPCs de FV, dueños de PMGD, operadores de BESS"
+  },
+  {
+   "id": "C3",
+   "nombre": "PMU, sincrofasores y el Coordinador",
+   "que_ensena": "Qué es un fasor medido y qué no; TVE, tasa de reporte y C37.118.2; PTP frente a IRIG-B; qué exige el Coordinador cuando instala una PMU y por qué el EDAG la necesita.",
+   "equipo_que_habilita": "PMU PRO (200/240 fps, TVE<0.05%) y PM180 en modo PMU",
+   "por_que_es_este_y_no_otro": "La diferencia entre una PMU y un medidor que reporta fasores se entiende operando las dos cosas, no leyendo el datasheet.",
+   "ley": {
+    "nombre": "NTSSCC y normativa del Coordinador (EDAG, SSCC)",
+    "articulo": "Art. 2-4 y 2-28",
+    "gancho": "El Coordinador instruye la instalación de PMU y exige medición; el laboratorio enseña con el instrumento que responde a esa exigencia.",
+    "nivel": "texto verificado en el corpus"
+   },
+   "forma": "24 h · 6 sesiones",
+   "cohortes_anio": 1,
+   "alumnos": "10–12 por cohorte",
+   "publico": "Generadoras, transmisoras, coordinados con EDAG instruido"
+  },
+  {
+   "id": "C4",
+   "nombre": "Protocolos, SCADA e IEC 61850",
+   "que_ensena": "Modelo de datos IEC 61850, GOOSE, mapeo de registros Modbus, DNP3 e IEC 60870-5-104 publicados desde el medidor; por qué el protocolo va en el equipo y no en el gateway; ciberseguridad de la integración.",
+   "equipo_que_habilita": "PM180 (IEC 61850 + GOOSE + PLC IEC 61131), RGM180 G3, ETC One Plus, PM130 PLUS / EM132",
+   "por_que_es_este_y_no_otro": "La línea PRO y la 13x publican el protocolo del ente desde el equipo. Sin eso la práctica obliga a comprar una RTU que el alumno no va a encontrar en su planta.",
+   "ley": {
+    "nombre": "Ley 21.663 de Ciberseguridad",
+    "articulo": "Artículo 4 y siguientes",
+    "gancho": "Los operadores de servicios esenciales tienen obligaciones de ciberseguridad. Un SCADA con acceso remoto mal gobernado es el primer hallazgo de cualquier auditoría.",
+    "nivel": "existencia y ámbito verificados; el detalle de deberes no está en el corpus"
+   },
+   "forma": "36 h · 9 sesiones",
+   "cohortes_anio": 1,
+   "alumnos": "12–15 por cohorte",
+   "publico": "Transmisoras, integradores, utilities, operadores de SCADA"
+  },
+  {
+   "id": "C5",
+   "nombre": "Protecciones, COMTRADE y análisis de eventos",
+   "que_ensena": "Generar un registro de falla, leerlo, nombrarlo según la exigencia del Coordinador y sacar conclusiones. Ajuste de relés con inyección secundaria y verificación de funciones ROCOF.",
+   "equipo_que_habilita": "BFM-DFR (40×In) y el DFR del PM180",
+   "por_que_es_este_y_no_otro": "Producir el registro en vivo es distinto a explicarlo. El alumno se lleva su propio COMTRADE, no uno de ejemplo.",
+   "ley": {
+    "nombre": "NTSSCC y exigencias del Coordinador sobre registro de eventos",
+    "articulo": "—",
+    "gancho": "El registro de falla es obligación del coordinado y es una de las exclusiones típicas de los proveedores: el registro queda sin dueño.",
+    "nivel": "marco verificado"
+   },
+   "forma": "24 h · 6 sesiones",
+   "cohortes_anio": 1,
+   "alumnos": "12 por cohorte",
+   "publico": "Minería, industria, distribuidoras, coordinados con SLRP"
+  },
+  {
+   "id": "C6",
+   "nombre": "Servicios complementarios y cumplimiento: el curso del coordinado",
+   "que_ensena": "Qué le pide el Coordinador a un coordinado que presta o va a prestar servicios complementarios, y cómo se demuestra con medición. Cubre las cuatro categorías (CRF, CPF, CSF y CTF), el ensayo que verifica cada una, el instrumento que se necesita para poder demostrarlo, y el armado del expediente completo. Se dicta sobre un caso real anonimizado de instrucción y verificación.",
+   "equipo_que_habilita": "PM180 (registro y PQ clase A), PMU PRO (frecuencia y ROCOF), BFM-DFR (registro de eventos)",
+   "por_que_es_este_y_no_otro": "La verificación de CPF exige medir variaciones rápidas y pequeñas de frecuencia y convalidar el error de estado permanente: eso no lo hace un medidor de facturación. Y el 2-36 reconoce como inversión eficiente justamente los equipos de medición que permiten verificar la disponibilidad del servicio.",
+   "ley": {
+    "nombre": "NTSSCC y Anexo Técnico de Verificación de Instalaciones para la Prestación de SSCC",
+    "articulo": "NTSSCC arts. 2-4, 2-27, 2-28, 2-36, 2-47; AT arts. 19, 22 y 24",
+    "gancho": "Al coordinado se le instruye el servicio, se le exige el ensayo que lo verifica y se le reconoce por tarifa el valor adjudicado. El curso se dicta desde ese lado: qué me van a pedir, con qué se mide y cómo se demuestra antes de que llegue la carta.",
+    "nivel": "texto verificado en el corpus: 2-4, 2-27, 2-28, 2-36, 2-47 y el articulado del Anexo Técnico de Verificación"
+   },
+   "forma": "48 h · 12 sesiones",
+   "cohortes_anio": 2,
+   "alumnos": "15–18 por cohorte",
+   "publico": "Coordinados: generadoras, BESS, instalaciones que prestan o van a prestar SSCC, y el personal que responde las cartas del Coordinador",
+   "caso": {
+    "que_es": "Un caso real de instrucción y verificación de SSCC, anonimizado: la instrucción, lo que se pidió demostrar, lo que la instalación tenía para medirlo y lo que le faltaba.",
+    "anonimizacion": "Anonimización verificable: sin razón social, sin nombre de instalación, sin RUT, sin número de carta y sin fecha exacta. Los datos de medición van normalizados. Se usa con autorización del cliente y no sale del laboratorio en versión identificable.",
+    "por_que": "Es lo que separa este curso de un resumen de la norma: el alumno ve la carta, el requerimiento y la brecha de instrumentación, en ese orden."
+   }
+  },
+  {
+   "id": "C7",
+   "nombre": "Submedición y gestión energética en edificios e industria",
+   "que_ensena": "Diseñar y verificar una instalación de submedición por uso: qué se mide, dónde se instala, cómo se factura a varios arrendatarios y cómo se reporta al Ministerio.",
+   "equipo_que_habilita": "BFM-II (18×3f / 54×1f) y BFM136",
+   "por_que_es_este_y_no_otro": "La submedición multicircuito es exactamente lo que la norma de eficiencia obliga a instalar, y el BFM lo hace con un equipo donde otros necesitan dieciocho.",
+   "ley": {
+    "nombre": "Ley 21.305 (reporte por uso) y RIC N°14 (supervisión de energía eléctrica)",
+    "articulo": "RIC N°14, punto 5.2.1",
+    "gancho": "La RIC N°14 exige instalar dispositivos de medición en edificios nuevos para supervisar por separado siete usos: energía total, HVAC y agua caliente sanitaria, iluminación interior, iluminación exterior, circuitos de enchufes, sistema sanitario y ascensores. Eso es un diseño de submedición, no un medidor.",
+    "nivel": "texto verificado en el corpus"
+   },
+   "forma": "24 h · 6 sesiones",
+   "cohortes_anio": 2,
+   "alumnos": "12–15 por cohorte",
+   "publico": "Inmobiliarias, retail, administradores de edificios, industria, ESCOs"
+  },
+  {
+   "id": "C8",
+   "nombre": "Instrumentación compacta y monitoreo de continuidad",
+   "que_ensena": "Medición compacta DIN para tableros y salas eléctricas; verificación de respaldo y de calidad en puntos donde no cabe un analizador de laboratorio; transmisión del dato al sistema del cliente.",
+   "equipo_que_habilita": "PM130 PLUS (DC por shunt), EM132, EM133",
+   "por_que_es_este_y_no_otro": "Es la línea que entra donde el PM180 no cabe: tableros, salas pequeñas, puntos secundarios de un edificio o de una planta.",
+   "ley": {
+    "nombre": "Ley 21.305 y RIC N°14",
+    "articulo": "—",
+    "gancho": "El reporte por uso y la supervisión de energía requieren puntos de medida donde no hay espacio para un equipo de laboratorio.",
+    "nivel": "marco verificado"
+   },
+   "forma": "16 h · 4 sesiones",
+   "cohortes_anio": 2,
+   "alumnos": "15 por cohorte",
+   "publico": "Instaladores eléctricos, integradores, administradores de edificios"
+  }
+ ],
+ "cobertura_normativa": {
+  "descrito": "Cada curso se ancla en una norma o ley concreta. Así el roadmap no vende cursos de instrumento: vende cumplimiento con instrumento.",
+  "leyes": [
+   {
+    "n": "Ley 21.305 · Eficiencia Energética",
+    "que_exige": "Los grandes consumidores deben tener gestor energético o sistema de gestión de energía con medición y verificación, y reportar anualmente consumos por uso e intensidad energética sobre 50 tera-calorías.",
+    "cursos": [
+     "C1",
+     "C7",
+     "C8"
+    ],
+    "verificacion": "Texto verificado en el corpus: 'consumo energetico total para uso final igual o superior a 50 tera-calorias deberan reportar anualmente' y 'gestor energetico no necesariamente exclusivo, control operacional, medicion y verificacion'."
+   },
+   {
+    "n": "RIC N°14 · Eficiencia energética para edificios",
+    "que_exige": "Instalar dispositivos de medición en edificios nuevos para supervisar por separado energía total, HVAC y ACS, iluminación interior, iluminación exterior, circuitos de enchufes, sistema sanitario y ascensores.",
+    "cursos": [
+     "C7",
+     "C8"
+    ],
+    "verificacion": "Texto verificado en el corpus, punto 5.2.1 completo con sus siete literales."
+   },
+   {
+    "n": "Ley 21.663 · Ciberseguridad",
+    "que_exige": "Obligaciones de ciberseguridad para instituciones que prestan servicios esenciales y para operadores de importancia vital.",
+    "cursos": [
+     "C4"
+    ],
+    "verificacion": "Ámbito y artículo 4 verificados en el corpus. El detalle de los deberes no está en el corpus: no citarlo de memoria."
+   },
+   {
+    "n": "NTSSCC · Servicios Complementarios",
+    "que_exige": "Materialización por licitación cuando hay competencia (2-4); instrucción directa y remuneración por tarifa de Nueva Infraestructura (2-28); reconocimiento al valor adjudicado (2-47).",
+    "cursos": [
+     "C3",
+     "C5",
+     "C6"
+    ],
+    "verificacion": "Citas textuales verificadas en el corpus en 3, 10 y 3 chunks respectivamente."
+   },
+   {
+    "n": "Ley 21.721 y DS 32 · Almacenamiento y despacho",
+    "que_exige": "El almacenamiento entra al despacho centralizado y a las redes de distribución; su medición pasa a tener consecuencia comercial.",
+    "cursos": [
+     "C2"
+    ],
+    "verificacion": "Marco verificado en cartas CEN y en el análisis previo. El texto del DS 32 no está en el corpus: no citar artículos."
+   },
+   {
+    "n": "Ley 20.936 · Transmisión",
+    "que_exige": "Planificación del sistema con proyecciones de oferta y demanda y holguras; es el marco donde viven los estudios y la medición del sistema.",
+    "cursos": [
+     "C6"
+    ],
+    "verificacion": "Verificada en el corpus en su parte de planificación."
+   },
+   {
+    "n": "NTSSCC · Servicios Complementarios y verificación de la prestación",
+    "que_exige": "El servicio se materializa por licitación cuando hay competencia (2-4) o por instrucción directa con remuneración por tarifa (2-28); el valor reconocido es el adjudicado (2-47); y el titular debe realizar ensayos y mediciones que verifiquen la prestación (AT arts. 19, 22 y 24), reconociéndose como inversión eficiente los equipos de medición que permiten verificar la disponibilidad (2-36).",
+    "cursos": [
+     "C6"
+    ],
+    "verificacion": "Texto verificado en el corpus: NTSSCC art. 2-36 (equipos de medición como costo de inversión eficiente) y Anexo Técnico de Verificación de Instalaciones, arts. 19, 22 y 24 (verificación de la prestación de CF, CRF y CPF)."
+   }
+  ],
+  "lo_que_no_se_usa_como_gancho": [
+   "Ley 21.719 de protección de datos: el dato de consumo puede ser personal en submedición residencial o multiarrendatario, pero usarlo como gancho de curso excede lo que el laboratorio puede enseñar sin un abogado. Mencionarla solo si aparece un cliente concreto con ese problema.",
+   "DS 248 sobre relaves: el chunk del corpus que se llama así contiene texto de otro tratado, no la norma. No citarlo hasta verificar la fuente primaria.",
+   "Ley 21.435 de aguas y DS 132 de seguridad minera: fuera del alcance de la instrumentación SATEC. No forzarlas."
+  ]
+ },
+ "roadmap": {
+  "horizonte": "Tres años, con el año 1 mes a mes",
+  "nota_cohortes": "Las cohortes y alumnos son ESTIMADO de dimensionamiento, no compromiso. Se recalibran después de dictar la primera cohorte de cada curso.",
+  "anio_1": [
+   {
+    "mes": "M1–M2",
+    "hito": "Curso C1 dictado en modo piloto (1 cohorte reducida) y C7 armado en paralelo",
+    "alumnos": 10,
+    "equipo": "PM180, BFM-II",
+    "estado": "Piloto"
+   },
+   {
+    "mes": "M3–M4",
+    "hito": "C2 dictado; maqueta de medición DC usada como material de clase",
+    "alumnos": 12,
+    "equipo": "PM335/EM235 + VRM",
+    "estado": "Dictado"
+   },
+   {
+    "mes": "M5–M6",
+    "hito": "C8 dictado; C1 abre su primera cohorte completa; primera venta in-company de C1",
+    "alumnos": 30,
+    "equipo": "PM130/EM132, PM180",
+    "estado": "Dictado + in-company"
+   },
+   {
+    "mes": "M7–M8",
+    "hito": "C4 dictado; C7 abre cohorte; C2 abre su primera venta cerrada a EPC",
+    "alumnos": 38,
+    "equipo": "PM180, RGM180, BFM-II",
+    "estado": "Dictado + in-company"
+   },
+   {
+    "mes": "M9–M10",
+    "hito": "C3 y C5 dictados; C6 fusionado (SSCC + cumplimiento) dictado con el caso real anonimizado; cierre del ciclo",
+    "alumnos": 40,
+    "equipo": "PMU PRO, PM180, BFM-DFR",
+    "estado": "Dictado"
+   },
+   {
+    "mes": "M11–M12",
+    "hito": "C6 dictado como curso integrador; cierre de año con 8 cursos en catálogo, 7 dictados al menos una vez",
+    "alumnos": 45,
+    "equipo": "Todos",
+    "estado": "Consolidado"
+   }
+  ],
+  "anio_2": {
+   "cursos_en_catalogo": 8,
+   "cursos_dictados": 8,
+   "cohortes": "C1 ×2, C2 ×2, C6 ×2, C7 ×2, C8 ×2, C3 ×1, C4 ×1, C5 ×1 = 13 cohortes",
+   "alumnos": "entre 145 y 170 en el año",
+   "nuevo": "Segunda cohorte de C3 y C5; primera versión in-company de C4 y C6"
+  },
+  "anio_3": {
+   "cursos_en_catalogo": 9,
+   "cursos_dictados": 10,
+   "cohortes": "14 a 16 cohortes",
+   "alumnos": "entre 170 y 200 en el año",
+   "nuevo": "Se agrega un curso del catálogo extendido; C6 abre su tercera y cuarta cohorte"
+  },
+  "acumulado_3_anios": "Entre 400 y 480 ingenieros formados en instrumentación SATEC, cada uno con un entregable medido en mano."
+ },
+ "catalogo_extendido": {
+  "descrito": "Cursos que no entran en el año 1 porque requieren un equipo que hoy no está en la donación o porque dependen de una norma que hay que verificar primero.",
+  "cursos": [
+   {
+    "nombre": "Auditoría energética según Ley 21.305",
+    "por_que_no_ahora": "Requiere un equipo de análisis durante semanas por sitio, no una sesión de laboratorio. Mejor como servicio que como curso."
+   },
+   {
+    "nombre": "Comunicaciones y telemetría para transmisión",
+    "por_que_no_ahora": "Necesita un banco de integración con IEC 60870-5-104 contra un centro de control real. Depende de un socio o de un cliente piloto."
+   },
+   {
+    "nombre": "Medición en instalaciones de cliente y facturación responsable",
+    "por_que_no_ahora": "Toca datos personales (Ley 21.719). Antes de dictarlo hay que resolver el tratamiento de esos datos, y eso es materia de abogado, no de laboratorio."
+   },
+   {
+    "nombre": "Almacenamiento: ensayos y verificación",
+    "por_que_no_ahora": "El banco HIL es de 20 kW y no cubre BESS de escala. Requiere socio o ampliación, y el roadmap no debe prometerlo con el equipo actual."
+   },
+   {
+    "nombre": "Protecciones con inyección primaria",
+    "por_que_no_ahora": "El laboratorio no tiene inyección primaria. La práctica de C5 es de registro y ajuste, no de ensayo de alta potencia."
+   }
+  ]
+ },
+ "lo_que_pide_la_usach_y_lo_que_da": {
+  "descrito": "La propuesta a SATEC es una donación con contraprestación declarada, no un pedido.",
+  "pide": [
+   "Donación de los equipos de los cinco bancos, con sus accesorios (VRM, sensores Hall, RGM180, gateways).",
+   "PAS sin costo para las estaciones de configuración del laboratorio.",
+   "Un contacto técnico de SATEC para resolver dudas de configuración durante el primer año."
+  ],
+  "da": [
+   "Visibilidad de marca en el laboratorio, en el material de cada curso y en los informes que produzcan los alumnos.",
+   "Casos de referencia documentados: cada cohorte produce datos reales de ensayo que se pueden publicar como caso.",
+   "La formación de los ingenieros de las empresas donde se compran medidores: el roadmap completo."
+  ],
+  "lo_que_no_se_pide_ni_se_acepta_en_la_primera_ronda": [
+   "Exclusividad: no conviene amarrar el laboratorio a un solo fabricante antes de que el catálogo de cursos esté probado.",
+   "Compromiso de volumen anual: convierte la donación en deuda y presiona el precio de los primeros servicios.",
+   "Que la donación vaya al laboratorio y no a la universidad: es la universidad la que da el respaldo institucional y el beneficio tributario de la donación."
+  ]
+ },
+ "advertencias": [
+  "Los cursos son de la USACH. Nadie puede facturar formación con marca universitaria sin convenio con la VRIIC: ese convenio es condición previa, no un trámite posterior.",
+  "La donación a una universidad sin fines de lucro tiene tratamiento tributario propio. No afirmar que 'no paga impuestos' sin que el jurídico de la USACH lo confirme por escrito.",
+  "Ningún curso de este roadmap entrega una acreditación con validez regulatoria. Las prácticas son de formación y verificación, no de ensayo acreditado ISO 17025.",
+  "El banco HIL de 20 kW no cubre equipos de potencia media ni de MW. Ningún curso debe prometer ensayos de esa escala.",
+  "Las cifras de alumnos y cohortes son estimaciones de dimensionamiento. Presentarlas como compromiso es el error que rompe la relación con el donante en el año 2."
+ ]
+}

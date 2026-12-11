@@ -1,0 +1,520 @@
+{
+ "portada": {
+  "titulo": "Laboratorio SATEC en el laboratorio USACH",
+  "subtitulo": "Propuesta de laboratorio, aplicaciones docentes y oferta académica asociada",
+  "version": "Borrador para revisión · diciembre 2026",
+  "aviso": "Las cifras marcadas ESTIMADO son supuestos de dimensionamiento, no cotizaciones. Las marcadas FUENTE salen de documentos verificados del Mac y se citan al pie de cada bloque."
+ },
+ "contexto": {
+  "quien_es_cses": "El laboratorio eléctrico de la USACH, con respaldo institucional mediante la VRIIC. Declara seis capacidades: estudios eléctricos, validación en tiempo real (HIL), convertidores y BESS, modelación RMS/EMT, cumplimiento PMGD y protecciones eléctricas.",
+  "por_que_ahora": "El laboratorio tiene activos de ensayo de escala distribución (20 kW) y de demostración (1 a 2 kW), pero la instrumentación de medida es el eslabón débil: hay concentradores de datos y monitoreo de frecuencia, y el inventario declara que la capa SCADA 'requiere actualización a IEC 61850'. Un laboratorio que enseña calidad de energía, protecciones y cumplimiento no puede hacerlo sin analizadores de clase A y sin equipos con el protocolo del Coordinador dentro.",
+  "la_oportunidad": "La línea de formación y certificación es la segunda oportunidad mejor puntuada en el análisis previo (score 93, tier A), con 45% de ingreso a tres años, alto fit y alta recurrencia. Y se declara explícitamente como oferta de arranque que no depende de terreno ni de cartera heredada: 'se vende a EPCs, utilities y profesionales; el aula y el laboratorio ya existen'.",
+  "fuentes": [
+   "Brochure de capacidades técnicas del laboratorio (6 líneas: estudios, HIL, BESS, modelación, PMGD, protecciones)",
+   "CSESLAB/informe/data/modelo.json — oportunidad O10 'Formación técnica, diplomados y certificación de competencias', score 93, tier A",
+   "CSESLAB/informe/contenido/03_inventario.md §2.2 — inventario de equipos y límites declarados",
+   "CSESLAB/transicion/contenido/03_cses.md §5.3 — la oferta de arranque incluye formación con aula y laboratorio propios"
+  ]
+ },
+ "tesis": {
+  "en_una_frase": "El laboratorio no necesita comprar un banco de ensayos nuevo: necesita instrumentar el que ya tiene. SATEC cubre la capa de medida, protocolo y registro que hoy falta, y con eso se habilitan cuatro aplicaciones docentes y una oferta académica que se vende sola porque cada curso produce datos de planta reales.",
+  "por_que_satec_y_no_otro": [
+   "Multi-protocolo nativo en el equipo, no en un gateway: IEC 61850, DNP3, IEC 60870-5-101/104 y C37.118.2. Es lo que permite enseñar 'cómo le habla un medidor al Coordinador' sin comprar una RTU.",
+   "PAS es gratuito con los equipos, así que la estación de configuración no cuesta licencia por alumno.",
+   "La misma familia cubre PQ clase A, PMU, DC con Hall/VRM, revenue y submedición multicircuito: un solo fabricante para todo el laboratorio, no cinco.",
+   "El PRO Series mide AC y DC en el mismo equipo, y los ensayos del laboratorio son justamente de parques FV y BESS."
+  ]
+ },
+ "laboratorio": {
+  "principio": "Cada equipo entra al laboratorio porque habilita una práctica concreta. No se compra catálogo: se compra currículo.",
+  "bancos": [
+   {
+    "id": "B1",
+    "nombre": "Banco de calidad de energía y cumplimiento",
+    "equipos": [
+     "PM180 (PQ clase A + PMU + DFR en un equipo)",
+     "PM174 PRO (IEEE 1159) o PM175 PRO (EN50160) como variante"
+    ],
+    "habilita": "Medición clase A Ed.3, armónicos, flicker, huecos y transitorios; captura de fallas con distancia a falla; informe con causa raíz.",
+    "por_que_en_el_lab": "Es el equipo que hace que el laboratorio pueda dictar calidad de energía con instrumento de clase A, que es lo que exige cualquier cliente industrial. También permite la aplicación A1 y A2.",
+    "reusa": "El banco FV de 20 kW trifásico ya existente, como fuente de perturbaciones controladas.",
+    "cantidad": "2",
+    "precio_uf": null
+   },
+   {
+    "id": "B2",
+    "nombre": "Banco de medición DC para FV y BESS",
+    "equipos": [
+     "EM235 PRO o PM335 PRO (AC + DC)",
+     "VRM (módulo de relación de tensión DC)",
+     "Sensor Hall"
+    ],
+    "habilita": "Medición DC hasta 4.000 A con Hall, 820 V directo y 1.500 V con VRM; tres caminos de entrada con escalamiento distinto; diagnóstico de desfase entre PAS, gateway y DAS.",
+    "por_que_en_el_lab": "Es la práctica que ningún otro laboratorio del país puede dictar con equipo en la mano. El error de escala que se investiga en terreno se puede reproducir a voluntad en la sala.",
+    "reusa": "La fuente DC programable de 15 kW y el banco FV.",
+    "cantidad": "2 + 1 VRM",
+    "precio_uf": null
+   },
+   {
+    "id": "B3",
+    "nombre": "Banco de PMU y sincrofasores",
+    "equipos": [
+     "PMU PRO (P/M-Class C37.118.1, 200/240 fps)",
+     "PM180 en modo PMU",
+     "GPS Kronos como referencia de tiempo (ya existe en USACH)"
+    ],
+    "habilita": "Concepto de fasor, TVE, tasa de reporte, C37.118.2, PTP e IRIG-B, y la diferencia entre una PMU y un medidor que reporta fasores.",
+    "por_que_en_el_lab": "El Coordinador exige PMU en los EDAG y el laboratorio ya compró un PDC y un GPS Kronos a través de CONECTA. Hoy falta el instrumento en el otro extremo del cable.",
+    "reusa": "PDC y GPS Kronos ya adquiridos; simulador en tiempo real para generar perturbaciones.",
+    "cantidad": "1",
+    "precio_uf": null
+   },
+   {
+    "id": "B4",
+    "nombre": "Banco de protocolos, SCADA y subestación digital",
+    "equipos": [
+     "PM180 (IEC 61850 + GOOSE + PLC IEC 61131)",
+     "RGM180 G3 como HMI táctil (32 RS-485 / 36 ETH)",
+     "ETC One Plus como gateway de transporte"
+    ],
+    "habilita": "Modelo de datos IEC 61850, GOOSE, mapeo de 120 registros Modbus, DNP3 e IEC 60870-5-104 publicados desde el medidor.",
+    "por_que_en_el_lab": "El inventario propio declara que el SCADA del laboratorio 'requiere actualización a IEC 61850'. Este banco es esa actualización, y de paso elimina la dependencia de una RTU para la práctica.",
+    "reusa": "El SCADA de subestaciones existente.",
+    "cantidad": "2",
+    "precio_uf": null
+   },
+   {
+    "id": "B5",
+    "nombre": "Banco de protecciones y registro de fallas",
+    "equipos": [
+     "BFM-DFR (registrador de fallas 40×In sobre secundario de TC de protección)",
+     "PM180 DFR"
+    ],
+    "habilita": "Extracción y análisis de COMTRADE, oscilografía, distancia a falla, ajuste de relés y prueba de funciones ROCOF.",
+    "por_que_en_el_lab": "El análisis de COMTRADE es obligación de los coordinados y hoy es una de las exclusiones típicas de los proveedores. Enseñarlo con equipo que lo produce en vivo es distinto a enseñarlo en un manual.",
+    "reusa": "Los relés de protección que el laboratorio ya tiene; no requiere inyección primaria para la práctica de registro.",
+    "cantidad": "1",
+    "precio_uf": null
+   }
+  ],
+  "dotacion_minima_para_arrancar": {
+   "nota": "Si el presupuesto no permite los cinco bancos desde el día uno, el orden de entrada es B1, B2 y B4: habilitan las cuatro aplicaciones docentes con más demanda y reutilizan lo que el laboratorio ya tiene.",
+   "equipos": [
+    "PM180 ×2 (B1)",
+    "EM235 o PM335 PRO ×2 + VRM (B2)",
+    "PM180 ×1 adicional para IEC 61850 o RGM180 G3 (B4)"
+   ],
+   "excluye": "B3 requiere una PMU PRO adicional al PM180; B5 puede esperar un semestre si se usa el DFR del PM180 de B1."
+  },
+  "infraestructura_que_no_se_compra": [
+   "Sala de ensayos con banco FV de 20 kW trifásico conectado a red",
+   "Fuente DC programable de 15 kW para emular paneles",
+   "Simulador en tiempo real de 20 kW para perturbaciones",
+   "Banco FV aislado y sistemas FV menores para las prácticas de baja escala",
+   "PDC y GPS Kronos para la práctica de PMU",
+   "Licencias de DIgSILENT, MATLAB/Simulink, ETAP y NEPLAN para la parte de modelación",
+   "PAS: gratuito con los equipos, Windows-only"
+  ],
+  "brechas_del_laboratorio_que_esta_propuesta_cierra": [
+   "Medida clase A: hoy no declarada en inventario",
+   "IEC 61850 nativo en la capa de medida: hoy declarado como 'requiere actualización'",
+   "Instrumento de PMU en el extremo del cable: hoy hay PDC y GPS, falta la PMU",
+   "Registro de fallas y COMTRADE propio: hoy no declarado",
+   "Medición DC de parque solar: hoy no declarada"
+  ]
+ },
+ "aplicaciones": [
+  {
+   "id": "A1",
+   "nombre": "Calidad de energía y causa raíz",
+   "que_ensena": "Medir lo que se le reclama a una instalación industrial: armónicos, flicker, desbalance, huecos, transitorios. Distinguir PQ de facturación. Redactar un informe con causa raíz y plan de mitigación.",
+   "con_que": "B1 (PM180 + banco FV como fuente de perturbaciones) y B5 (registro de eventos)",
+   "quien_lo_compra": "Mineras, data centers, industria, hospitales, distribuidoras",
+   "mercado": "La auditoría de calidad de energía es la oportunidad mejor puntuada del análisis previo (O3, score 94, tier A), con ticket de USD 3.000–12.000 por sitio y hasta USD 40.000 en data centers y minería. FUENTE: CSESLAB/informe/data/modelo.json",
+   "reutiliza_curso": "Sí, alimenta directamente la práctica de A2 y el módulo de causa raíz de A4"
+  },
+  {
+   "id": "A2",
+   "nombre": "Medición DC en parques solares y BESS",
+   "que_ensena": "Los tres caminos de entrada DC y por qué dan lecturas distintas; cómo se diagnostica un desfase entre PAS, gateway y DAS; por qué el cociente constante entre fuentes significa escala y no ruido.",
+   "con_que": "B2 (EM235/PM335 PRO + VRM + Hall) sobre la fuente DC programable",
+   "quien_lo_compra": "EPCs, desarrolladores FV, dueños de PMGD, operadores de BESS",
+   "mercado": "Caso vivo en operación: una distribuidora chilena pidió asesoría exactamente por este problema en dos parques solares (diciembre 2026). El procedimiento y el discriminador están escritos en la skill SATEC de CONECTA.",
+   "reutiliza_curso": "Sí, tiene maqueta HMI ya construida y verificada como material de clase"
+  },
+  {
+   "id": "A3",
+   "nombre": "PMU, sincrofasores y el Coordinador",
+   "que_ensena": "Qué es un fasor medido y qué no; TVE, tasa de reporte, C37.118.2; PTP frente a IRIG-B; qué exige el CEN cuando instala una PMU y por qué el EDAG la necesita.",
+   "con_que": "B3 (PMU PRO + PDC + GPS Kronos) y el simulador en tiempo real",
+   "quien_lo_compra": "Generadoras, transmisoras, coordinados con EDAG instruido",
+   "mercado": "El laboratorio ya tiene el PDC y el GPS Kronos adquiridos; la PMU es lo que falta para que la práctica sea completa. COMPRADO: ofertas de PDC (260106) y GPS Kronos (260718) a USACH vía CONECTA.",
+   "reutiliza_curso": "Sí, conecta con A5 y con el cumplimiento EDAG"
+  },
+  {
+   "id": "A4",
+   "nombre": "Protocolos, SCADA e IEC 61850",
+   "que_ensena": "Modelo de datos IEC 61850, GOOSE, mapeo de registros Modbus, DNP3 e IEC 60870-5-104 publicados desde el medidor; por qué el protocolo va en el equipo y no en el gateway; ciberseguridad de la integración.",
+   "con_que": "B4 (PM180 + RGM180 G3 + ETC One Plus) sobre el SCADA existente",
+   "quien_lo_compra": "Transmisoras, integradores, utilities, personal que opera SCADA de subestación",
+   "mercado": "La integración SCADA es la oportunidad O6 (score 82, tier B), con proyectos de USD 25.000–150.000 por subestación. FUENTE: modelo.json",
+   "reutiliza_curso": "Sí, es la base técnica de A6"
+  },
+  {
+   "id": "A5",
+   "nombre": "Protecciones, COMTRADE y análisis de eventos",
+   "que_ensena": "Generar un registro de falla, leerlo, nombrarlo según la exigencia del Coordinador y sacar conclusiones. Ajuste de relés con inyección secundaria y verificación de funciones ROCOF.",
+   "con_que": "B5 (BFM-DFR y PM180 DFR) y los relés del laboratorio",
+   "quien_lo_compra": "Minería, industria, distribuidoras, coordinados con SLRP",
+   "mercado": "Los archivos COMTRADE son una de las exclusiones típicas de los proveedores: el coordinado queda con el registro sin dueño. Enseñar a producirlo y leerlo es una puerta de entrada comercial.",
+   "reutiliza_curso": "Sí, cierra el ciclo con A4"
+  },
+  {
+   "id": "A6",
+   "nombre": "Cumplimiento regulatorio como práctica",
+   "que_ensena": "Lo que el Coordinador exige y cómo se demuestra: EDAG, SSCC, SITR, PMU/PDC. Cada alumno entrega un expediente armado con datos medidos en el laboratorio, no un ensayo teórico.",
+   "con_que": "B1 a B5 — es la aplicación integradora, usa todos los bancos",
+   "quien_lo_compra": "Generadoras, PMGD, coordinados notificados por el CEN",
+   "mercado": "El propio análisis previo lo marca como oferta de arranque: 'cumplimiento regulatorio como servicio (SITR, PMU/PDC, SSCC)'. FUENTE: 03_cses.md §5.3",
+   "reutiliza_curso": "Sí, es el paraguas donde A1–A5 desembocan",
+   "integradora": true
+  }
+ ],
+ "oferta_academica": {
+  "principio_de_diseno": "Cuatro productos con público, duración y precio distintos, pero una sola infraestructura. Cada curso deja un activo: el alumno se lleva su expediente, el laboratorio se queda con los datos, el laboratorio se queda con la relación.",
+  "productos": [
+   {
+    "id": "P1",
+    "nombre": "Laboratorio abierto de instrumentación eléctrica",
+    "formato": "Sesión única de 4 horas, presencial en el laboratorio",
+    "publico": "Ingenieros junior, técnicos, estudiantes de último año, vendedores técnicos de distribuidores",
+    "contenido": "Conexión segura de un analizador, lectura de magnitudes, configuración de un equipo con PAS, qué significa cada dato. Una sola aplicación por sesión.",
+    "precio": {
+     "tipo": "ESTIMADO",
+     "valor": "CLP 180.000–250.000 por persona por sesión",
+     "base": "Sin fuente: se calibra contra el curso corto de 10,5 h de la competencia (CLP 450.000 lista), ajustando por duración y por ser introductorio."
+    },
+    "margen": "Alto: la sala y el equipo ya existen; el costo variable es el instructor y los materiales.",
+    "riesgo": "Es el producto más fácil de copiar. Su defensa es el sello USACH y el equipo en la mano."
+   },
+   {
+    "id": "P2",
+    "nombre": "Curso de especialización en medición, protocolos y cumplimiento",
+    "formato": "36 horas, 9 sesiones de 4 h, con evaluación práctica",
+    "publico": "Ingenieros eléctricos con 2–5 años de experiencia en operación, integración o consultoría",
+    "contenido": "Cubre A1, A2, A4 y A5 en profundidad. Cada alumno configura un equipo real, lo integra a SCADA y entrega un informe de calidad de energía con causa raíz.",
+    "precio": {
+     "tipo": "ESTIMADO",
+     "valor": "CLP 1.100.000–1.400.000 por persona",
+     "base": "Entre el curso corto de la competencia (CLP 450.000 por 10,5 h) y su diplomado (CLP 1.800.000 por 156 h), escalado por horas (FUENTE: CSESLAB/fuentes/data/registro.json, P08 y P09, nivel A)."
+    },
+    "margen": "Medio-alto. A 15 alumnos es el producto que sostiene el laboratorio por sí solo.",
+    "riesgo": "Requiere diseño instruccional serio y evaluación verificable; sin eso es un curso de fabricante."
+   },
+   {
+    "id": "P3",
+    "nombre": "Diplomado en medición y cumplimiento para el sistema eléctrico",
+    "formato": "120–156 horas, formato modular, con proyecto final medido en el laboratorio",
+    "publico": "Ingenieros que necesitan acreditar competencia ante empleador o ante el Coordinador",
+    "contenido": "A1–A6 completo, más regulación, más el proyecto final: un expediente de cumplimiento armado por el alumno con sus propios datos de ensayo.",
+    "precio": {
+     "tipo": "ESTIMADO",
+     "valor": "CLP 1.800.000–2.200.000 por persona",
+     "base": "El diplomado de la competencia en producción, distribución y almacenamiento cuesta CLP 1.800.000 por 156 h (FUENTE: registro.json, P08, nivel A). Se propone igualarlo y diferenciarlo por laboratorio, no por precio."
+    },
+    "margen": "El producto de mayor ticket y el que da marca. Su costo real es el tiempo de los investigadores.",
+    "riesgo": "Compromete horas académicas y compite con la carga de los cinco investigadores. Sin un coordinador académico dedicado, no se sostiene más de una cohorte al año."
+   },
+   {
+    "id": "P4",
+    "nombre": "Curso cerrado in-company y certificación de competencias",
+    "formato": "A medida, en aula del cliente o en el laboratorio; 16 a 40 horas",
+    "publico": "EPCs, utilities, mineras, distribuidoras, equipos de operación y mantenimiento",
+    "contenido": "Se elige de A1–A6 según el dolor del cliente: el integrador que no sabe IEC 61850, la minera que no sabe leer un COMTRADE, el EPC que no cuadra la medición DC.",
+    "precio": {
+     "tipo": "ESTIMADO",
+     "valor": "USD 5.000–20.000 por cohorte",
+     "base": "Rango del análisis previo para in-company (FUENTE: modelo.json, O10, modelo de ingreso)."
+    },
+    "margen": "Alto y con baja inversión: se reutiliza el material de P2 y P3.",
+    "riesgo": "El cliente manda en el calendario y en el alcance. Hay que tener plantillas de curso cerrado listas para no cotizar desde cero cada vez."
+   }
+  ],
+  "ancla_de_precio_de_mercado": {
+   "descrito": "La competencia directa en formación técnica con respaldo universitario ya tiene precio público en Chile.",
+   "diplomado": {
+    "producto": "Diplomado en Producción, Distribución y Almacenamiento de Energía Eléctrica (PUCV, 2026)",
+    "precio": "CLP 1.800.000 por 156 h",
+    "nivel": "A — precio público"
+   },
+   "curso_corto": {
+    "producto": "Curso corto de almacenamiento de 10,5 h",
+    "precio": "CLP 450.000 lista; CLP 360.000 con descuento",
+    "nivel": "A — precio público"
+   },
+   "implicancia": "La oferta académica del laboratorio no puede inventar precio: tiene que posicionarse contra estos dos anclas. La ventaja no es el precio, es que el alumno trabaja con equipo de clase A y sale con un expediente medido.",
+   "fuente": "CSESLAB/fuentes/data/registro.json, precios P08 y P09, nivel A"
+  }
+ },
+ "perfiles": [
+  {
+   "rol": "Coordinador académico del laboratorio",
+   "dedicacion": "1 jornada completa",
+   "perfil": "Ingeniero eléctrico con experiencia docente y en operación de laboratorios; responsable de malla, evaluación, acreditación interna y relación con la VRIIC.",
+   "por_que": "Sin este rol, la oferta académica no se sostiene: los investigadores dictan, no coordinan. Es la primera contratación."
+  },
+  {
+   "rol": "Instructor técnico senior SATEC",
+   "dedicacion": "0,5 jornada + sesiones",
+   "perfil": "Ingeniero eléctrico con dominio de PAS, protocolos (IEC 61850, DNP3, 104, C37.118.2) y medición de calidad de energía. No requiere ser experto en SATEC de fábrica: la certificación se obtiene con el distribuidor.",
+   "por_que": "Es el perfil que hoy no existe en el laboratorio: sabe operar el equipo y sabe enseñarlo. Puede formarse internamente si hay alguien con base en protocolos."
+  },
+  {
+   "rol": "Ingeniero de laboratorio (ensayos y datos)",
+   "dedicacion": "1 jornada completa",
+   "perfil": "Ingeniero o técnico eléctrico que monta los bancos, conecta, cuida la seguridad de la sala y extrae los datos de cada sesión para que el alumno los use. También genera el material de casos.",
+   "por_que": "Cada curso produce datos; alguien tiene que convertirlos en material reutilizable o cada cohorte empieza de cero."
+  },
+  {
+   "rol": "Diseñador instruccional",
+   "dedicacion": "Por proyecto, 40–60 h por curso nuevo",
+   "perfil": "Profesional de educación de adultos con experiencia en competencias técnicas; arma objetivos, actividades y rúbricas, y verifica que la evaluación mida lo que el curso promete.",
+   "por_que": "La diferencia entre un curso de fabricante y un producto académico es la evaluación. Sin rúbricas, no hay certificación que valga."
+  },
+  {
+   "rol": "Comercial de formación",
+   "dedicacion": "0,5 jornada",
+   "perfil": "Perfil comercial B2B con cartera en utilities, EPCs y minería; vende cursos cerrados y diplomados a empresas, no a personas.",
+   "por_que": "El análisis previo es explícito: el riesgo de O10 es que 'canibaliza horas académicas y requiere gestión comercial constante'. El margen depende de la matrícula y la matrícula no llega sola."
+  },
+  {
+   "rol": "Alumno objetivo — perfil de entrada",
+   "dedicacion": "No aplica",
+   "perfil": "Tres perfiles distintos que no se pueden mezclar en la misma sala: (1) el ingeniero junior que necesita instrumento, (2) el operador experimentado que necesita protocolo, (3) el jefe de proyecto que necesita cumplimiento y no medición.",
+   "por_que": "Es el error de diseño más común en formación técnica: un solo curso para los tres. P1, P2 y P3 existen justamente porque los públicos no son intercambiables."
+  }
+ ],
+ "modelo_de_negocio": {
+  "tres_fuentes_de_ingreso": [
+   {
+    "fuente": "Académica abierta",
+    "que_es": "P1, P2 y P3 con matrícula individual",
+    "riesgo": "Estacional y sensible a la matrícula"
+   },
+   {
+    "fuente": "In-company y certificación",
+    "que_es": "P4 vendido a empresas",
+    "riesgo": "Depende de la red comercial"
+   },
+   {
+    "fuente": "Servicios que nacen del laboratorio",
+    "que_es": "Auditorías de calidad de energía (A1) y campañas de ensayo (A2–A5) con el mismo equipo",
+    "riesgo": "Compite por horas con la docencia"
+   }
+  ],
+  "por_que_el_tercero_importa": "El laboratorio no se paga solo con cursos. El análisis previo da a la auditoría de calidad de energía un ticket de USD 3.000–12.000 por sitio: un solo trabajo en terreno paga el semestre de un curso. La docencia da marca y canal; el servicio da caja.",
+  "lo_que_no_se_promete": [
+   "Acreditación ISO 17025: el análisis previo la puntúa tier C (score 69) con 18–36 meses y alta inversión. Esta propuesta no la incluye y no debería insinuarla.",
+   "Certificación de producto: mismo motivo.",
+   "Ensayos de inversores de potencia media o MW: el banco HIL es de 20 kW y sigue siendo de 20 kW después de esta propuesta."
+  ]
+ },
+ "riesgos": [
+  {
+   "riesgo": "Se compra el equipo y no se arma la malla",
+   "senal": "El equipo llega antes que el diseño instruccional",
+   "mitigacion": "No comprar el segundo lote hasta que P1 y P2 tengan su primera cohorte dictada y evaluada"
+  },
+  {
+   "riesgo": "El curso se convierte en demo de fabricante",
+   "senal": "La evaluación es un cuestionario de especificaciones",
+   "mitigacion": "Cada producto exige una entrega medible: informe de causa raíz, expediente de cumplimiento o configuración verificada en equipo"
+  },
+  {
+   "riesgo": "Canibaliza horas académicas",
+   "senal": "Los investigadores dictan más horas que las que el laboratorio factura",
+   "mitigacion": "Coordinador académico dedicado; los investigadores aportan contenido, no logística"
+  },
+  {
+   "riesgo": "Se promete más de lo que se puede acreditar",
+   "senal": "Un cliente pide un ensayo con validez regulatoria",
+   "mitigacion": "Declarar por escrito que los ensayos del laboratorio son de formación y verificación, no de acreditación ISO 17025"
+  },
+  {
+   "riesgo": "El precio se inventa",
+   "senal": "Se cotiza sin mirar las anclas de mercado",
+   "mitigacion": "Partir de CLP 1.800.000 / 156 h (diplomado PUCV) y CLP 450.000 / 10,5 h (curso corto), ya verificados"
+  }
+ ],
+ "secuencia": [
+  {
+   "fase": "0 · Definir",
+   "duracion": "4 semanas",
+   "entregable": "Malla de P1 a P4 con objetivos y evaluación; lista definitiva de equipos justificada contra esa malla",
+   "quien": "Coordinador académico + dirección"
+  },
+  {
+   "fase": "1 · Comprar el mínimo",
+   "duracion": "8–10 semanas (lead time de importación)",
+   "entregable": "B1, B2 y B4 instalados y operando; PAS funcionando en al menos un PC del laboratorio",
+   "quien": "CONECTA como suministrador e instalador"
+  },
+  {
+   "fase": "2 · Dictar la primera cohorte",
+   "duracion": "6 semanas",
+   "entregable": "P1 y P2 dictados, evaluados y con encuesta de alumnos; ajustes de malla",
+   "quien": "Instructor senior + ingeniero de laboratorio"
+  },
+  {
+   "fase": "3 · Abrir la venta cerrada",
+   "duracion": "Continuo desde el mes 5",
+   "entregable": "Dos P4 vendidos a EPC o utility; primer informe de auditoría facturado con el mismo equipo",
+   "quien": "Comercial de formación"
+  },
+  {
+   "fase": "4 · Completar el laboratorio",
+   "duracion": "Mes 7 en adelante",
+   "entregable": "B3 y B5; primera cohorte de P3",
+   "quien": "Dirección"
+  }
+ ],
+ "preguntas_abiertas": [
+  "¿El laboratorio es de la USACH o del equipo que lo arma? El modelo de convenio (laboratorio, PI, marca) está en la ruta de los 90 días y define quién es dueño de los equipos y de los ingresos.",
+  "¿La formación se factura por la universidad o por el laboratorio? Cambia el IVA, el margen y quién emite la certificación.",
+  "¿Quién compra los equipos: la universidad con presupuesto, el laboratorio con caja propia, o un tercero que arrienda el laboratorio?",
+  "¿Existe restricción de uso comercial de la marca USACH en cursos con precio? La VRIIC lo tiene que decir antes de armar el catálogo.",
+  "¿Qué contraprestación pide SATEC por la donación: visibilidad, casos de referencia, o una combinación? Conviene que lo diga por escrito antes de que el laboratorio comprometa espacio y horas."
+ ],
+ "equipos_solicitados": {
+  "para_que": "Lista de lo que se pide a SATEC para equipar los cinco bancos. Cada renglón traza a un banco y a los cursos que sin él no se pueden dictar. No incluye precios: la valorización la hace SATEC.",
+  "criterio_cantidad": "La cantidad sale de lo que el banco necesita para operar con un grupo a la vez, no de lo que se quisiera tener en el ideal. Es la solicitud mínima; si SATEC ofrece más, se recibe, pero no se pide.",
+  "filas": [
+   {
+    "cant": 2,
+    "equipo": "PM180",
+    "detalle": "Analizador PQ clase A + PMU + registrador de fallas en un equipo",
+    "banco": "B1, B3, B4, B5",
+    "cursos": [
+     "C1",
+     "C3",
+     "C4",
+     "C5",
+     "C6",
+     "C8"
+    ],
+    "imprescindible": true
+   },
+   {
+    "cant": 2,
+    "equipo": "EM235 PRO o PM335 PRO",
+    "detalle": "Medición AC + DC, 820 V directo, 1.500 V con VRM, Hall hasta 4.000 A",
+    "banco": "B2",
+    "cursos": [
+     "C2"
+    ],
+    "imprescindible": true
+   },
+   {
+    "cant": 2,
+    "equipo": "VRM",
+    "detalle": "Módulo de relación de tensión DC para sobre 820 V",
+    "banco": "B2",
+    "cursos": [
+     "C2"
+    ],
+    "imprescindible": true
+   },
+   {
+    "cant": 4,
+    "equipo": "Sensor Hall",
+    "detalle": "Pinza de corriente DC para el banco de medición DC (una por equipo y dos de repuesto)",
+    "banco": "B2",
+    "cursos": [
+     "C2"
+    ],
+    "imprescindible": true
+   },
+   {
+    "cant": 1,
+    "equipo": "PMU PRO",
+    "detalle": "Sincrofasores P/M-Class C37.118.1, 200/240 fps, PTP e IRIG-B",
+    "banco": "B3",
+    "cursos": [
+     "C3",
+     "C6"
+    ],
+    "imprescindible": true
+   },
+   {
+    "cant": 1,
+    "equipo": "RGM180 G3",
+    "detalle": "HMI táctil, 32 puertos RS-485 y 36 ETH, como consola de práctica",
+    "banco": "B4",
+    "cursos": [
+     "C4"
+    ],
+    "imprescindible": true
+   },
+   {
+    "cant": 1,
+    "equipo": "ETC One Plus",
+    "detalle": "Gateway de transporte y protocolos",
+    "banco": "B4",
+    "cursos": [
+     "C4"
+    ],
+    "imprescindible": true
+   },
+   {
+    "cant": 1,
+    "equipo": "BFM-DFR",
+    "detalle": "Registrador de fallas 40×In sobre secundario de TC de protección",
+    "banco": "B5",
+    "cursos": [
+     "C5"
+    ],
+    "imprescindible": true
+   },
+   {
+    "cant": 1,
+    "equipo": "BFM-II o BFM136",
+    "detalle": "Submedición multicircuito: 18×3f / 54×1f, facturación multicircuito",
+    "banco": "B1",
+    "cursos": [
+     "C7"
+    ],
+    "imprescindible": false
+   },
+   {
+    "cant": 2,
+    "equipo": "PM130 PLUS o EM132",
+    "detalle": "Medición compacta DIN, protocolo del ente en el equipo, DC por shunt",
+    "banco": "B4",
+    "cursos": [
+     "C4",
+     "C8"
+    ],
+    "imprescindible": false
+   }
+  ],
+  "software": [
+   {
+    "item": "PAS (Power Analysis Software)",
+    "cant": 2,
+    "detalle": "Licencia para las estaciones de configuración del laboratorio. Es lo que permite bajar, ordenar y analizar los registros que producen los cursos."
+   }
+  ],
+  "servicios": [
+   {
+    "item": "Contacto técnico de SATEC",
+    "detalle": "Una persona de referencia durante el primer año para dudas de configuración. No es soporte permanente ni visita en terreno."
+   }
+  ],
+  "no_se_pide": [
+   "Un banco de calibración completa con trazabilidad metrológica: el laboratorio no promete ser laboratorio de calibración.",
+   "Equipos de patio, transformadores de medida ni celdas: el laboratorio trabaja sobre secundario, no sobre alta tensión.",
+   "Software de simulación EMT: el laboratorio ya tiene su propia herramienta."
+  ],
+  "fuente": "Los modelos y sus especificaciones salen de la ficha de producto SATEC. Las cantidades salen de los cinco bancos del dato de laboratorio, no de una cotización."
+ }
+}
