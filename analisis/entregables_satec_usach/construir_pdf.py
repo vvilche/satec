@@ -162,7 +162,7 @@ def kpis(items):
 
 # ---------------------------------------------------------------- entregable CSES
 def doc_cses(lab, road):
-    firma_rol = "Universidad de Santiago de Chile · laboratorio de instrumentación"
+    firma_rol = "Universidad de Santiago de Chile · líder del laboratorio de instrumentación"
     cursos = road["cursos"]
     bancos = lab["laboratorio"]["bancos"]
 
@@ -210,7 +210,7 @@ def doc_cses(lab, road):
   "Laboratorio de instrumentación SATEC: propuesta, cursos y modelo",
   "Qué equipos, qué se enseña con ellos, a quién, y cómo se sostiene el laboratorio sin depender de una sola fuente de ingreso.",
   "Para",
-  f"<strong>Héctor Cheza y Carlos Fuentes</strong><br>Equipo del laboratorio<br><br>Documento de trabajo para la conversación con la USACH y con SATEC. Los cursos se plantean a la Universidad.",
+  f"<strong>Héctor Chávez y Carlos Fuentes</strong><br>Líderes del laboratorio de la USACH<br><br>Documento de trabajo para la conversación con la USACH y con SATEC. Los cursos se plantean a la Universidad.",
   "CONECTA Ingeniería no participa del modelo: el documento no incluye su rol.",
   FECHA)}
 

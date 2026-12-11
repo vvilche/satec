@@ -26,7 +26,7 @@ analisis/entregables_satec_usach/
   Entregable_SATEC_Edgar.pdf          10 páginas · 386.730 bytes
 ```
 
-**A Héctor Cheza y Carlos Fuentes** (15 pág.): resumen, los cinco bancos, los ocho cursos,
+**A Héctor Chávez y Carlos Fuentes** (15 pág.): resumen, los cinco bancos, los ocho cursos,
 cobertura normativa, oferta académica con anclas de precio, perfiles, roadmap de tres años,
 modelo y riesgos, decisiones pendientes con la USACH, y **anexo de equipos (sección 09)**.
 
@@ -87,7 +87,7 @@ a la página real, recorte por rol, y las cifras compartidas coincidentes.
 ## Pendiente
 
 - [ ] **Commitear.** Todo está sin commitear; 5 carpetas sin trackear.
-- [ ] ¿Carlos Fuentes firma también el de SATEC, o solo el de la USACH?
+- [ ] ¿Carlos Fuentes firma también el de SATEC, o solo el de la USACH? (hoy: solo el de la USACH)
 - [ ] Revisar "lo que no se pide" del anexo: es lectura del asistente sobre el inventario.
 - [ ] Horarios y calendario: se ven con la gente de la USACH, no se fijaron.
 - [ ] Cohorte y alumnos por curso son supuestos; solo el total 175 cuadra la suma.
@@ -103,4 +103,4 @@ a la página real, recorte por rol, y las cifras compartidas coincidentes.
 - `analisis/hmi_satec_dc/` — demo de HMI, línea aparte (pedido AES), no entra aquí.
 - `analisis/anexo_antecedentes_edag.txt` — línea EDAG, cerrada, no se envía.
 - `~/Documents/CSESLAB/informe/data/modelo.json` — se leyó para el contexto; **no tiene
-  datos del equipo humano** (ni Carlos Fuentes ni Héctor Cheza aparecen).
+  datos del equipo humano** (ni Carlos Fuentes ni Héctor Chávez aparecen).
