@@ -348,118 +348,54 @@ def doc_cses(lab, road):
 
 # ---------------------------------------------------------------- entregable SATEC
 def doc_satec(lab, road):
+    """Para SATEC: qué queremos hacer, qué cursos, y cuántos equipos. Nada más."""
     firma_rol = "Laboratorio de la Universidad de Santiago de Chile"
     cursos = road["cursos"]
-    pd = road["lo_que_pide_la_usach_y_lo_que_da"]
+    es = lab["equipos_solicitados"]
 
-    filas_eq = [[f'<strong>{e(x["equipo"])}</strong>', e(x["para_que"]),
-                 "".join(f'<span class="chip">{e(c)}</span>' for c in x["cursos"]), e(x["bancos"])]
-                for x in road["equipos_y_su_curso"]]
+    filas_cur = [[e(c["id"]), f'<strong>{e(c["nombre"])}</strong>', e(c["que_ensena"]),
+                  e(c["forma"])] for c in cursos]
 
-    filas_cursos = [[e(c["id"]), f'<strong>{e(c["nombre"])}</strong>', e(c["forma"]),
-                     e(c["cohortes_anio"]), e(c["alumnos"]), e(c["publico"])] for c in cursos]
-
-    a1 = road["roadmap"]["anio_1"]
-    filas_rm = [[e(m["mes"]), e(m["hito"]), f'<span class="num">{m["alumnos"]}</span>', e(m["equipo"])]
-                for m in a1]
-
-    filas_ley = [[f'<strong>{e(l["n"])}</strong>', e(l["que_exige"]),
-                  "".join(f'<span class="chip">{e(c)}</span>' for c in l["cursos"])]
-                 for l in road["cobertura_normativa"]["leyes"]]
+    # equipos: cantidad, equipo, para qué, cursos. Sin el bloque de software/servicios ni "lo que no se pide".
+    filas_eq = []
+    for f in es["filas"]:
+        marca = "" if f["imprescindible"] else ' <span class="chip">opcional</span>'
+        filas_eq.append([f'<span class="num">{f["cant"]}</span>',
+                         f'<strong>{e(f["equipo"])}</strong>{marca}',
+                         e(f["detalle"]),
+                         "".join(f'<span class="chip">{e(c)}</span>' for c in f["cursos"])])
+    tot = sum(f["cant"] for f in es["filas"])
+    imp = sum(f["cant"] for f in es["filas"] if f["imprescindible"])
 
     return f"""<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><style>{CSS}</style></head><body>
 {portada(
   "Laboratorio de la Universidad de Santiago · para SATEC",
-  "Roadmap de cursos: el mercado que abren los equipos donados",
-  "Cuántos ingenieros van a trabajar con equipos SATEC en tres años, en qué empresas, y qué van a pedir cuando vuelvan a su planta.",
+  "Lo que queremos hacer con los equipos SATEC",
+  "Un laboratorio en la Universidad de Santiago para enseñar medición eléctrica con equipos SATEC, y la lista de lo que se necesita para armarlo.",
   "Para",
-  f"<strong>Edgar</strong><br>SATEC<br><br>Los cursos son del laboratorio de la USACH.",
-  "Documento para conversación. No incluye precios de equipos ni compromisos de volumen, y no es una oferta vinculante.",
+  f"<strong>Edgar</strong><br>SATEC",
+  "Documento de conversación.",
   FECHA)}
 
 <div class="sec">
-<h2><span class="n">01</span>Qué se propone</h2>
-<p class="lead">Una donación de equipos al laboratorio de la USACH, a cambio de visibilidad y casos de referencia. Este documento muestra qué mercado abre esa donación, medido en ingenieros formados y en empresas alcanzadas.</p>
-{kpis([("Cursos", str(len(cursos)), "en el catálogo del año 1"),
-       ("Equipos", str(len(road["equipos_y_su_curso"])), "cada uno con curso asignado"),
-       ("Alumnos a 3 años", "400–480", "estimado"),
-       ("Leyes y normas", str(len(road["cobertura_normativa"]["leyes"])), "una por curso, mínimo")])}
-<div class="caja">
-  <div class="t">La tesis</div>
-  <p style="margin-bottom:0">{e(road['tesis']['en_una_frase'])}</p>
-</div>
-<h4>Contenido</h4>
-<div class="toc">
-  <div><span class="t">Qué se pide y qué se da</span><span class="pg">3</span></div>
-  <div><span class="t">Los equipos y el curso que los justifica</span><span class="pg">4</span></div>
-  <div><span class="t">Los cursos: alumnos, público y formato</span><span class="pg">5</span></div>
-  <div><span class="t">Por qué cada curso obliga a comprar un equipo</span><span class="pg">6</span></div>
-  <div><span class="t">El roadmap: cuánta gente y cuándo</span><span class="pg">7</span></div>
-  <div><span class="t">Qué no se pide ni se acepta</span><span class="pg">8</span></div>
-  <div><span class="t">Anexo: equipos solicitados</span><span class="pg">9</span></div>
-</div>
+<h2><span class="n">01</span>Lo que queremos hacer</h2>
+<p class="lead">Queremos armar un laboratorio de medición eléctrica dentro del laboratorio de la Universidad de Santiago de Chile, con equipos SATEC, y dictar cursos sobre esos equipos.</p>
+<p>La universidad pone el laboratorio, el espacio y la infraestructura eléctrica. SATEC pone los instrumentos. Los cursos los dicta la universidad y quedan en su oferta académica.</p>
+<p style="margin-bottom:0">La idea es simple: que el alumno aprenda con el equipo en la mano. Hoy no hay analizadores de clase A en el laboratorio, la instrumentación de PMU está incompleta y el sistema de supervisión necesita actualizarse a IEC 61850. Con los equipos SATEC esas tres brechas se cierran y los cursos se pueden dictar.</p>
 </div>
 
 <div class="sec">
-<h2><span class="n">02</span>Qué se pide y qué se da</h2>
-<p class="lead">{e(pd['descrito'])}</p>
-<h4>Lo que se pide</h4>
-<ul>{''.join(f'<li>{e(x)}</li>' for x in pd['pide'])}</ul>
-<h4>Lo que se da</h4>
-<ul>{''.join(f'<li>{e(x)}</li>' for x in pd['da'])}</ul>
-<div class="caja verde">
-  <div class="t">El ciclo comercial</div>
-  <p style="margin-bottom:0">La donación construye el canal. Los cursos califican el canal: cada alumno que sale del laboratorio tocó el equipo y no necesita que le vendan la marca. El alumno que sale del laboratorio vuelve a su empresa y pide el instrumento. La donación se sostiene en que ese ciclo exista.</p>
-</div>
+<h2><span class="n">02</span>Los cursos</h2>
+<p class="lead">{len(cursos)} cursos, cada uno apoyado en un equipo del catálogo SATEC. El alumno no sale sabiendo citar la norma: sale sabiendo qué medir y con qué instrumento.</p>
+{tabla(["", "Curso", "Qué enseña", "Forma"], filas_cur)}
 </div>
 
 <div class="sec">
-<h2><span class="n">03</span>Los equipos y el curso que los justifica</h2>
-<p class="lead">Ningún equipo entra al laboratorio sin un curso que lo use. Eso hace que la donación sea verificable: si el curso se dicta, el equipo trabaja.</p>
-{tabla(["Equipo", "Para qué sirve", "Cursos", "Banco"], filas_eq)}
-</div>
-
-<div class="sec">
-<h2><span class="n">04</span>Los cursos</h2>
-<p class="lead">Ocho cursos, cuatro públicos distintos, todos sobre equipo SATEC. Cada curso tiene una norma chilena detrás que obliga a medir.</p>
-{tabla(["", "Curso", "Forma", "Cohortes/año", "Alumnos", "Público"], filas_cursos)}
-</div>
-
-<div class="sec">
-<h2><span class="n">05</span>Por qué cada curso obliga a comprar un equipo</h2>
-<p class="lead">Cada curso se ancla en una ley o norma que exige medición. El alumno no sale sabiendo citar el artículo: sale sabiendo qué tiene que medir y con qué.</p>
-{tabla(["Ley o norma", "Qué exige", "Cursos"], filas_ley)}
-<div class="caja">
-  <div class="t">El caso más directo</div>
-  <p style="margin-bottom:0">La norma técnica de servicios complementarios reconoce como costo de inversión eficiente los equipos de medición que permitan verificar la disponibilidad del servicio y el cumplimiento efectivo. Es decir: el instrumento que mide el servicio es parte del costo que el coordinado puede justificar ante el Coordinador. El curso asociado enseña a usarlo.</p>
-</div>
-</div>
-
-<div class="sec">
-<h2><span class="n">06</span>El roadmap: cuánta gente y cuándo</h2>
-<p class="lead">Año 1 mes a mes. {e(road['roadmap']['nota_cohortes'])}</p>
-{tabla(["Mes", "Hito", "Alumnos", "Equipo en uso"], filas_rm)}
-<div class="caja verde">
-  <div class="t">Acumulado</div>
-  <p style="margin-bottom:0">{e(road['roadmap']['acumulado_3_anios'])}</p>
-</div>
-</div>
-
-<div class="sec">
-<h2><span class="n">07</span>Qué no se pide ni se acepta en la primera ronda</h2>
-<ul>{''.join(f'<li>{e(x)}</li>' for x in pd['lo_que_no_se_pide_ni_se_acepta_en_la_primera_ronda'])}</ul>
-<h4>Advertencias</h4>
-<ul>{''.join(f'<li>{e(x)}</li>' for x in road['advertencias'])}</ul>
-<div class="caja ambar">
-  <div class="t">Una precisión sobre la donación</div>
-  <p style="margin-bottom:0">El tratamiento tributario de una donación a una universidad sin fines de lucro tiene reglas propias. No corresponde afirmar aquí que la operación no tiene costo tributario: eso lo confirma el área jurídica de la Universidad por escrito, y conviene tenerlo antes de firmar.</p>
-</div>
-</div>
-
-<div class="sec">
-<h2><span class="n">08</span>Anexo: equipos solicitados</h2>
-<p class="lead">Lo que se pide, con cantidad y destino. Cada equipo tiene un curso asignado: si el curso se dicta, el equipo trabaja. La valorización queda de su lado.</p>
-{tabla_equipos(lab)}
+<h2><span class="n">03</span>Los equipos que necesitamos</h2>
+<p class="lead">{len(es["filas"])} renglones, <strong>{tot} unidades</strong>, de las cuales <strong>{imp} son imprescindibles</strong>. Cada equipo tiene un curso asignado: sin ese equipo, ese curso no se puede dictar.</p>
+{tabla(["Cant.", "Equipo", "Especificación", "Cursos"], filas_eq)}
+<p>{e(es["criterio_cantidad"])}</p>
+<p style="margin-bottom:0">Además de los equipos, necesitamos <strong>{es["software"][0]["cant"]} licencias de {e(es["software"][0]["item"])}</strong> para las estaciones de configuración, y un <strong>contacto técnico de SATEC</strong> durante el primer año para dudas de configuración.</p>
 <div class="firma">
   <p>Quedamos atentos a sus comentarios.</p>
   <div class="nom">Víctor Vilche Díaz</div>
@@ -467,7 +403,6 @@ def doc_satec(lab, road):
 </div>
 </div>
 </body></html>"""
-
 
 def html_a_pdf(html, ruta_pdf):
     with tempfile.TemporaryDirectory() as tmp:

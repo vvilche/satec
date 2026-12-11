@@ -382,8 +382,7 @@
   "¿El laboratorio es de la USACH o del equipo que lo arma? El modelo de convenio (laboratorio, PI, marca) está en la ruta de los 90 días y define quién es dueño de los equipos y de los ingresos.",
   "¿La formación se factura por la universidad o por el laboratorio? Cambia el IVA, el margen y quién emite la certificación.",
   "¿Quién compra los equipos: la universidad con presupuesto, el laboratorio con caja propia, o un tercero que arrienda el laboratorio?",
-  "¿Existe restricción de uso comercial de la marca USACH en cursos con precio? La VRIIC lo tiene que decir antes de armar el catálogo.",
-  "¿Qué contraprestación pide SATEC por la donación: visibilidad, casos de referencia, o una combinación? Conviene que lo diga por escrito antes de que el laboratorio comprometa espacio y horas."
+  "¿Existe restricción de uso comercial de la marca USACH en cursos con precio? La VRIIC lo tiene que decir antes de armar el catálogo."
  ],
  "equipos_solicitados": {
   "para_que": "Lista de lo que se pide a SATEC para equipar los cinco bancos. Cada renglón traza a un banco y a los cursos que sin él no se pueden dictar. No incluye precios: la valorización la hace SATEC.",
