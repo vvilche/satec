@@ -1,0 +1,850 @@
+<!doctype html><html lang='es'><head><meta charset='utf-8'>
+<title>Levantamiento correctivo SATEC EM235 PRO — Andes Solar III</title>
+<style>
+:root{--bg:#0e1116;--panel:#151a21;--line:#232b36;--txt:#d7dee7;--dim:#8b97a6;
+--accent:#4da3ff;--ok:#39a06a;--warn:#c8871a;--bad:#c0392b;--mono:ui-monospace,SFMono-Regular,Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);
+font:15px/1.55 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:40px 28px 80px}
+h1{font-size:26px;margin:0 0 6px;font-weight:650;letter-spacing:-.01em}
+h2{font-size:17px;margin:44px 0 14px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;
+color:var(--dim);border-bottom:1px solid var(--line);padding-bottom:8px}
+.sub{color:var(--dim);font-size:13.5px;margin-bottom:4px}
+.src{color:#5c6674;font-size:12px;font-family:var(--mono)}
+.grid{display:grid;gap:14px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:1fr 1fr}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+.kpi .v{font-size:27px;font-weight:650;font-family:var(--mono);letter-spacing:-.02em}
+.kpi .l{font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+.kpi .n{font-size:12.5px;color:#7d8896;margin-top:6px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;font-weight:600;color:var(--dim);font-size:11.5px;text-transform:uppercase;
+letter-spacing:.05em;border-bottom:1px solid var(--line);padding:8px 10px}
+td{padding:8px 10px;border-bottom:1px solid #1b222b;vertical-align:top}
+td.n{text-align:right;font-family:var(--mono)}
+tr:hover td{background:#181e26}
+.tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.08em;padding:2px 7px;border-radius:4px;color:#fff}
+details{background:var(--panel);border:1px solid var(--line);border-radius:9px;margin-bottom:9px;overflow:hidden}
+summary{cursor:pointer;padding:13px 17px;font-size:14px;font-weight:550;list-style:none;display:flex;gap:10px;align-items:baseline}
+summary::-webkit-details-marker{display:none}
+summary:hover{background:#191f27}
+summary .id{font-family:var(--mono);font-size:12px;color:var(--dim);min-width:30px}
+summary .cnt{font-family:var(--mono);font-size:12.5px;color:var(--accent);margin-left:auto}
+details[open] summary{border-bottom:1px solid var(--line)}
+.body{padding:13px 17px 15px;font-size:13.8px;color:#bfc9d4}
+.body h4{margin:14px 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--dim)}
+.body h4:first-child{margin-top:0}
+ul{margin:6px 0 0 0;padding-left:20px}
+li{margin:5px 0}
+.hi{color:var(--accent)}
+.bad{color:var(--bad)}.warn{color:var(--warn)}.ok{color:var(--ok)}
+.pill{font-family:var(--mono);font-size:12px;background:#1d2531;border:1px solid var(--line);
+padding:2px 8px;border-radius:20px;color:#a9b6c5}
+.bar{height:8px;border-radius:4px;background:#222a34;overflow:hidden;min-width:120px}
+.bar>i{display:block;height:100%;background:var(--accent)}
+.foot{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:#5c6674}
+.verdict{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.verdict div{padding:9px 11px;border-radius:7px;font-size:13px;background:#10151c;border-left:3px solid var(--line)}
+.verdict .r{border-left-color:var(--ok)}
+.verdict .c{border-left-color:var(--bad)}
+.verdict b{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);margin-bottom:3px}
+.diag-grid{display:grid;grid-template-columns:minmax(0,420px) 1fr;gap:16px;align-items:start}
+.diag-full{margin-bottom:14px}
+.diag-full svg{display:block;border:1px solid var(--line);border-radius:8px;background:#0b0e13}
+.diag svg{display:block;border:1px solid var(--line);border-radius:8px;background:#0b0e13}
+@media(max-width:820px){.diag-grid{grid-template-columns:1fr}}
+</style></head><body><div class='wrap'>
+<h1>Levantamiento correctivo medidores SATEC EM235 PRO — Andes Solar III</h1>
+<div class='sub'>106 medidores reportados · 87 identificables en la planilla del cliente · 25 equipos nuevos comprados (OC P02502)</div>
+<div class='sub'>Andes Solar III SpA / AES Andes S.A. (proyecto 7094-00) · Planta solar Andes Solar III, Región de Antofagasta</div>
+<div class='src'>Equipo: SATEC EM235 PRO · PRO-EM235-PQ-HACS-50HZ-ACDC-EN · DIN rail · PQ Analyzer · entradas HACS/DC · 50 Hz · AC/DC</div>
+<div class='grid g3' style='margin-top:16px'>
+<div class='card kpi'><div class='l'>Medidores identificables</div><div class='v'>87</div><div class='n'>filas con datos en la planilla (PV 50 + Bat 37). El cliente declara 106; faltan 19 por conciliar.</div></div>
+<div class='card kpi'><div class='l'>Con condición asignada</div><div class='v'>87</div><div class='n'>suma exacta de las 6 condiciones del análisis (derivada de la tabla, no escrita a mano)</div></div>
+<div class='card kpi'><div class='l'>Equipos de reemplazo comprados</div><div class='v'>25</div><div class='n'>OC P02502 · neto US$ 14.961,38 · US$ 598,46/u · confirmada (purchase), sin factura</div></div>
+</div>
+<h2>Matriz de condiciones: qué puede tener cada medidor y qué se prueba</h2>
+<div class='card' style='padding:0'><table><tr><th>#</th><th>Condición</th><th style='text-align:right'>n</th><th>Causa que declara la planilla</th><th>% del diagnóstico</th></tr>
+<tr><td class='n'>C1</td><td><b>Medidor en 0</b></td><td class='n'>29</td><td>Falla en la fuente</td><td><div class='bar'><i style='width:33.3%'></i></div><span class='src'>33.3 %</span></td></tr>
+<tr><td class='n'>C2</td><td><b>Desviación alta respecto al valor de referencia</b></td><td class='n'>28</td><td>Parametrización o falla equipos TP-TC</td><td><div class='bar'><i style='width:32.2%'></i></div><span class='src'>32.2 %</span></td></tr>
+<tr><td class='n'>C3</td><td><b>Signo opuesto</b></td><td class='n'>10</td><td>Parametrización o falla equipos TP-TC</td><td><div class='bar'><i style='width:11.5%'></i></div><span class='src'>11.5 %</span></td></tr>
+<tr><td class='n'>C4</td><td><b>Lectura casi constante</b></td><td class='n'>2</td><td>Parametrización o falla equipos TP-TC</td><td><div class='bar'><i style='width:2.3%'></i></div><span class='src'>2.3 %</span></td></tr>
+<tr><td class='n'>C5</td><td><b>Sin registros del medidor</b></td><td class='n'>16</td><td>Faltan registros en el historiador</td><td><div class='bar'><i style='width:18.4%'></i></div><span class='src'>18.4 %</span></td></tr>
+<tr><td class='n'>C6</td><td><b>Ambas fuentes en 0</b></td><td class='n'>2</td><td>Faltan registros en el historiador / diferencia del lado SCADA</td><td><div class='bar'><i style='width:2.3%'></i></div><span class='src'>2.3 %</span></td></tr>
+<tr><td></td><td><b>Total</b></td><td class='n'><b>87</b></td><td></td><td></td></tr>
+</table></div>
+<div class='src'>n = filas reales de la planilla Medidores_en_falla_01112026.xlsx. La planilla se usa como INSUMO DE FALLAS POTENCIALES; no es una lista de medidores a cambiar.</div>
+<h2>Cómo es el medidor — SATEC EM235 PRO</h2>
+<div class='card'>
+<svg viewBox='0 0 960 470' width='100%' role='img' aria-label='Medidor SATEC EM235 PRO, puntos de medición '>
+<rect width='960' height='470' fill='#0b0e13'/>
+<text x='40' y='30' font-size='14' fill='#d7dee7' text-anchor='start' font-weight='650' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">SATEC EM235 PRO · DIN rail · 1.77" TFT · 50 Hz · AC/DC</text>
+<rect x='36' y='112' width='400' height='18' rx='2' fill='#1b222b' stroke='#2a3340'/>
+<circle cx='50' cy='121' r='2' fill='#2a3340'/>
+<circle cx='90' cy='121' r='2' fill='#2a3340'/>
+<circle cx='130' cy='121' r='2' fill='#2a3340'/>
+<circle cx='170' cy='121' r='2' fill='#2a3340'/>
+<circle cx='210' cy='121' r='2' fill='#2a3340'/>
+<circle cx='250' cy='121' r='2' fill='#2a3340'/>
+<circle cx='290' cy='121' r='2' fill='#2a3340'/>
+<circle cx='330' cy='121' r='2' fill='#2a3340'/>
+<circle cx='370' cy='121' r='2' fill='#2a3340'/>
+<circle cx='410' cy='121' r='2' fill='#2a3340'/>
+<rect x='70' y='48' width='250' height='228' rx='6' fill='#11161d' stroke='#2f3946' stroke-width='1.5'/>
+<rect x='80' y='58' width='230' height='208' rx='3' fill='#0c1016' stroke='#394452'/>
+<rect x='86' y='150' width='8' height='80' rx='2' fill='#8f9aa8' fill-opacity='.25'/>
+<rect x='100' y='74' width='96' height='120' rx='2' fill='#f0f3f6' stroke='#e08a2e' stroke-width='1.2'/>
+<rect x='100' y='74' width='96' height='14' fill='#dfe3e8'/>
+<text x='104' y='84' font-size='8' fill='#333' text-anchor='start' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">V1 V2 V3</text>
+<circle cx='132' cy='126' r='19' fill='none' stroke='#e07a2e' stroke-width='5'/>
+<circle cx='132' cy='126' r='19' fill='none' stroke='#c0392b' stroke-width='5' stroke-dasharray='30 90' stroke-dashoffset='-36'/>
+<circle cx='132' cy='126' r='19' fill='none' stroke='#3f7fd0' stroke-width='5' stroke-dasharray='20 100' stroke-dashoffset='-66'/>
+<circle cx='132' cy='126' r='8' fill='#f0f3f6'/>
+<rect x='160' y='112' width='30' height='4.5' rx='1' fill='#7d8a99'/>
+<rect x='160' y='123' width='22' height='4.5' rx='1' fill='#7d8a99'/>
+<rect x='160' y='134' width='26' height='4.5' rx='1' fill='#7d8a99'/>
+<rect x='160' y='145' width='16' height='4.5' rx='1' fill='#7d8a99'/>
+<text x='104' y='188' font-size='8' fill='#444' text-anchor='start' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">P  kWh</text>
+<rect x='208' y='84' width='28' height='18' rx='3' fill='#1c2530' stroke='#3a4656'/>
+<text x='222' y='96.5' font-size='9' fill='#9aa7b6' text-anchor='middle' font-weight='700' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">▲</text>
+<rect x='208' y='112' width='28' height='18' rx='3' fill='#1c2530' stroke='#3a4656'/>
+<text x='222' y='124.5' font-size='9' fill='#9aa7b6' text-anchor='middle' font-weight='700' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">▼</text>
+<rect x='208' y='140' width='28' height='18' rx='3' fill='#1c2530' stroke='#3a4656'/>
+<text x='222' y='152.5' font-size='9' fill='#9aa7b6' text-anchor='middle' font-weight='700' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">◀</text>
+<rect x='208' y='168' width='28' height='18' rx='3' fill='#1c2530' stroke='#3a4656'/>
+<text x='222' y='180.5' font-size='9' fill='#9aa7b6' text-anchor='middle' font-weight='700' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">✓</text>
+<circle cx='222' cy='216' r='3.5' fill='#39a06a'/>
+<circle cx='222' cy='230' r='3.5' fill='#c8871a'/>
+<text x='222' y='252' font-size='8' fill='#6b7887' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">RUN / COM</text>
+<rect x='330' y='58' width='24' height='208' rx='3' fill='#0d1218' stroke='#2a3340' stroke-dasharray='4 3'/>
+<rect x='333' y='64' width='5' height='196' rx='2' fill='#161c24' stroke='#232b36'/>
+<rect x='340' y='64' width='5' height='196' rx='2' fill='#161c24' stroke='#232b36'/>
+<rect x='347' y='64' width='5' height='196' rx='2' fill='#161c24' stroke='#232b36'/>
+<text x='330' y='284' font-size='9' fill='#55606d' text-anchor='start' font-weight='500' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">hasta 4 módulos (opcional)</text>
+<rect x='36' y='300' width='888' height='150' rx='6' fill='#0f141a' stroke='#2f3946'/>
+<text x='52' y='322' font-size='11' fill='#8b97a6' text-anchor='start' font-weight='650' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">vista trasera — borneras</text>
+<text x='60' y='344' font-size='9' fill='#6b7887' text-anchor='start' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">COM1 · RS-485</text>
+<text x='160' y='344' font-size='9' fill='#6b7887' text-anchor='start' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">ALIMENTACIÓN</text>
+<text x='270' y='344' font-size='9' fill='#6b7887' text-anchor='start' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">TENSIÓN</text>
+<text x='410' y='344' font-size='9' fill='#6b7887' text-anchor='start' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">CORRIENTE (HACS / DC · TC 1A/5A)</text>
+<rect x='60' y='352' width='26' height='26' rx='3' fill='#7d8a99' fill-opacity='.10' stroke='#7d8a99' stroke-opacity='.35' stroke-width='1'/><text x='73.0' y='392' font-size='11' fill='#5f6b78' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">R+</text>
+<rect x='94' y='352' width='26' height='26' rx='3' fill='#7d8a99' fill-opacity='.10' stroke='#7d8a99' stroke-opacity='.35' stroke-width='1'/><text x='107.0' y='392' font-size='11' fill='#5f6b78' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">R-</text>
+<rect x='160' y='352' width='26' height='26' rx='3' fill='#e0a63a' fill-opacity='.10' stroke='#e0a63a' stroke-opacity='.35' stroke-width='1'/><text x='173.0' y='392' font-size='11' fill='#5f6b78' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">L/+</text>
+<rect x='194' y='352' width='26' height='26' rx='3' fill='#e0a63a' fill-opacity='.10' stroke='#e0a63a' stroke-opacity='.35' stroke-width='1'/><text x='207.0' y='392' font-size='11' fill='#5f6b78' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">N/-</text>
+<rect x='270' y='352' width='26' height='26' rx='3' fill='#4da3ff' fill-opacity='.10' stroke='#4da3ff' stroke-opacity='.35' stroke-width='1'/><text x='283.0' y='392' font-size='11' fill='#5f6b78' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">V1</text>
+<rect x='304' y='352' width='26' height='26' rx='3' fill='#4da3ff' fill-opacity='.10' stroke='#4da3ff' stroke-opacity='.35' stroke-width='1'/><text x='317.0' y='392' font-size='11' fill='#5f6b78' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">V2</text>
+<rect x='338' y='352' width='26' height='26' rx='3' fill='#4da3ff' fill-opacity='.10' stroke='#4da3ff' stroke-opacity='.35' stroke-width='1'/><text x='351.0' y='392' font-size='11' fill='#5f6b78' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">V3</text>
+<rect x='372' y='352' width='26' height='26' rx='3' fill='#4da3ff' fill-opacity='.10' stroke='#4da3ff' stroke-opacity='.35' stroke-width='1'/><text x='385.0' y='392' font-size='11' fill='#5f6b78' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">VN</text>
+<rect x='410' y='352' width='26' height='26' rx='3' fill='#39a06a' fill-opacity='.10' stroke='#39a06a' stroke-opacity='.35' stroke-width='1'/><text x='423.0' y='392' font-size='11' fill='#5f6b78' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">I1+</text>
+<rect x='450' y='352' width='26' height='26' rx='3' fill='#39a06a' fill-opacity='.10' stroke='#39a06a' stroke-opacity='.35' stroke-width='1'/><text x='463.0' y='392' font-size='11' fill='#5f6b78' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">I1-</text>
+<rect x='490' y='352' width='26' height='26' rx='3' fill='#39a06a' fill-opacity='.10' stroke='#39a06a' stroke-opacity='.35' stroke-width='1'/><text x='503.0' y='392' font-size='11' fill='#5f6b78' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">I2+</text>
+<rect x='530' y='352' width='26' height='26' rx='3' fill='#39a06a' fill-opacity='.10' stroke='#39a06a' stroke-opacity='.35' stroke-width='1'/><text x='543.0' y='392' font-size='11' fill='#5f6b78' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">I2-</text>
+<rect x='570' y='352' width='26' height='26' rx='3' fill='#39a06a' fill-opacity='.10' stroke='#39a06a' stroke-opacity='.35' stroke-width='1'/><text x='583.0' y='392' font-size='11' fill='#5f6b78' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">I3+</text>
+<rect x='610' y='352' width='26' height='26' rx='3' fill='#39a06a' fill-opacity='.10' stroke='#39a06a' stroke-opacity='.35' stroke-width='1'/><text x='623.0' y='392' font-size='11' fill='#5f6b78' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">I3-</text>
+<rect x='650' y='352' width='26' height='26' rx='3' fill='#2f6f52' fill-opacity='.10' stroke='#2f6f52' stroke-opacity='.35' stroke-width='1'/><text x='663.0' y='392' font-size='11' fill='#5f6b78' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">I4+</text>
+<rect x='690' y='352' width='26' height='26' rx='3' fill='#2f6f52' fill-opacity='.10' stroke='#2f6f52' stroke-opacity='.35' stroke-width='1'/><text x='703.0' y='392' font-size='11' fill='#5f6b78' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">I4-</text>
+<text x='662' y='406' font-size='8' fill='#55606d' text-anchor='middle' font-weight='500' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">opcional</text>
+<text x='52' y='436' font-size='9' fill='#55606d' text-anchor='start' font-weight='500' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">Disposición según quickstart PM335 PRO BG0635 rev A2 fig. 2 (serie PRO). El EM235 del cliente: entradas HACS/DC de 40 mA, no TC 5A.</text>
+<text x='52' y='452' font-size='9' fill='#55606d' text-anchor='start' font-weight='500' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">Alimentación 88-264 V AC / 90-290 V DC (módulo AC/DC) o 24 V DC (9-36 V DC, módulo). RS-485: 19200 bps, addr 1 · IP 192.168.0.203 · TCP 502.</text>
+</svg>
+<div class='src' style='margin-top:10px'>Esquema propio del frente y la vista trasera. Disposición de borneras según manual de instalación/quickstart PM335 PRO (BG0635 rev A2, fig. 2) que comparte la serie PRO; frente y pantalla 1,77" según datasheet EM235/PM335 PRO (ago-2025). El EM235 PRO del cliente usa entradas HACS/DC (40 mA).</div></div>
+<h2>Qué probar, si es reparable, cuándo se cambia y qué se mejora</h2>
+<details>
+<summary><span class='id'>C1</span><span>Medidor en 0</span><span class='cnt'>29 medidores</span></summary>
+<div class='body'>
+<div class='diag-full'><svg viewBox='0 0 960 470' width='100%' role='img' aria-label='Medidor SATEC EM235 PRO, puntos de medición C1'>
+<rect width='960' height='470' fill='#0b0e13'/>
+<text x='40' y='30' font-size='14' fill='#d7dee7' text-anchor='start' font-weight='650' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">SATEC EM235 PRO · DIN rail · 1.77" TFT · 50 Hz · AC/DC</text>
+<text x='920' y='30' font-size='13' fill='#ffd24d' text-anchor='end' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">se mide: C1</text>
+<rect x='36' y='112' width='400' height='18' rx='2' fill='#1b222b' stroke='#2a3340'/>
+<circle cx='50' cy='121' r='2' fill='#2a3340'/>
+<circle cx='90' cy='121' r='2' fill='#2a3340'/>
+<circle cx='130' cy='121' r='2' fill='#2a3340'/>
+<circle cx='170' cy='121' r='2' fill='#2a3340'/>
+<circle cx='210' cy='121' r='2' fill='#2a3340'/>
+<circle cx='250' cy='121' r='2' fill='#2a3340'/>
+<circle cx='290' cy='121' r='2' fill='#2a3340'/>
+<circle cx='330' cy='121' r='2' fill='#2a3340'/>
+<circle cx='370' cy='121' r='2' fill='#2a3340'/>
+<circle cx='410' cy='121' r='2' fill='#2a3340'/>
+<rect x='70' y='48' width='250' height='228' rx='6' fill='#11161d' stroke='#2f3946' stroke-width='1.5'/>
+<rect x='80' y='58' width='230' height='208' rx='3' fill='#0c1016' stroke='#394452'/>
+<rect x='86' y='150' width='8' height='80' rx='2' fill='#8f9aa8' fill-opacity='.25'/>
+<rect x='100' y='74' width='96' height='120' rx='2' fill='#f0f3f6' stroke='#e08a2e' stroke-width='1.2'/>
+<rect x='100' y='74' width='96' height='14' fill='#dfe3e8'/>
+<text x='104' y='84' font-size='8' fill='#333' text-anchor='start' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">V1 V2 V3</text>
+<circle cx='132' cy='126' r='19' fill='none' stroke='#e07a2e' stroke-width='5'/>
+<circle cx='132' cy='126' r='19' fill='none' stroke='#c0392b' stroke-width='5' stroke-dasharray='30 90' stroke-dashoffset='-36'/>
+<circle cx='132' cy='126' r='19' fill='none' stroke='#3f7fd0' stroke-width='5' stroke-dasharray='20 100' stroke-dashoffset='-66'/>
+<circle cx='132' cy='126' r='8' fill='#f0f3f6'/>
+<rect x='160' y='112' width='30' height='4.5' rx='1' fill='#7d8a99'/>
+<rect x='160' y='123' width='22' height='4.5' rx='1' fill='#7d8a99'/>
+<rect x='160' y='134' width='26' height='4.5' rx='1' fill='#7d8a99'/>
+<rect x='160' y='145' width='16' height='4.5' rx='1' fill='#7d8a99'/>
+<text x='104' y='188' font-size='8' fill='#444' text-anchor='start' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">P  kWh</text>
+<rect x='208' y='84' width='28' height='18' rx='3' fill='#1c2530' stroke='#3a4656'/>
+<text x='222' y='96.5' font-size='9' fill='#9aa7b6' text-anchor='middle' font-weight='700' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">▲</text>
+<rect x='208' y='112' width='28' height='18' rx='3' fill='#1c2530' stroke='#3a4656'/>
+<text x='222' y='124.5' font-size='9' fill='#9aa7b6' text-anchor='middle' font-weight='700' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">▼</text>
+<rect x='208' y='140' width='28' height='18' rx='3' fill='#1c2530' stroke='#3a4656'/>
+<text x='222' y='152.5' font-size='9' fill='#9aa7b6' text-anchor='middle' font-weight='700' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">◀</text>
+<rect x='208' y='168' width='28' height='18' rx='3' fill='#1c2530' stroke='#3a4656'/>
+<text x='222' y='180.5' font-size='9' fill='#9aa7b6' text-anchor='middle' font-weight='700' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">✓</text>
+<circle cx='222' cy='216' r='3.5' fill='#39a06a'/>
+<circle cx='222' cy='230' r='3.5' fill='#c8871a'/>
+<text x='222' y='252' font-size='8' fill='#6b7887' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">RUN / COM</text>
+<rect x='330' y='58' width='24' height='208' rx='3' fill='#0d1218' stroke='#2a3340' stroke-dasharray='4 3'/>
+<rect x='333' y='64' width='5' height='196' rx='2' fill='#161c24' stroke='#232b36'/>
+<rect x='340' y='64' width='5' height='196' rx='2' fill='#161c24' stroke='#232b36'/>
+<rect x='347' y='64' width='5' height='196' rx='2' fill='#161c24' stroke='#232b36'/>
+<text x='330' y='284' font-size='9' fill='#55606d' text-anchor='start' font-weight='500' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">hasta 4 módulos (opcional)</text>
+<rect x='36' y='300' width='888' height='150' rx='6' fill='#0f141a' stroke='#2f3946'/>
+<text x='52' y='322' font-size='11' fill='#8b97a6' text-anchor='start' font-weight='650' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">vista trasera — borneras</text>
+<rect x='149' y='333' width='82' height='66' rx='5' fill='none' stroke='#ffd24d' stroke-width='2' stroke-dasharray='5 3'/>
+<text x='60' y='344' font-size='9' fill='#6b7887' text-anchor='start' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">COM1 · RS-485</text>
+<text x='160' y='344' font-size='9' fill='#6b7887' text-anchor='start' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">ALIMENTACIÓN</text>
+<text x='270' y='344' font-size='9' fill='#6b7887' text-anchor='start' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">TENSIÓN</text>
+<text x='410' y='344' font-size='9' fill='#6b7887' text-anchor='start' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">CORRIENTE (HACS / DC · TC 1A/5A)</text>
+<rect x='60' y='352' width='26' height='26' rx='3' fill='#7d8a99' fill-opacity='.10' stroke='#7d8a99' stroke-opacity='.35' stroke-width='1'/><text x='73.0' y='392' font-size='11' fill='#5f6b78' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">R+</text>
+<rect x='94' y='352' width='26' height='26' rx='3' fill='#7d8a99' fill-opacity='.10' stroke='#7d8a99' stroke-opacity='.35' stroke-width='1'/><text x='107.0' y='392' font-size='11' fill='#5f6b78' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">R-</text>
+<rect x='158' y='350' width='30' height='30' rx='4' fill='none' stroke='#ffd24d' stroke-width='2'/><rect x='160' y='352' width='26' height='26' rx='3' fill='#e0a63a' fill-opacity='.45' stroke='#e0a63a' stroke-width='1.4'/><text x='173.0' y='392' font-size='11' fill='#ffd24d' text-anchor='middle' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">L/+</text>
+<rect x='192' y='350' width='30' height='30' rx='4' fill='none' stroke='#ffd24d' stroke-width='2'/><rect x='194' y='352' width='26' height='26' rx='3' fill='#e0a63a' fill-opacity='.45' stroke='#e0a63a' stroke-width='1.4'/><text x='207.0' y='392' font-size='11' fill='#ffd24d' text-anchor='middle' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">N/-</text>
+<rect x='270' y='352' width='26' height='26' rx='3' fill='#4da3ff' fill-opacity='.10' stroke='#4da3ff' stroke-opacity='.35' stroke-width='1'/><text x='283.0' y='392' font-size='11' fill='#5f6b78' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">V1</text>
+<rect x='304' y='352' width='26' height='26' rx='3' fill='#4da3ff' fill-opacity='.10' stroke='#4da3ff' stroke-opacity='.35' stroke-width='1'/><text x='317.0' y='392' font-size='11' fill='#5f6b78' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">V2</text>
+<rect x='338' y='352' width='26' height='26' rx='3' fill='#4da3ff' fill-opacity='.10' stroke='#4da3ff' stroke-opacity='.35' stroke-width='1'/><text x='351.0' y='392' font-size='11' fill='#5f6b78' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">V3</text>
+<rect x='372' y='352' width='26' height='26' rx='3' fill='#4da3ff' fill-opacity='.10' stroke='#4da3ff' stroke-opacity='.35' stroke-width='1'/><text x='385.0' y='392' font-size='11' fill='#5f6b78' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">VN</text>
+<rect x='410' y='352' width='26' height='26' rx='3' fill='#39a06a' fill-opacity='.10' stroke='#39a06a' stroke-opacity='.35' stroke-width='1'/><text x='423.0' y='392' font-size='11' fill='#5f6b78' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">I1+</text>
+<rect x='450' y='352' width='26' height='26' rx='3' fill='#39a06a' fill-opacity='.10' stroke='#39a06a' stroke-opacity='.35' stroke-width='1'/><text x='463.0' y='392' font-size='11' fill='#5f6b78' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">I1-</text>
+<rect x='490' y='352' width='26' height='26' rx='3' fill='#39a06a' fill-opacity='.10' stroke='#39a06a' stroke-opacity='.35' stroke-width='1'/><text x='503.0' y='392' font-size='11' fill='#5f6b78' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">I2+</text>
+<rect x='530' y='352' width='26' height='26' rx='3' fill='#39a06a' fill-opacity='.10' stroke='#39a06a' stroke-opacity='.35' stroke-width='1'/><text x='543.0' y='392' font-size='11' fill='#5f6b78' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">I2-</text>
+<rect x='570' y='352' width='26' height='26' rx='3' fill='#39a06a' fill-opacity='.10' stroke='#39a06a' stroke-opacity='.35' stroke-width='1'/><text x='583.0' y='392' font-size='11' fill='#5f6b78' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">I3+</text>
+<rect x='610' y='352' width='26' height='26' rx='3' fill='#39a06a' fill-opacity='.10' stroke='#39a06a' stroke-opacity='.35' stroke-width='1'/><text x='623.0' y='392' font-size='11' fill='#5f6b78' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">I3-</text>
+<rect x='650' y='352' width='26' height='26' rx='3' fill='#2f6f52' fill-opacity='.10' stroke='#2f6f52' stroke-opacity='.35' stroke-width='1'/><text x='663.0' y='392' font-size='11' fill='#5f6b78' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">I4+</text>
+<rect x='690' y='352' width='26' height='26' rx='3' fill='#2f6f52' fill-opacity='.10' stroke='#2f6f52' stroke-opacity='.35' stroke-width='1'/><text x='703.0' y='392' font-size='11' fill='#5f6b78' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">I4-</text>
+<text x='662' y='406' font-size='8' fill='#55606d' text-anchor='middle' font-weight='500' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">opcional</text>
+<text x='52' y='436' font-size='9' fill='#55606d' text-anchor='start' font-weight='500' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">Disposición según quickstart PM335 PRO BG0635 rev A2 fig. 2 (serie PRO). El EM235 del cliente: entradas HACS/DC de 40 mA, no TC 5A.</text>
+<text x='52' y='452' font-size='9' fill='#55606d' text-anchor='start' font-weight='500' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">Alimentación 88-264 V AC / 90-290 V DC (módulo AC/DC) o 24 V DC (9-36 V DC, módulo). RS-485: 19200 bps, addr 1 · IP 192.168.0.203 · TCP 502.</text>
+</svg></div>
+<div class='diag-grid'>
+<div class='diag'><svg viewBox='0 0 500 190' width='100%' role='img' aria-label='Zona a intervenir C1'>
+<rect width='500' height='190' fill='#0b0e13'/>
+<text x='14' y='24' font-size='13' fill='#4da3ff' text-anchor='start' font-weight='700' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">C1 · Alimentación auxiliar</text>
+<text x='14' y='48' font-size='10' fill='#6b7887' text-anchor='start' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">bornes a medir:</text>
+<rect x='20' y='58' width='32' height='22' rx='3' fill='#2b3442' stroke='#ffd24d' stroke-width='1.2'/>
+<text x='36.0' y='73' font-size='10' fill='#ffd24d' text-anchor='middle' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">L/+</text>
+<rect x='58' y='58' width='32' height='22' rx='3' fill='#2b3442' stroke='#ffd24d' stroke-width='1.2'/>
+<text x='74.0' y='73' font-size='10' fill='#ffd24d' text-anchor='middle' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">N/-</text>
+<circle cx='20' cy='106' r='4' fill='#1d2531' stroke='#4da3ff'/>
+<text x='32' y='110' font-size='11.5' fill='#c3ccd7' text-anchor='start' font-weight='500' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">ALIM L/+ N/- · 88-264 V AC / 90-290 V DC</text>
+<circle cx='20' cy='130' r='4' fill='#1d2531' stroke='#4da3ff'/>
+<text x='32' y='134' font-size='11.5' fill='#c3ccd7' text-anchor='start' font-weight='500' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">módulo 24 V DC (9-36 V DC) si aplica</text>
+<circle cx='20' cy='154' r='4' fill='#1d2531' stroke='#4da3ff'/>
+<text x='32' y='158' font-size='11.5' fill='#c3ccd7' text-anchor='start' font-weight='500' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">fusible / breaker 2 A y continuidad</text>
+</svg></div>
+<div class='diag'><h4>Qué probar</h4><ul><li>Tensión de alimentación auxiliar en bornera del medidor (88-264 V AC / 125-300 V DC; versión aux 24 V DC según módulo)</li><li>Fusible / breaker de alimentación del medidor y continuidad de cableado</li><li>Consumo del medidor y presencia de tensión en bornes de medida (V1 V2 V3 VN)</li><li>Estado de LEDs / display y lectura local (V, I, P, frecuencia)</li><li>Fuente interna: si hay tensión de entrada y el equipo no arranca, medidor</li></ul></div>
+</div>
+<div class='verdict'><div class='r'><b>Reparar / no cambiar</b>Sí, si el problema es externo: reponer fusible/breaker, reconectar alimentación, corregir cableado. El medidor no se cambia.</div><div class='c'><b>Cambiar el medidor</b>Sí, si con alimentación presente el equipo no arranca ni comunica: fuente interna o placa dañada. Reemplazo por el EM235 PRO en stock.</div></div>
+<h4>Mejora / acción siguiente</h4>Revisar la coordinación fusible-carga del circuito auxiliar; marcar alarme de pérdida de alimentación; verificar si el módulo aux de 24V DC aplica a la instalación.
+</div></details>
+<details>
+<summary><span class='id'>C2</span><span>Desviación alta respecto al valor de referencia</span><span class='cnt'>28 medidores</span></summary>
+<div class='body'>
+<div class='diag-full'><svg viewBox='0 0 960 470' width='100%' role='img' aria-label='Medidor SATEC EM235 PRO, puntos de medición C2'>
+<rect width='960' height='470' fill='#0b0e13'/>
+<text x='40' y='30' font-size='14' fill='#d7dee7' text-anchor='start' font-weight='650' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">SATEC EM235 PRO · DIN rail · 1.77" TFT · 50 Hz · AC/DC</text>
+<text x='920' y='30' font-size='13' fill='#ffd24d' text-anchor='end' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">se mide: C2</text>
+<rect x='36' y='112' width='400' height='18' rx='2' fill='#1b222b' stroke='#2a3340'/>
+<circle cx='50' cy='121' r='2' fill='#2a3340'/>
+<circle cx='90' cy='121' r='2' fill='#2a3340'/>
+<circle cx='130' cy='121' r='2' fill='#2a3340'/>
+<circle cx='170' cy='121' r='2' fill='#2a3340'/>
+<circle cx='210' cy='121' r='2' fill='#2a3340'/>
+<circle cx='250' cy='121' r='2' fill='#2a3340'/>
+<circle cx='290' cy='121' r='2' fill='#2a3340'/>
+<circle cx='330' cy='121' r='2' fill='#2a3340'/>
+<circle cx='370' cy='121' r='2' fill='#2a3340'/>
+<circle cx='410' cy='121' r='2' fill='#2a3340'/>
+<rect x='70' y='48' width='250' height='228' rx='6' fill='#11161d' stroke='#2f3946' stroke-width='1.5'/>
+<rect x='80' y='58' width='230' height='208' rx='3' fill='#0c1016' stroke='#394452'/>
+<rect x='86' y='150' width='8' height='80' rx='2' fill='#8f9aa8' fill-opacity='.25'/>
+<rect x='100' y='74' width='96' height='120' rx='2' fill='#f0f3f6' stroke='#e08a2e' stroke-width='1.2'/>
+<rect x='100' y='74' width='96' height='14' fill='#dfe3e8'/>
+<text x='104' y='84' font-size='8' fill='#333' text-anchor='start' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">V1 V2 V3</text>
+<circle cx='132' cy='126' r='19' fill='none' stroke='#e07a2e' stroke-width='5'/>
+<circle cx='132' cy='126' r='19' fill='none' stroke='#c0392b' stroke-width='5' stroke-dasharray='30 90' stroke-dashoffset='-36'/>
+<circle cx='132' cy='126' r='19' fill='none' stroke='#3f7fd0' stroke-width='5' stroke-dasharray='20 100' stroke-dashoffset='-66'/>
+<circle cx='132' cy='126' r='8' fill='#f0f3f6'/>
+<rect x='160' y='112' width='30' height='4.5' rx='1' fill='#7d8a99'/>
+<rect x='160' y='123' width='22' height='4.5' rx='1' fill='#7d8a99'/>
+<rect x='160' y='134' width='26' height='4.5' rx='1' fill='#7d8a99'/>
+<rect x='160' y='145' width='16' height='4.5' rx='1' fill='#7d8a99'/>
+<text x='104' y='188' font-size='8' fill='#444' text-anchor='start' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">P  kWh</text>
+<rect x='208' y='84' width='28' height='18' rx='3' fill='#1c2530' stroke='#3a4656'/>
+<text x='222' y='96.5' font-size='9' fill='#9aa7b6' text-anchor='middle' font-weight='700' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">▲</text>
+<rect x='208' y='112' width='28' height='18' rx='3' fill='#1c2530' stroke='#3a4656'/>
+<text x='222' y='124.5' font-size='9' fill='#9aa7b6' text-anchor='middle' font-weight='700' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">▼</text>
+<rect x='208' y='140' width='28' height='18' rx='3' fill='#1c2530' stroke='#3a4656'/>
+<text x='222' y='152.5' font-size='9' fill='#9aa7b6' text-anchor='middle' font-weight='700' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">◀</text>
+<rect x='208' y='168' width='28' height='18' rx='3' fill='#1c2530' stroke='#3a4656'/>
+<text x='222' y='180.5' font-size='9' fill='#9aa7b6' text-anchor='middle' font-weight='700' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">✓</text>
+<circle cx='222' cy='216' r='3.5' fill='#39a06a'/>
+<circle cx='222' cy='230' r='3.5' fill='#c8871a'/>
+<text x='222' y='252' font-size='8' fill='#6b7887' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">RUN / COM</text>
+<rect x='330' y='58' width='24' height='208' rx='3' fill='#0d1218' stroke='#2a3340' stroke-dasharray='4 3'/>
+<rect x='333' y='64' width='5' height='196' rx='2' fill='#161c24' stroke='#232b36'/>
+<rect x='340' y='64' width='5' height='196' rx='2' fill='#161c24' stroke='#232b36'/>
+<rect x='347' y='64' width='5' height='196' rx='2' fill='#161c24' stroke='#232b36'/>
+<text x='330' y='284' font-size='9' fill='#55606d' text-anchor='start' font-weight='500' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">hasta 4 módulos (opcional)</text>
+<rect x='36' y='300' width='888' height='150' rx='6' fill='#0f141a' stroke='#2f3946'/>
+<text x='52' y='322' font-size='11' fill='#8b97a6' text-anchor='start' font-weight='650' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">vista trasera — borneras</text>
+<rect x='97' y='71' width='102' height='126' rx='5' fill='none' stroke='#ffd24d' stroke-width='2' stroke-dasharray='5 3'/>
+<text x='60' y='344' font-size='9' fill='#6b7887' text-anchor='start' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">COM1 · RS-485</text>
+<text x='160' y='344' font-size='9' fill='#6b7887' text-anchor='start' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">ALIMENTACIÓN</text>
+<text x='270' y='344' font-size='9' fill='#6b7887' text-anchor='start' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">TENSIÓN</text>
+<text x='410' y='344' font-size='9' fill='#6b7887' text-anchor='start' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">CORRIENTE (HACS / DC · TC 1A/5A)</text>
+<rect x='60' y='352' width='26' height='26' rx='3' fill='#7d8a99' fill-opacity='.10' stroke='#7d8a99' stroke-opacity='.35' stroke-width='1'/><text x='73.0' y='392' font-size='11' fill='#5f6b78' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">R+</text>
+<rect x='94' y='352' width='26' height='26' rx='3' fill='#7d8a99' fill-opacity='.10' stroke='#7d8a99' stroke-opacity='.35' stroke-width='1'/><text x='107.0' y='392' font-size='11' fill='#5f6b78' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">R-</text>
+<rect x='160' y='352' width='26' height='26' rx='3' fill='#e0a63a' fill-opacity='.10' stroke='#e0a63a' stroke-opacity='.35' stroke-width='1'/><text x='173.0' y='392' font-size='11' fill='#5f6b78' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">L/+</text>
+<rect x='194' y='352' width='26' height='26' rx='3' fill='#e0a63a' fill-opacity='.10' stroke='#e0a63a' stroke-opacity='.35' stroke-width='1'/><text x='207.0' y='392' font-size='11' fill='#5f6b78' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">N/-</text>
+<rect x='268' y='350' width='30' height='30' rx='4' fill='none' stroke='#ffd24d' stroke-width='2'/><rect x='270' y='352' width='26' height='26' rx='3' fill='#4da3ff' fill-opacity='.45' stroke='#4da3ff' stroke-width='1.4'/><text x='283.0' y='392' font-size='11' fill='#ffd24d' text-anchor='middle' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">V1</text>
+<rect x='302' y='350' width='30' height='30' rx='4' fill='none' stroke='#ffd24d' stroke-width='2'/><rect x='304' y='352' width='26' height='26' rx='3' fill='#4da3ff' fill-opacity='.45' stroke='#4da3ff' stroke-width='1.4'/><text x='317.0' y='392' font-size='11' fill='#ffd24d' text-anchor='middle' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">V2</text>
+<rect x='336' y='350' width='30' height='30' rx='4' fill='none' stroke='#ffd24d' stroke-width='2'/><rect x='338' y='352' width='26' height='26' rx='3' fill='#4da3ff' fill-opacity='.45' stroke='#4da3ff' stroke-width='1.4'/><text x='351.0' y='392' font-size='11' fill='#ffd24d' text-anchor='middle' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">V3</text>
+<rect x='370' y='350' width='30' height='30' rx='4' fill='none' stroke='#ffd24d' stroke-width='2'/><rect x='372' y='352' width='26' height='26' rx='3' fill='#4da3ff' fill-opacity='.45' stroke='#4da3ff' stroke-width='1.4'/><text x='385.0' y='392' font-size='11' fill='#ffd24d' text-anchor='middle' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">VN</text>
+<rect x='408' y='350' width='30' height='30' rx='4' fill='none' stroke='#ffd24d' stroke-width='2'/><rect x='410' y='352' width='26' height='26' rx='3' fill='#39a06a' fill-opacity='.45' stroke='#39a06a' stroke-width='1.4'/><text x='423.0' y='392' font-size='11' fill='#ffd24d' text-anchor='middle' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">I1+</text>
+<rect x='448' y='350' width='30' height='30' rx='4' fill='none' stroke='#ffd24d' stroke-width='2'/><rect x='450' y='352' width='26' height='26' rx='3' fill='#39a06a' fill-opacity='.45' stroke='#39a06a' stroke-width='1.4'/><text x='463.0' y='392' font-size='11' fill='#ffd24d' text-anchor='middle' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">I1-</text>
+<rect x='488' y='350' width='30' height='30' rx='4' fill='none' stroke='#ffd24d' stroke-width='2'/><rect x='490' y='352' width='26' height='26' rx='3' fill='#39a06a' fill-opacity='.45' stroke='#39a06a' stroke-width='1.4'/><text x='503.0' y='392' font-size='11' fill='#ffd24d' text-anchor='middle' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">I2+</text>
+<rect x='528' y='350' width='30' height='30' rx='4' fill='none' stroke='#ffd24d' stroke-width='2'/><rect x='530' y='352' width='26' height='26' rx='3' fill='#39a06a' fill-opacity='.45' stroke='#39a06a' stroke-width='1.4'/><text x='543.0' y='392' font-size='11' fill='#ffd24d' text-anchor='middle' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">I2-</text>
+<rect x='568' y='350' width='30' height='30' rx='4' fill='none' stroke='#ffd24d' stroke-width='2'/><rect x='570' y='352' width='26' height='26' rx='3' fill='#39a06a' fill-opacity='.45' stroke='#39a06a' stroke-width='1.4'/><text x='583.0' y='392' font-size='11' fill='#ffd24d' text-anchor='middle' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">I3+</text>
+<rect x='608' y='350' width='30' height='30' rx='4' fill='none' stroke='#ffd24d' stroke-width='2'/><rect x='610' y='352' width='26' height='26' rx='3' fill='#39a06a' fill-opacity='.45' stroke='#39a06a' stroke-width='1.4'/><text x='623.0' y='392' font-size='11' fill='#ffd24d' text-anchor='middle' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">I3-</text>
+<rect x='650' y='352' width='26' height='26' rx='3' fill='#2f6f52' fill-opacity='.10' stroke='#2f6f52' stroke-opacity='.35' stroke-width='1'/><text x='663.0' y='392' font-size='11' fill='#5f6b78' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">I4+</text>
+<rect x='690' y='352' width='26' height='26' rx='3' fill='#2f6f52' fill-opacity='.10' stroke='#2f6f52' stroke-opacity='.35' stroke-width='1'/><text x='703.0' y='392' font-size='11' fill='#5f6b78' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">I4-</text>
+<text x='662' y='406' font-size='8' fill='#55606d' text-anchor='middle' font-weight='500' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">opcional</text>
+<text x='52' y='436' font-size='9' fill='#55606d' text-anchor='start' font-weight='500' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">Disposición según quickstart PM335 PRO BG0635 rev A2 fig. 2 (serie PRO). El EM235 del cliente: entradas HACS/DC de 40 mA, no TC 5A.</text>
+<text x='52' y='452' font-size='9' fill='#55606d' text-anchor='start' font-weight='500' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">Alimentación 88-264 V AC / 90-290 V DC (módulo AC/DC) o 24 V DC (9-36 V DC, módulo). RS-485: 19200 bps, addr 1 · IP 192.168.0.203 · TCP 502.</text>
+</svg></div>
+<div class='diag-grid'>
+<div class='diag'><svg viewBox='0 0 500 190' width='100%' role='img' aria-label='Zona a intervenir C2'>
+<rect width='500' height='190' fill='#0b0e13'/>
+<text x='14' y='24' font-size='13' fill='#4da3ff' text-anchor='start' font-weight='700' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">C2 · Ratio TC / TP y medida</text>
+<text x='14' y='48' font-size='10' fill='#6b7887' text-anchor='start' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">bornes a medir:</text>
+<rect x='20' y='58' width='30' height='22' rx='3' fill='#2b3442' stroke='#ffd24d' stroke-width='1.2'/>
+<text x='35.0' y='73' font-size='10' fill='#ffd24d' text-anchor='middle' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">V1</text>
+<rect x='56' y='58' width='30' height='22' rx='3' fill='#2b3442' stroke='#ffd24d' stroke-width='1.2'/>
+<text x='71.0' y='73' font-size='10' fill='#ffd24d' text-anchor='middle' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">V2</text>
+<rect x='92' y='58' width='30' height='22' rx='3' fill='#2b3442' stroke='#ffd24d' stroke-width='1.2'/>
+<text x='107.0' y='73' font-size='10' fill='#ffd24d' text-anchor='middle' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">V3</text>
+<rect x='128' y='58' width='30' height='22' rx='3' fill='#2b3442' stroke='#ffd24d' stroke-width='1.2'/>
+<text x='143.0' y='73' font-size='10' fill='#ffd24d' text-anchor='middle' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">VN</text>
+<rect x='164' y='58' width='32' height='22' rx='3' fill='#2b3442' stroke='#ffd24d' stroke-width='1.2'/>
+<text x='180.0' y='73' font-size='10' fill='#ffd24d' text-anchor='middle' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">I1+</text>
+<rect x='202' y='58' width='32' height='22' rx='3' fill='#2b3442' stroke='#ffd24d' stroke-width='1.2'/>
+<text x='218.0' y='73' font-size='10' fill='#ffd24d' text-anchor='middle' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">I1-</text>
+<rect x='240' y='58' width='32' height='22' rx='3' fill='#2b3442' stroke='#ffd24d' stroke-width='1.2'/>
+<text x='256.0' y='73' font-size='10' fill='#ffd24d' text-anchor='middle' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">I2+</text>
+<rect x='278' y='58' width='32' height='22' rx='3' fill='#2b3442' stroke='#ffd24d' stroke-width='1.2'/>
+<text x='294.0' y='73' font-size='10' fill='#ffd24d' text-anchor='middle' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">I2-</text>
+<rect x='316' y='58' width='32' height='22' rx='3' fill='#2b3442' stroke='#ffd24d' stroke-width='1.2'/>
+<text x='332.0' y='73' font-size='10' fill='#ffd24d' text-anchor='middle' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">I3+</text>
+<rect x='354' y='58' width='32' height='22' rx='3' fill='#2b3442' stroke='#ffd24d' stroke-width='1.2'/>
+<text x='370.0' y='73' font-size='10' fill='#ffd24d' text-anchor='middle' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">I3-</text>
+<circle cx='20' cy='106' r='4' fill='#1d2531' stroke='#4da3ff'/>
+<text x='32' y='110' font-size='11.5' fill='#c3ccd7' text-anchor='start' font-weight='500' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">lectura local vs valor de referencia</text>
+<circle cx='20' cy='130' r='4' fill='#1d2531' stroke='#4da3ff'/>
+<text x='32' y='134' font-size='11.5' fill='#c3ccd7' text-anchor='start' font-weight='500' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">ratio CT/PT configurado vs placa</text>
+<circle cx='20' cy='154' r='4' fill='#1d2531' stroke='#4da3ff'/>
+<text x='32' y='158' font-size='11.5' fill='#c3ccd7' text-anchor='start' font-weight='500' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">clase 0.2S del canal</text>
+</svg></div>
+<div class='diag'><h4>Qué probar</h4><ul><li>Lectura local vs valor de referencia (SCADA/historiador) en el mismo instante</li><li>Razón y clase de los TC/TP; polaridad y continuidad del secundario</li><li>Factor de relación configurado en el medidor (CT ratio / PT ratio) contra la placa del TC/TP</li><li>Unicidad de la dirección Modbus / dirección de dispositivo en la red de medición</li><li>Verificar si la desviación es constante (ratio mal configurado) o variable (sensor degradado)</li></ul></div>
+</div>
+<div class='verdict'><div class='r'><b>Reparar / no cambiar</b>Sí: si el ratio CT/PT del medidor no coincide con la placa, se corrige la parametrización (PAS). Si el TC/TP está dañado, se repone el transformador, no el medidor.</div><div class='c'><b>Cambiar el medidor</b>Poco probable. Solo si el canal de medida del medidor está fuera de exactitud (verificación con inyector de referencia, Clase 0,2S).</div></div>
+<h4>Mejora / acción siguiente</h4>Corregir ratio y documentar; agregar verificación de ratio dentro del preventivo anual; marcar contraste con el valor de SCADA.
+</div></details>
+<details>
+<summary><span class='id'>C3</span><span>Signo opuesto</span><span class='cnt'>10 medidores</span></summary>
+<div class='body'>
+<div class='diag-full'><svg viewBox='0 0 960 470' width='100%' role='img' aria-label='Medidor SATEC EM235 PRO, puntos de medición C3'>
+<rect width='960' height='470' fill='#0b0e13'/>
+<text x='40' y='30' font-size='14' fill='#d7dee7' text-anchor='start' font-weight='650' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">SATEC EM235 PRO · DIN rail · 1.77" TFT · 50 Hz · AC/DC</text>
+<text x='920' y='30' font-size='13' fill='#ffd24d' text-anchor='end' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">se mide: C3</text>
+<rect x='36' y='112' width='400' height='18' rx='2' fill='#1b222b' stroke='#2a3340'/>
+<circle cx='50' cy='121' r='2' fill='#2a3340'/>
+<circle cx='90' cy='121' r='2' fill='#2a3340'/>
+<circle cx='130' cy='121' r='2' fill='#2a3340'/>
+<circle cx='170' cy='121' r='2' fill='#2a3340'/>
+<circle cx='210' cy='121' r='2' fill='#2a3340'/>
+<circle cx='250' cy='121' r='2' fill='#2a3340'/>
+<circle cx='290' cy='121' r='2' fill='#2a3340'/>
+<circle cx='330' cy='121' r='2' fill='#2a3340'/>
+<circle cx='370' cy='121' r='2' fill='#2a3340'/>
+<circle cx='410' cy='121' r='2' fill='#2a3340'/>
+<rect x='70' y='48' width='250' height='228' rx='6' fill='#11161d' stroke='#2f3946' stroke-width='1.5'/>
+<rect x='80' y='58' width='230' height='208' rx='3' fill='#0c1016' stroke='#394452'/>
+<rect x='86' y='150' width='8' height='80' rx='2' fill='#8f9aa8' fill-opacity='.25'/>
+<rect x='100' y='74' width='96' height='120' rx='2' fill='#f0f3f6' stroke='#e08a2e' stroke-width='1.2'/>
+<rect x='100' y='74' width='96' height='14' fill='#dfe3e8'/>
+<text x='104' y='84' font-size='8' fill='#333' text-anchor='start' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">V1 V2 V3</text>
+<circle cx='132' cy='126' r='19' fill='none' stroke='#e07a2e' stroke-width='5'/>
+<circle cx='132' cy='126' r='19' fill='none' stroke='#c0392b' stroke-width='5' stroke-dasharray='30 90' stroke-dashoffset='-36'/>
+<circle cx='132' cy='126' r='19' fill='none' stroke='#3f7fd0' stroke-width='5' stroke-dasharray='20 100' stroke-dashoffset='-66'/>
+<circle cx='132' cy='126' r='8' fill='#f0f3f6'/>
+<rect x='160' y='112' width='30' height='4.5' rx='1' fill='#7d8a99'/>
+<rect x='160' y='123' width='22' height='4.5' rx='1' fill='#7d8a99'/>
+<rect x='160' y='134' width='26' height='4.5' rx='1' fill='#7d8a99'/>
+<rect x='160' y='145' width='16' height='4.5' rx='1' fill='#7d8a99'/>
+<text x='104' y='188' font-size='8' fill='#444' text-anchor='start' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">P  kWh</text>
+<rect x='208' y='84' width='28' height='18' rx='3' fill='#1c2530' stroke='#3a4656'/>
+<text x='222' y='96.5' font-size='9' fill='#9aa7b6' text-anchor='middle' font-weight='700' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">▲</text>
+<rect x='208' y='112' width='28' height='18' rx='3' fill='#1c2530' stroke='#3a4656'/>
+<text x='222' y='124.5' font-size='9' fill='#9aa7b6' text-anchor='middle' font-weight='700' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">▼</text>
+<rect x='208' y='140' width='28' height='18' rx='3' fill='#1c2530' stroke='#3a4656'/>
+<text x='222' y='152.5' font-size='9' fill='#9aa7b6' text-anchor='middle' font-weight='700' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">◀</text>
+<rect x='208' y='168' width='28' height='18' rx='3' fill='#1c2530' stroke='#3a4656'/>
+<text x='222' y='180.5' font-size='9' fill='#9aa7b6' text-anchor='middle' font-weight='700' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">✓</text>
+<circle cx='222' cy='216' r='3.5' fill='#39a06a'/>
+<circle cx='222' cy='230' r='3.5' fill='#c8871a'/>
+<text x='222' y='252' font-size='8' fill='#6b7887' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">RUN / COM</text>
+<rect x='330' y='58' width='24' height='208' rx='3' fill='#0d1218' stroke='#2a3340' stroke-dasharray='4 3'/>
+<rect x='333' y='64' width='5' height='196' rx='2' fill='#161c24' stroke='#232b36'/>
+<rect x='340' y='64' width='5' height='196' rx='2' fill='#161c24' stroke='#232b36'/>
+<rect x='347' y='64' width='5' height='196' rx='2' fill='#161c24' stroke='#232b36'/>
+<text x='330' y='284' font-size='9' fill='#55606d' text-anchor='start' font-weight='500' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">hasta 4 módulos (opcional)</text>
+<rect x='36' y='300' width='888' height='150' rx='6' fill='#0f141a' stroke='#2f3946'/>
+<text x='52' y='322' font-size='11' fill='#8b97a6' text-anchor='start' font-weight='650' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">vista trasera — borneras</text>
+<rect x='97' y='71' width='102' height='126' rx='5' fill='none' stroke='#ffd24d' stroke-width='2' stroke-dasharray='5 3'/>
+<text x='60' y='344' font-size='9' fill='#6b7887' text-anchor='start' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">COM1 · RS-485</text>
+<text x='160' y='344' font-size='9' fill='#6b7887' text-anchor='start' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">ALIMENTACIÓN</text>
+<text x='270' y='344' font-size='9' fill='#6b7887' text-anchor='start' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">TENSIÓN</text>
+<text x='410' y='344' font-size='9' fill='#6b7887' text-anchor='start' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">CORRIENTE (HACS / DC · TC 1A/5A)</text>
+<rect x='60' y='352' width='26' height='26' rx='3' fill='#7d8a99' fill-opacity='.10' stroke='#7d8a99' stroke-opacity='.35' stroke-width='1'/><text x='73.0' y='392' font-size='11' fill='#5f6b78' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">R+</text>
+<rect x='94' y='352' width='26' height='26' rx='3' fill='#7d8a99' fill-opacity='.10' stroke='#7d8a99' stroke-opacity='.35' stroke-width='1'/><text x='107.0' y='392' font-size='11' fill='#5f6b78' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">R-</text>
+<rect x='160' y='352' width='26' height='26' rx='3' fill='#e0a63a' fill-opacity='.10' stroke='#e0a63a' stroke-opacity='.35' stroke-width='1'/><text x='173.0' y='392' font-size='11' fill='#5f6b78' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">L/+</text>
+<rect x='194' y='352' width='26' height='26' rx='3' fill='#e0a63a' fill-opacity='.10' stroke='#e0a63a' stroke-opacity='.35' stroke-width='1'/><text x='207.0' y='392' font-size='11' fill='#5f6b78' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">N/-</text>
+<rect x='270' y='352' width='26' height='26' rx='3' fill='#4da3ff' fill-opacity='.10' stroke='#4da3ff' stroke-opacity='.35' stroke-width='1'/><text x='283.0' y='392' font-size='11' fill='#5f6b78' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">V1</text>
+<rect x='304' y='352' width='26' height='26' rx='3' fill='#4da3ff' fill-opacity='.10' stroke='#4da3ff' stroke-opacity='.35' stroke-width='1'/><text x='317.0' y='392' font-size='11' fill='#5f6b78' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">V2</text>
+<rect x='338' y='352' width='26' height='26' rx='3' fill='#4da3ff' fill-opacity='.10' stroke='#4da3ff' stroke-opacity='.35' stroke-width='1'/><text x='351.0' y='392' font-size='11' fill='#5f6b78' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">V3</text>
+<rect x='372' y='352' width='26' height='26' rx='3' fill='#4da3ff' fill-opacity='.10' stroke='#4da3ff' stroke-opacity='.35' stroke-width='1'/><text x='385.0' y='392' font-size='11' fill='#5f6b78' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">VN</text>
+<rect x='408' y='350' width='30' height='30' rx='4' fill='none' stroke='#ffd24d' stroke-width='2'/><rect x='410' y='352' width='26' height='26' rx='3' fill='#39a06a' fill-opacity='.45' stroke='#39a06a' stroke-width='1.4'/><text x='423.0' y='392' font-size='11' fill='#ffd24d' text-anchor='middle' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">I1+</text>
+<rect x='448' y='350' width='30' height='30' rx='4' fill='none' stroke='#ffd24d' stroke-width='2'/><rect x='450' y='352' width='26' height='26' rx='3' fill='#39a06a' fill-opacity='.45' stroke='#39a06a' stroke-width='1.4'/><text x='463.0' y='392' font-size='11' fill='#ffd24d' text-anchor='middle' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">I1-</text>
+<rect x='488' y='350' width='30' height='30' rx='4' fill='none' stroke='#ffd24d' stroke-width='2'/><rect x='490' y='352' width='26' height='26' rx='3' fill='#39a06a' fill-opacity='.45' stroke='#39a06a' stroke-width='1.4'/><text x='503.0' y='392' font-size='11' fill='#ffd24d' text-anchor='middle' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">I2+</text>
+<rect x='528' y='350' width='30' height='30' rx='4' fill='none' stroke='#ffd24d' stroke-width='2'/><rect x='530' y='352' width='26' height='26' rx='3' fill='#39a06a' fill-opacity='.45' stroke='#39a06a' stroke-width='1.4'/><text x='543.0' y='392' font-size='11' fill='#ffd24d' text-anchor='middle' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">I2-</text>
+<rect x='568' y='350' width='30' height='30' rx='4' fill='none' stroke='#ffd24d' stroke-width='2'/><rect x='570' y='352' width='26' height='26' rx='3' fill='#39a06a' fill-opacity='.45' stroke='#39a06a' stroke-width='1.4'/><text x='583.0' y='392' font-size='11' fill='#ffd24d' text-anchor='middle' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">I3+</text>
+<rect x='608' y='350' width='30' height='30' rx='4' fill='none' stroke='#ffd24d' stroke-width='2'/><rect x='610' y='352' width='26' height='26' rx='3' fill='#39a06a' fill-opacity='.45' stroke='#39a06a' stroke-width='1.4'/><text x='623.0' y='392' font-size='11' fill='#ffd24d' text-anchor='middle' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">I3-</text>
+<rect x='650' y='352' width='26' height='26' rx='3' fill='#2f6f52' fill-opacity='.10' stroke='#2f6f52' stroke-opacity='.35' stroke-width='1'/><text x='663.0' y='392' font-size='11' fill='#5f6b78' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">I4+</text>
+<rect x='690' y='352' width='26' height='26' rx='3' fill='#2f6f52' fill-opacity='.10' stroke='#2f6f52' stroke-opacity='.35' stroke-width='1'/><text x='703.0' y='392' font-size='11' fill='#5f6b78' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">I4-</text>
+<text x='662' y='406' font-size='8' fill='#55606d' text-anchor='middle' font-weight='500' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">opcional</text>
+<text x='52' y='436' font-size='9' fill='#55606d' text-anchor='start' font-weight='500' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">Disposición según quickstart PM335 PRO BG0635 rev A2 fig. 2 (serie PRO). El EM235 del cliente: entradas HACS/DC de 40 mA, no TC 5A.</text>
+<text x='52' y='452' font-size='9' fill='#55606d' text-anchor='start' font-weight='500' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">Alimentación 88-264 V AC / 90-290 V DC (módulo AC/DC) o 24 V DC (9-36 V DC, módulo). RS-485: 19200 bps, addr 1 · IP 192.168.0.203 · TCP 502.</text>
+</svg></div>
+<div class='diag-grid'>
+<div class='diag'><svg viewBox='0 0 500 190' width='100%' role='img' aria-label='Zona a intervenir C3'>
+<rect width='500' height='190' fill='#0b0e13'/>
+<text x='14' y='24' font-size='13' fill='#4da3ff' text-anchor='start' font-weight='700' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">C3 · Polaridad de corriente</text>
+<text x='14' y='48' font-size='10' fill='#6b7887' text-anchor='start' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">bornes a medir:</text>
+<rect x='20' y='58' width='32' height='22' rx='3' fill='#2b3442' stroke='#ffd24d' stroke-width='1.2'/>
+<text x='36.0' y='73' font-size='10' fill='#ffd24d' text-anchor='middle' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">I1+</text>
+<rect x='58' y='58' width='32' height='22' rx='3' fill='#2b3442' stroke='#ffd24d' stroke-width='1.2'/>
+<text x='74.0' y='73' font-size='10' fill='#ffd24d' text-anchor='middle' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">I1-</text>
+<rect x='96' y='58' width='32' height='22' rx='3' fill='#2b3442' stroke='#ffd24d' stroke-width='1.2'/>
+<text x='112.0' y='73' font-size='10' fill='#ffd24d' text-anchor='middle' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">I2+</text>
+<rect x='134' y='58' width='32' height='22' rx='3' fill='#2b3442' stroke='#ffd24d' stroke-width='1.2'/>
+<text x='150.0' y='73' font-size='10' fill='#ffd24d' text-anchor='middle' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">I2-</text>
+<rect x='172' y='58' width='32' height='22' rx='3' fill='#2b3442' stroke='#ffd24d' stroke-width='1.2'/>
+<text x='188.0' y='73' font-size='10' fill='#ffd24d' text-anchor='middle' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">I3+</text>
+<rect x='210' y='58' width='32' height='22' rx='3' fill='#2b3442' stroke='#ffd24d' stroke-width='1.2'/>
+<text x='226.0' y='73' font-size='10' fill='#ffd24d' text-anchor='middle' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">I3-</text>
+<circle cx='20' cy='106' r='4' fill='#1d2531' stroke='#4da3ff'/>
+<text x='32' y='110' font-size='11.5' fill='#c3ccd7' text-anchor='start' font-weight='500' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">I1+/I1- por fase</text>
+<circle cx='20' cy='130' r='4' fill='#1d2531' stroke='#4da3ff'/>
+<text x='32' y='134' font-size='11.5' fill='#c3ccd7' text-anchor='start' font-weight='500' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">HACS: rojo/blanco = + · negro/naranja = -</text>
+<circle cx='20' cy='154' r='4' fill='#1d2531' stroke='#4da3ff'/>
+<text x='32' y='158' font-size='11.5' fill='#c3ccd7' text-anchor='start' font-weight='500' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">signo contra el flujo real</text>
+</svg></div>
+<div class='diag'><h4>Qué probar</h4><ul><li>Polaridad de los sensores de corriente (I1+/I1-) y fase</li><li>Define si el medidor está midiendo en modo import/export o bi-direccional</li><li>Orientación de HACS o Sensformer por fase</li><li>Comparar el signo con la dirección real del flujo en ese módulo (DC/AC vs DC/DC)</li></ul></div>
+</div>
+<div class='verdict'><div class='r'><b>Reparar / no cambiar</b>Sí: invertir polaridad del sensor o corregir la selección de modo/fase en la parametrización. No es cambio de medidor.</div><div class='c'><b>Cambiar el medidor</b>No aplica.</div></div>
+<h4>Mejora / acción siguiente</h4>Etiquetar los sensores por fase; dejar registro de la orientación en el plano de as-built.
+</div></details>
+<details>
+<summary><span class='id'>C4</span><span>Lectura casi constante</span><span class='cnt'>2 medidores</span></summary>
+<div class='body'>
+<div class='diag-full'><svg viewBox='0 0 960 470' width='100%' role='img' aria-label='Medidor SATEC EM235 PRO, puntos de medición C4'>
+<rect width='960' height='470' fill='#0b0e13'/>
+<text x='40' y='30' font-size='14' fill='#d7dee7' text-anchor='start' font-weight='650' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">SATEC EM235 PRO · DIN rail · 1.77" TFT · 50 Hz · AC/DC</text>
+<text x='920' y='30' font-size='13' fill='#ffd24d' text-anchor='end' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">se mide: C4</text>
+<rect x='36' y='112' width='400' height='18' rx='2' fill='#1b222b' stroke='#2a3340'/>
+<circle cx='50' cy='121' r='2' fill='#2a3340'/>
+<circle cx='90' cy='121' r='2' fill='#2a3340'/>
+<circle cx='130' cy='121' r='2' fill='#2a3340'/>
+<circle cx='170' cy='121' r='2' fill='#2a3340'/>
+<circle cx='210' cy='121' r='2' fill='#2a3340'/>
+<circle cx='250' cy='121' r='2' fill='#2a3340'/>
+<circle cx='290' cy='121' r='2' fill='#2a3340'/>
+<circle cx='330' cy='121' r='2' fill='#2a3340'/>
+<circle cx='370' cy='121' r='2' fill='#2a3340'/>
+<circle cx='410' cy='121' r='2' fill='#2a3340'/>
+<rect x='70' y='48' width='250' height='228' rx='6' fill='#11161d' stroke='#2f3946' stroke-width='1.5'/>
+<rect x='80' y='58' width='230' height='208' rx='3' fill='#0c1016' stroke='#394452'/>
+<rect x='86' y='150' width='8' height='80' rx='2' fill='#8f9aa8' fill-opacity='.25'/>
+<rect x='100' y='74' width='96' height='120' rx='2' fill='#f0f3f6' stroke='#e08a2e' stroke-width='1.2'/>
+<rect x='100' y='74' width='96' height='14' fill='#dfe3e8'/>
+<text x='104' y='84' font-size='8' fill='#333' text-anchor='start' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">V1 V2 V3</text>
+<circle cx='132' cy='126' r='19' fill='none' stroke='#e07a2e' stroke-width='5'/>
+<circle cx='132' cy='126' r='19' fill='none' stroke='#c0392b' stroke-width='5' stroke-dasharray='30 90' stroke-dashoffset='-36'/>
+<circle cx='132' cy='126' r='19' fill='none' stroke='#3f7fd0' stroke-width='5' stroke-dasharray='20 100' stroke-dashoffset='-66'/>
+<circle cx='132' cy='126' r='8' fill='#f0f3f6'/>
+<rect x='160' y='112' width='30' height='4.5' rx='1' fill='#7d8a99'/>
+<rect x='160' y='123' width='22' height='4.5' rx='1' fill='#7d8a99'/>
+<rect x='160' y='134' width='26' height='4.5' rx='1' fill='#7d8a99'/>
+<rect x='160' y='145' width='16' height='4.5' rx='1' fill='#7d8a99'/>
+<text x='104' y='188' font-size='8' fill='#444' text-anchor='start' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">P  kWh</text>
+<rect x='208' y='84' width='28' height='18' rx='3' fill='#1c2530' stroke='#3a4656'/>
+<text x='222' y='96.5' font-size='9' fill='#9aa7b6' text-anchor='middle' font-weight='700' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">▲</text>
+<rect x='208' y='112' width='28' height='18' rx='3' fill='#1c2530' stroke='#3a4656'/>
+<text x='222' y='124.5' font-size='9' fill='#9aa7b6' text-anchor='middle' font-weight='700' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">▼</text>
+<rect x='208' y='140' width='28' height='18' rx='3' fill='#1c2530' stroke='#3a4656'/>
+<text x='222' y='152.5' font-size='9' fill='#9aa7b6' text-anchor='middle' font-weight='700' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">◀</text>
+<rect x='208' y='168' width='28' height='18' rx='3' fill='#1c2530' stroke='#3a4656'/>
+<text x='222' y='180.5' font-size='9' fill='#9aa7b6' text-anchor='middle' font-weight='700' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">✓</text>
+<circle cx='222' cy='216' r='3.5' fill='#39a06a'/>
+<circle cx='222' cy='230' r='3.5' fill='#c8871a'/>
+<text x='222' y='252' font-size='8' fill='#6b7887' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">RUN / COM</text>
+<rect x='330' y='58' width='24' height='208' rx='3' fill='#0d1218' stroke='#2a3340' stroke-dasharray='4 3'/>
+<rect x='333' y='64' width='5' height='196' rx='2' fill='#161c24' stroke='#232b36'/>
+<rect x='340' y='64' width='5' height='196' rx='2' fill='#161c24' stroke='#232b36'/>
+<rect x='347' y='64' width='5' height='196' rx='2' fill='#161c24' stroke='#232b36'/>
+<text x='330' y='284' font-size='9' fill='#55606d' text-anchor='start' font-weight='500' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">hasta 4 módulos (opcional)</text>
+<rect x='36' y='300' width='888' height='150' rx='6' fill='#0f141a' stroke='#2f3946'/>
+<text x='52' y='322' font-size='11' fill='#8b97a6' text-anchor='start' font-weight='650' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">vista trasera — borneras</text>
+<rect x='97' y='71' width='102' height='126' rx='5' fill='none' stroke='#ffd24d' stroke-width='2' stroke-dasharray='5 3'/>
+<rect x='205' y='81' width='34' height='106' rx='5' fill='none' stroke='#ffd24d' stroke-width='2' stroke-dasharray='5 3'/>
+<text x='60' y='344' font-size='9' fill='#6b7887' text-anchor='start' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">COM1 · RS-485</text>
+<text x='160' y='344' font-size='9' fill='#6b7887' text-anchor='start' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">ALIMENTACIÓN</text>
+<text x='270' y='344' font-size='9' fill='#6b7887' text-anchor='start' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">TENSIÓN</text>
+<text x='410' y='344' font-size='9' fill='#6b7887' text-anchor='start' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">CORRIENTE (HACS / DC · TC 1A/5A)</text>
+<rect x='60' y='352' width='26' height='26' rx='3' fill='#7d8a99' fill-opacity='.10' stroke='#7d8a99' stroke-opacity='.35' stroke-width='1'/><text x='73.0' y='392' font-size='11' fill='#5f6b78' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">R+</text>
+<rect x='94' y='352' width='26' height='26' rx='3' fill='#7d8a99' fill-opacity='.10' stroke='#7d8a99' stroke-opacity='.35' stroke-width='1'/><text x='107.0' y='392' font-size='11' fill='#5f6b78' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">R-</text>
+<rect x='160' y='352' width='26' height='26' rx='3' fill='#e0a63a' fill-opacity='.10' stroke='#e0a63a' stroke-opacity='.35' stroke-width='1'/><text x='173.0' y='392' font-size='11' fill='#5f6b78' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">L/+</text>
+<rect x='194' y='352' width='26' height='26' rx='3' fill='#e0a63a' fill-opacity='.10' stroke='#e0a63a' stroke-opacity='.35' stroke-width='1'/><text x='207.0' y='392' font-size='11' fill='#5f6b78' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">N/-</text>
+<rect x='270' y='352' width='26' height='26' rx='3' fill='#4da3ff' fill-opacity='.10' stroke='#4da3ff' stroke-opacity='.35' stroke-width='1'/><text x='283.0' y='392' font-size='11' fill='#5f6b78' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">V1</text>
+<rect x='304' y='352' width='26' height='26' rx='3' fill='#4da3ff' fill-opacity='.10' stroke='#4da3ff' stroke-opacity='.35' stroke-width='1'/><text x='317.0' y='392' font-size='11' fill='#5f6b78' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">V2</text>
+<rect x='338' y='352' width='26' height='26' rx='3' fill='#4da3ff' fill-opacity='.10' stroke='#4da3ff' stroke-opacity='.35' stroke-width='1'/><text x='351.0' y='392' font-size='11' fill='#5f6b78' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">V3</text>
+<rect x='372' y='352' width='26' height='26' rx='3' fill='#4da3ff' fill-opacity='.10' stroke='#4da3ff' stroke-opacity='.35' stroke-width='1'/><text x='385.0' y='392' font-size='11' fill='#5f6b78' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">VN</text>
+<rect x='408' y='350' width='30' height='30' rx='4' fill='none' stroke='#ffd24d' stroke-width='2'/><rect x='410' y='352' width='26' height='26' rx='3' fill='#39a06a' fill-opacity='.45' stroke='#39a06a' stroke-width='1.4'/><text x='423.0' y='392' font-size='11' fill='#ffd24d' text-anchor='middle' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">I1+</text>
+<rect x='448' y='350' width='30' height='30' rx='4' fill='none' stroke='#ffd24d' stroke-width='2'/><rect x='450' y='352' width='26' height='26' rx='3' fill='#39a06a' fill-opacity='.45' stroke='#39a06a' stroke-width='1.4'/><text x='463.0' y='392' font-size='11' fill='#ffd24d' text-anchor='middle' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">I1-</text>
+<rect x='488' y='350' width='30' height='30' rx='4' fill='none' stroke='#ffd24d' stroke-width='2'/><rect x='490' y='352' width='26' height='26' rx='3' fill='#39a06a' fill-opacity='.45' stroke='#39a06a' stroke-width='1.4'/><text x='503.0' y='392' font-size='11' fill='#ffd24d' text-anchor='middle' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">I2+</text>
+<rect x='528' y='350' width='30' height='30' rx='4' fill='none' stroke='#ffd24d' stroke-width='2'/><rect x='530' y='352' width='26' height='26' rx='3' fill='#39a06a' fill-opacity='.45' stroke='#39a06a' stroke-width='1.4'/><text x='543.0' y='392' font-size='11' fill='#ffd24d' text-anchor='middle' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">I2-</text>
+<rect x='568' y='350' width='30' height='30' rx='4' fill='none' stroke='#ffd24d' stroke-width='2'/><rect x='570' y='352' width='26' height='26' rx='3' fill='#39a06a' fill-opacity='.45' stroke='#39a06a' stroke-width='1.4'/><text x='583.0' y='392' font-size='11' fill='#ffd24d' text-anchor='middle' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">I3+</text>
+<rect x='608' y='350' width='30' height='30' rx='4' fill='none' stroke='#ffd24d' stroke-width='2'/><rect x='610' y='352' width='26' height='26' rx='3' fill='#39a06a' fill-opacity='.45' stroke='#39a06a' stroke-width='1.4'/><text x='623.0' y='392' font-size='11' fill='#ffd24d' text-anchor='middle' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">I3-</text>
+<rect x='650' y='352' width='26' height='26' rx='3' fill='#2f6f52' fill-opacity='.10' stroke='#2f6f52' stroke-opacity='.35' stroke-width='1'/><text x='663.0' y='392' font-size='11' fill='#5f6b78' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">I4+</text>
+<rect x='690' y='352' width='26' height='26' rx='3' fill='#2f6f52' fill-opacity='.10' stroke='#2f6f52' stroke-opacity='.35' stroke-width='1'/><text x='703.0' y='392' font-size='11' fill='#5f6b78' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">I4-</text>
+<text x='662' y='406' font-size='8' fill='#55606d' text-anchor='middle' font-weight='500' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">opcional</text>
+<text x='52' y='436' font-size='9' fill='#55606d' text-anchor='start' font-weight='500' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">Disposición según quickstart PM335 PRO BG0635 rev A2 fig. 2 (serie PRO). El EM235 del cliente: entradas HACS/DC de 40 mA, no TC 5A.</text>
+<text x='52' y='452' font-size='9' fill='#55606d' text-anchor='start' font-weight='500' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">Alimentación 88-264 V AC / 90-290 V DC (módulo AC/DC) o 24 V DC (9-36 V DC, módulo). RS-485: 19200 bps, addr 1 · IP 192.168.0.203 · TCP 502.</text>
+</svg></div>
+<div class='diag-grid'>
+<div class='diag'><svg viewBox='0 0 500 190' width='100%' role='img' aria-label='Zona a intervenir C4'>
+<rect width='500' height='190' fill='#0b0e13'/>
+<text x='14' y='24' font-size='13' fill='#4da3ff' text-anchor='start' font-weight='700' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">C4 · Canal congelado / hold</text>
+<text x='14' y='48' font-size='10' fill='#6b7887' text-anchor='start' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">bornes a medir:</text>
+<rect x='20' y='58' width='32' height='22' rx='3' fill='#2b3442' stroke='#ffd24d' stroke-width='1.2'/>
+<text x='36.0' y='73' font-size='10' fill='#ffd24d' text-anchor='middle' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">I1+</text>
+<rect x='58' y='58' width='32' height='22' rx='3' fill='#2b3442' stroke='#ffd24d' stroke-width='1.2'/>
+<text x='74.0' y='73' font-size='10' fill='#ffd24d' text-anchor='middle' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">I1-</text>
+<rect x='96' y='58' width='32' height='22' rx='3' fill='#2b3442' stroke='#ffd24d' stroke-width='1.2'/>
+<text x='112.0' y='73' font-size='10' fill='#ffd24d' text-anchor='middle' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">I2+</text>
+<rect x='134' y='58' width='32' height='22' rx='3' fill='#2b3442' stroke='#ffd24d' stroke-width='1.2'/>
+<text x='150.0' y='73' font-size='10' fill='#ffd24d' text-anchor='middle' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">I2-</text>
+<rect x='172' y='58' width='32' height='22' rx='3' fill='#2b3442' stroke='#ffd24d' stroke-width='1.2'/>
+<text x='188.0' y='73' font-size='10' fill='#ffd24d' text-anchor='middle' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">I3+</text>
+<rect x='210' y='58' width='32' height='22' rx='3' fill='#2b3442' stroke='#ffd24d' stroke-width='1.2'/>
+<text x='226.0' y='73' font-size='10' fill='#ffd24d' text-anchor='middle' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">I3-</text>
+<circle cx='20' cy='106' r='4' fill='#1d2531' stroke='#4da3ff'/>
+<text x='32' y='110' font-size='11.5' fill='#c3ccd7' text-anchor='start' font-weight='500' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">salir de hold o modo de prueba</text>
+<circle cx='20' cy='130' r='4' fill='#1d2531' stroke='#4da3ff'/>
+<text x='32' y='134' font-size='11.5' fill='#c3ccd7' text-anchor='start' font-weight='500' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">comparar lectura con referencia</text>
+<circle cx='20' cy='154' r='4' fill='#1d2531' stroke='#4da3ff'/>
+<text x='32' y='158' font-size='11.5' fill='#c3ccd7' text-anchor='start' font-weight='500' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">sensor en lazo abierto</text>
+</svg></div>
+<div class='diag'><h4>Qué probar</h4><ul><li>Ver si el valor es congelado o si el medidor está en hold / modo de prueba</li><li>Comparar con el valor de referencia y con el historial del medidor</li><li>Verificar si el sensor está desconectado o en lazo abierto</li></ul></div>
+</div>
+<div class='verdict'><div class='r'><b>Reparar / no cambiar</b>Sí: salir de hold, reconfigurar o reconectar el sensor.</div><div class='c'><b>Cambiar el medidor</b>Solo si el canal de entrada está dañado (verificado con inyección).</div></div>
+<h4>Mejora / acción siguiente</h4>Revisar la configuración de registros y el trigger; confirmar el modo de operación del medidor.
+</div></details>
+<details>
+<summary><span class='id'>C5</span><span>Sin registros del medidor</span><span class='cnt'>16 medidores</span></summary>
+<div class='body'>
+<div class='diag-full'><svg viewBox='0 0 960 470' width='100%' role='img' aria-label='Medidor SATEC EM235 PRO, puntos de medición C5'>
+<rect width='960' height='470' fill='#0b0e13'/>
+<text x='40' y='30' font-size='14' fill='#d7dee7' text-anchor='start' font-weight='650' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">SATEC EM235 PRO · DIN rail · 1.77" TFT · 50 Hz · AC/DC</text>
+<text x='920' y='30' font-size='13' fill='#ffd24d' text-anchor='end' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">se mide: C5</text>
+<rect x='36' y='112' width='400' height='18' rx='2' fill='#1b222b' stroke='#2a3340'/>
+<circle cx='50' cy='121' r='2' fill='#2a3340'/>
+<circle cx='90' cy='121' r='2' fill='#2a3340'/>
+<circle cx='130' cy='121' r='2' fill='#2a3340'/>
+<circle cx='170' cy='121' r='2' fill='#2a3340'/>
+<circle cx='210' cy='121' r='2' fill='#2a3340'/>
+<circle cx='250' cy='121' r='2' fill='#2a3340'/>
+<circle cx='290' cy='121' r='2' fill='#2a3340'/>
+<circle cx='330' cy='121' r='2' fill='#2a3340'/>
+<circle cx='370' cy='121' r='2' fill='#2a3340'/>
+<circle cx='410' cy='121' r='2' fill='#2a3340'/>
+<rect x='70' y='48' width='250' height='228' rx='6' fill='#11161d' stroke='#2f3946' stroke-width='1.5'/>
+<rect x='80' y='58' width='230' height='208' rx='3' fill='#0c1016' stroke='#394452'/>
+<rect x='86' y='150' width='8' height='80' rx='2' fill='#8f9aa8' fill-opacity='.25'/>
+<rect x='100' y='74' width='96' height='120' rx='2' fill='#f0f3f6' stroke='#e08a2e' stroke-width='1.2'/>
+<rect x='100' y='74' width='96' height='14' fill='#dfe3e8'/>
+<text x='104' y='84' font-size='8' fill='#333' text-anchor='start' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">V1 V2 V3</text>
+<circle cx='132' cy='126' r='19' fill='none' stroke='#e07a2e' stroke-width='5'/>
+<circle cx='132' cy='126' r='19' fill='none' stroke='#c0392b' stroke-width='5' stroke-dasharray='30 90' stroke-dashoffset='-36'/>
+<circle cx='132' cy='126' r='19' fill='none' stroke='#3f7fd0' stroke-width='5' stroke-dasharray='20 100' stroke-dashoffset='-66'/>
+<circle cx='132' cy='126' r='8' fill='#f0f3f6'/>
+<rect x='160' y='112' width='30' height='4.5' rx='1' fill='#7d8a99'/>
+<rect x='160' y='123' width='22' height='4.5' rx='1' fill='#7d8a99'/>
+<rect x='160' y='134' width='26' height='4.5' rx='1' fill='#7d8a99'/>
+<rect x='160' y='145' width='16' height='4.5' rx='1' fill='#7d8a99'/>
+<text x='104' y='188' font-size='8' fill='#444' text-anchor='start' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">P  kWh</text>
+<rect x='208' y='84' width='28' height='18' rx='3' fill='#1c2530' stroke='#3a4656'/>
+<text x='222' y='96.5' font-size='9' fill='#9aa7b6' text-anchor='middle' font-weight='700' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">▲</text>
+<rect x='208' y='112' width='28' height='18' rx='3' fill='#1c2530' stroke='#3a4656'/>
+<text x='222' y='124.5' font-size='9' fill='#9aa7b6' text-anchor='middle' font-weight='700' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">▼</text>
+<rect x='208' y='140' width='28' height='18' rx='3' fill='#1c2530' stroke='#3a4656'/>
+<text x='222' y='152.5' font-size='9' fill='#9aa7b6' text-anchor='middle' font-weight='700' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">◀</text>
+<rect x='208' y='168' width='28' height='18' rx='3' fill='#1c2530' stroke='#3a4656'/>
+<text x='222' y='180.5' font-size='9' fill='#9aa7b6' text-anchor='middle' font-weight='700' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">✓</text>
+<circle cx='222' cy='216' r='3.5' fill='#39a06a'/>
+<circle cx='222' cy='230' r='3.5' fill='#c8871a'/>
+<text x='222' y='252' font-size='8' fill='#6b7887' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">RUN / COM</text>
+<rect x='330' y='58' width='24' height='208' rx='3' fill='#0d1218' stroke='#2a3340' stroke-dasharray='4 3'/>
+<rect x='333' y='64' width='5' height='196' rx='2' fill='#161c24' stroke='#232b36'/>
+<rect x='340' y='64' width='5' height='196' rx='2' fill='#161c24' stroke='#232b36'/>
+<rect x='347' y='64' width='5' height='196' rx='2' fill='#161c24' stroke='#232b36'/>
+<text x='330' y='284' font-size='9' fill='#55606d' text-anchor='start' font-weight='500' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">hasta 4 módulos (opcional)</text>
+<rect x='36' y='300' width='888' height='150' rx='6' fill='#0f141a' stroke='#2f3946'/>
+<text x='52' y='322' font-size='11' fill='#8b97a6' text-anchor='start' font-weight='650' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">vista trasera — borneras</text>
+<rect x='211' y='205' width='22' height='36' rx='5' fill='none' stroke='#ffd24d' stroke-width='2' stroke-dasharray='5 3'/>
+<rect x='49' y='333' width='82' height='66' rx='5' fill='none' stroke='#ffd24d' stroke-width='2' stroke-dasharray='5 3'/>
+<text x='60' y='344' font-size='9' fill='#6b7887' text-anchor='start' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">COM1 · RS-485</text>
+<text x='160' y='344' font-size='9' fill='#6b7887' text-anchor='start' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">ALIMENTACIÓN</text>
+<text x='270' y='344' font-size='9' fill='#6b7887' text-anchor='start' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">TENSIÓN</text>
+<text x='410' y='344' font-size='9' fill='#6b7887' text-anchor='start' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">CORRIENTE (HACS / DC · TC 1A/5A)</text>
+<rect x='58' y='350' width='30' height='30' rx='4' fill='none' stroke='#ffd24d' stroke-width='2'/><rect x='60' y='352' width='26' height='26' rx='3' fill='#7d8a99' fill-opacity='.45' stroke='#7d8a99' stroke-width='1.4'/><text x='73.0' y='392' font-size='11' fill='#ffd24d' text-anchor='middle' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">R+</text>
+<rect x='92' y='350' width='30' height='30' rx='4' fill='none' stroke='#ffd24d' stroke-width='2'/><rect x='94' y='352' width='26' height='26' rx='3' fill='#7d8a99' fill-opacity='.45' stroke='#7d8a99' stroke-width='1.4'/><text x='107.0' y='392' font-size='11' fill='#ffd24d' text-anchor='middle' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">R-</text>
+<rect x='160' y='352' width='26' height='26' rx='3' fill='#e0a63a' fill-opacity='.10' stroke='#e0a63a' stroke-opacity='.35' stroke-width='1'/><text x='173.0' y='392' font-size='11' fill='#5f6b78' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">L/+</text>
+<rect x='194' y='352' width='26' height='26' rx='3' fill='#e0a63a' fill-opacity='.10' stroke='#e0a63a' stroke-opacity='.35' stroke-width='1'/><text x='207.0' y='392' font-size='11' fill='#5f6b78' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">N/-</text>
+<rect x='270' y='352' width='26' height='26' rx='3' fill='#4da3ff' fill-opacity='.10' stroke='#4da3ff' stroke-opacity='.35' stroke-width='1'/><text x='283.0' y='392' font-size='11' fill='#5f6b78' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">V1</text>
+<rect x='304' y='352' width='26' height='26' rx='3' fill='#4da3ff' fill-opacity='.10' stroke='#4da3ff' stroke-opacity='.35' stroke-width='1'/><text x='317.0' y='392' font-size='11' fill='#5f6b78' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">V2</text>
+<rect x='338' y='352' width='26' height='26' rx='3' fill='#4da3ff' fill-opacity='.10' stroke='#4da3ff' stroke-opacity='.35' stroke-width='1'/><text x='351.0' y='392' font-size='11' fill='#5f6b78' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">V3</text>
+<rect x='372' y='352' width='26' height='26' rx='3' fill='#4da3ff' fill-opacity='.10' stroke='#4da3ff' stroke-opacity='.35' stroke-width='1'/><text x='385.0' y='392' font-size='11' fill='#5f6b78' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">VN</text>
+<rect x='410' y='352' width='26' height='26' rx='3' fill='#39a06a' fill-opacity='.10' stroke='#39a06a' stroke-opacity='.35' stroke-width='1'/><text x='423.0' y='392' font-size='11' fill='#5f6b78' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">I1+</text>
+<rect x='450' y='352' width='26' height='26' rx='3' fill='#39a06a' fill-opacity='.10' stroke='#39a06a' stroke-opacity='.35' stroke-width='1'/><text x='463.0' y='392' font-size='11' fill='#5f6b78' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">I1-</text>
+<rect x='490' y='352' width='26' height='26' rx='3' fill='#39a06a' fill-opacity='.10' stroke='#39a06a' stroke-opacity='.35' stroke-width='1'/><text x='503.0' y='392' font-size='11' fill='#5f6b78' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">I2+</text>
+<rect x='530' y='352' width='26' height='26' rx='3' fill='#39a06a' fill-opacity='.10' stroke='#39a06a' stroke-opacity='.35' stroke-width='1'/><text x='543.0' y='392' font-size='11' fill='#5f6b78' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">I2-</text>
+<rect x='570' y='352' width='26' height='26' rx='3' fill='#39a06a' fill-opacity='.10' stroke='#39a06a' stroke-opacity='.35' stroke-width='1'/><text x='583.0' y='392' font-size='11' fill='#5f6b78' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">I3+</text>
+<rect x='610' y='352' width='26' height='26' rx='3' fill='#39a06a' fill-opacity='.10' stroke='#39a06a' stroke-opacity='.35' stroke-width='1'/><text x='623.0' y='392' font-size='11' fill='#5f6b78' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">I3-</text>
+<rect x='650' y='352' width='26' height='26' rx='3' fill='#2f6f52' fill-opacity='.10' stroke='#2f6f52' stroke-opacity='.35' stroke-width='1'/><text x='663.0' y='392' font-size='11' fill='#5f6b78' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">I4+</text>
+<rect x='690' y='352' width='26' height='26' rx='3' fill='#2f6f52' fill-opacity='.10' stroke='#2f6f52' stroke-opacity='.35' stroke-width='1'/><text x='703.0' y='392' font-size='11' fill='#5f6b78' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">I4-</text>
+<text x='662' y='406' font-size='8' fill='#55606d' text-anchor='middle' font-weight='500' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">opcional</text>
+<text x='52' y='436' font-size='9' fill='#55606d' text-anchor='start' font-weight='500' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">Disposición según quickstart PM335 PRO BG0635 rev A2 fig. 2 (serie PRO). El EM235 del cliente: entradas HACS/DC de 40 mA, no TC 5A.</text>
+<text x='52' y='452' font-size='9' fill='#55606d' text-anchor='start' font-weight='500' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">Alimentación 88-264 V AC / 90-290 V DC (módulo AC/DC) o 24 V DC (9-36 V DC, módulo). RS-485: 19200 bps, addr 1 · IP 192.168.0.203 · TCP 502.</text>
+</svg></div>
+<div class='diag-grid'>
+<div class='diag'><svg viewBox='0 0 500 190' width='100%' role='img' aria-label='Zona a intervenir C5'>
+<rect width='500' height='190' fill='#0b0e13'/>
+<text x='14' y='24' font-size='13' fill='#4da3ff' text-anchor='start' font-weight='700' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">C5 · Comunicaciones y registro</text>
+<text x='14' y='48' font-size='10' fill='#6b7887' text-anchor='start' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">bornes a medir:</text>
+<rect x='20' y='58' width='30' height='22' rx='3' fill='#2b3442' stroke='#ffd24d' stroke-width='1.2'/>
+<text x='35.0' y='73' font-size='10' fill='#ffd24d' text-anchor='middle' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">R+</text>
+<rect x='56' y='58' width='30' height='22' rx='3' fill='#2b3442' stroke='#ffd24d' stroke-width='1.2'/>
+<text x='71.0' y='73' font-size='10' fill='#ffd24d' text-anchor='middle' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">R-</text>
+<circle cx='20' cy='106' r='4' fill='#1d2531' stroke='#4da3ff'/>
+<text x='32' y='110' font-size='11.5' fill='#c3ccd7' text-anchor='start' font-weight='500' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">RS-485 COM1 / Ethernet / USB-C</text>
+<circle cx='20' cy='130' r='4' fill='#1d2531' stroke='#4da3ff'/>
+<text x='32' y='134' font-size='11.5' fill='#c3ccd7' text-anchor='start' font-weight='500' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">TCP 502 · 20000 · 2404 · 102</text>
+<circle cx='20' cy='154' r='4' fill='#1d2531' stroke='#4da3ff'/>
+<text x='32' y='158' font-size='11.5' fill='#c3ccd7' text-anchor='start' font-weight='500' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">Log Memory y wrap around</text>
+</svg></div>
+<div class='diag'><h4>Qué probar</h4><ul><li>Conectividad: ping / puerto 502 Modbus TCP, o RS-485 con dirección y velocidad</li><li>IP del medidor vs la IP registrada en el inventario</li><li>Reloj del medidor contra la hora de referencia del sitio (sin sincronizar)</li><li>Configuración de Log Memory y wrap around; si el log está andando</li><li>Historiador del cliente: si el dato llegó o se perdió en la colección</li></ul></div>
+</div>
+<div class='verdict'><div class='r'><b>Reparar / no cambiar</b>Sí: es un problema de comunicaciones o de historiador, no del medidor. Corregir IP, puerto, dirección, configuración de logs o el colector.</div><div class='c'><b>Cambiar el medidor</b>No aplica si comunica. Solo si no hay comunicación estable por ninguna vía después de agotar red y cableado.</div></div>
+<h4>Mejora / acción siguiente</h4>Agregar monitoreo de comunicación y alarma de medidor offline; documentar direccionamiento en la planilla.
+</div></details>
+<details>
+<summary><span class='id'>C6</span><span>Ambas fuentes en 0</span><span class='cnt'>2 medidores</span></summary>
+<div class='body'>
+<div class='diag-full'><svg viewBox='0 0 960 470' width='100%' role='img' aria-label='Medidor SATEC EM235 PRO, puntos de medición C6'>
+<rect width='960' height='470' fill='#0b0e13'/>
+<text x='40' y='30' font-size='14' fill='#d7dee7' text-anchor='start' font-weight='650' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">SATEC EM235 PRO · DIN rail · 1.77" TFT · 50 Hz · AC/DC</text>
+<text x='920' y='30' font-size='13' fill='#ffd24d' text-anchor='end' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">se mide: C6</text>
+<rect x='36' y='112' width='400' height='18' rx='2' fill='#1b222b' stroke='#2a3340'/>
+<circle cx='50' cy='121' r='2' fill='#2a3340'/>
+<circle cx='90' cy='121' r='2' fill='#2a3340'/>
+<circle cx='130' cy='121' r='2' fill='#2a3340'/>
+<circle cx='170' cy='121' r='2' fill='#2a3340'/>
+<circle cx='210' cy='121' r='2' fill='#2a3340'/>
+<circle cx='250' cy='121' r='2' fill='#2a3340'/>
+<circle cx='290' cy='121' r='2' fill='#2a3340'/>
+<circle cx='330' cy='121' r='2' fill='#2a3340'/>
+<circle cx='370' cy='121' r='2' fill='#2a3340'/>
+<circle cx='410' cy='121' r='2' fill='#2a3340'/>
+<rect x='70' y='48' width='250' height='228' rx='6' fill='#11161d' stroke='#2f3946' stroke-width='1.5'/>
+<rect x='80' y='58' width='230' height='208' rx='3' fill='#0c1016' stroke='#394452'/>
+<rect x='86' y='150' width='8' height='80' rx='2' fill='#8f9aa8' fill-opacity='.25'/>
+<rect x='100' y='74' width='96' height='120' rx='2' fill='#f0f3f6' stroke='#e08a2e' stroke-width='1.2'/>
+<rect x='100' y='74' width='96' height='14' fill='#dfe3e8'/>
+<text x='104' y='84' font-size='8' fill='#333' text-anchor='start' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">V1 V2 V3</text>
+<circle cx='132' cy='126' r='19' fill='none' stroke='#e07a2e' stroke-width='5'/>
+<circle cx='132' cy='126' r='19' fill='none' stroke='#c0392b' stroke-width='5' stroke-dasharray='30 90' stroke-dashoffset='-36'/>
+<circle cx='132' cy='126' r='19' fill='none' stroke='#3f7fd0' stroke-width='5' stroke-dasharray='20 100' stroke-dashoffset='-66'/>
+<circle cx='132' cy='126' r='8' fill='#f0f3f6'/>
+<rect x='160' y='112' width='30' height='4.5' rx='1' fill='#7d8a99'/>
+<rect x='160' y='123' width='22' height='4.5' rx='1' fill='#7d8a99'/>
+<rect x='160' y='134' width='26' height='4.5' rx='1' fill='#7d8a99'/>
+<rect x='160' y='145' width='16' height='4.5' rx='1' fill='#7d8a99'/>
+<text x='104' y='188' font-size='8' fill='#444' text-anchor='start' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">P  kWh</text>
+<rect x='208' y='84' width='28' height='18' rx='3' fill='#1c2530' stroke='#3a4656'/>
+<text x='222' y='96.5' font-size='9' fill='#9aa7b6' text-anchor='middle' font-weight='700' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">▲</text>
+<rect x='208' y='112' width='28' height='18' rx='3' fill='#1c2530' stroke='#3a4656'/>
+<text x='222' y='124.5' font-size='9' fill='#9aa7b6' text-anchor='middle' font-weight='700' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">▼</text>
+<rect x='208' y='140' width='28' height='18' rx='3' fill='#1c2530' stroke='#3a4656'/>
+<text x='222' y='152.5' font-size='9' fill='#9aa7b6' text-anchor='middle' font-weight='700' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">◀</text>
+<rect x='208' y='168' width='28' height='18' rx='3' fill='#1c2530' stroke='#3a4656'/>
+<text x='222' y='180.5' font-size='9' fill='#9aa7b6' text-anchor='middle' font-weight='700' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">✓</text>
+<circle cx='222' cy='216' r='3.5' fill='#39a06a'/>
+<circle cx='222' cy='230' r='3.5' fill='#c8871a'/>
+<text x='222' y='252' font-size='8' fill='#6b7887' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">RUN / COM</text>
+<rect x='330' y='58' width='24' height='208' rx='3' fill='#0d1218' stroke='#2a3340' stroke-dasharray='4 3'/>
+<rect x='333' y='64' width='5' height='196' rx='2' fill='#161c24' stroke='#232b36'/>
+<rect x='340' y='64' width='5' height='196' rx='2' fill='#161c24' stroke='#232b36'/>
+<rect x='347' y='64' width='5' height='196' rx='2' fill='#161c24' stroke='#232b36'/>
+<text x='330' y='284' font-size='9' fill='#55606d' text-anchor='start' font-weight='500' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">hasta 4 módulos (opcional)</text>
+<rect x='36' y='300' width='888' height='150' rx='6' fill='#0f141a' stroke='#2f3946'/>
+<text x='52' y='322' font-size='11' fill='#8b97a6' text-anchor='start' font-weight='650' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">vista trasera — borneras</text>
+<rect x='97' y='71' width='102' height='126' rx='5' fill='none' stroke='#ffd24d' stroke-width='2' stroke-dasharray='5 3'/>
+<rect x='149' y='333' width='82' height='66' rx='5' fill='none' stroke='#ffd24d' stroke-width='2' stroke-dasharray='5 3'/>
+<text x='60' y='344' font-size='9' fill='#6b7887' text-anchor='start' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">COM1 · RS-485</text>
+<text x='160' y='344' font-size='9' fill='#6b7887' text-anchor='start' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">ALIMENTACIÓN</text>
+<text x='270' y='344' font-size='9' fill='#6b7887' text-anchor='start' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">TENSIÓN</text>
+<text x='410' y='344' font-size='9' fill='#6b7887' text-anchor='start' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">CORRIENTE (HACS / DC · TC 1A/5A)</text>
+<rect x='60' y='352' width='26' height='26' rx='3' fill='#7d8a99' fill-opacity='.10' stroke='#7d8a99' stroke-opacity='.35' stroke-width='1'/><text x='73.0' y='392' font-size='11' fill='#5f6b78' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">R+</text>
+<rect x='94' y='352' width='26' height='26' rx='3' fill='#7d8a99' fill-opacity='.10' stroke='#7d8a99' stroke-opacity='.35' stroke-width='1'/><text x='107.0' y='392' font-size='11' fill='#5f6b78' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">R-</text>
+<rect x='158' y='350' width='30' height='30' rx='4' fill='none' stroke='#ffd24d' stroke-width='2'/><rect x='160' y='352' width='26' height='26' rx='3' fill='#e0a63a' fill-opacity='.45' stroke='#e0a63a' stroke-width='1.4'/><text x='173.0' y='392' font-size='11' fill='#ffd24d' text-anchor='middle' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">L/+</text>
+<rect x='192' y='350' width='30' height='30' rx='4' fill='none' stroke='#ffd24d' stroke-width='2'/><rect x='194' y='352' width='26' height='26' rx='3' fill='#e0a63a' fill-opacity='.45' stroke='#e0a63a' stroke-width='1.4'/><text x='207.0' y='392' font-size='11' fill='#ffd24d' text-anchor='middle' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">N/-</text>
+<rect x='268' y='350' width='30' height='30' rx='4' fill='none' stroke='#ffd24d' stroke-width='2'/><rect x='270' y='352' width='26' height='26' rx='3' fill='#4da3ff' fill-opacity='.45' stroke='#4da3ff' stroke-width='1.4'/><text x='283.0' y='392' font-size='11' fill='#ffd24d' text-anchor='middle' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">V1</text>
+<rect x='302' y='350' width='30' height='30' rx='4' fill='none' stroke='#ffd24d' stroke-width='2'/><rect x='304' y='352' width='26' height='26' rx='3' fill='#4da3ff' fill-opacity='.45' stroke='#4da3ff' stroke-width='1.4'/><text x='317.0' y='392' font-size='11' fill='#ffd24d' text-anchor='middle' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">V2</text>
+<rect x='336' y='350' width='30' height='30' rx='4' fill='none' stroke='#ffd24d' stroke-width='2'/><rect x='338' y='352' width='26' height='26' rx='3' fill='#4da3ff' fill-opacity='.45' stroke='#4da3ff' stroke-width='1.4'/><text x='351.0' y='392' font-size='11' fill='#ffd24d' text-anchor='middle' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">V3</text>
+<rect x='370' y='350' width='30' height='30' rx='4' fill='none' stroke='#ffd24d' stroke-width='2'/><rect x='372' y='352' width='26' height='26' rx='3' fill='#4da3ff' fill-opacity='.45' stroke='#4da3ff' stroke-width='1.4'/><text x='385.0' y='392' font-size='11' fill='#ffd24d' text-anchor='middle' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">VN</text>
+<rect x='410' y='352' width='26' height='26' rx='3' fill='#39a06a' fill-opacity='.10' stroke='#39a06a' stroke-opacity='.35' stroke-width='1'/><text x='423.0' y='392' font-size='11' fill='#5f6b78' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">I1+</text>
+<rect x='450' y='352' width='26' height='26' rx='3' fill='#39a06a' fill-opacity='.10' stroke='#39a06a' stroke-opacity='.35' stroke-width='1'/><text x='463.0' y='392' font-size='11' fill='#5f6b78' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">I1-</text>
+<rect x='490' y='352' width='26' height='26' rx='3' fill='#39a06a' fill-opacity='.10' stroke='#39a06a' stroke-opacity='.35' stroke-width='1'/><text x='503.0' y='392' font-size='11' fill='#5f6b78' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">I2+</text>
+<rect x='530' y='352' width='26' height='26' rx='3' fill='#39a06a' fill-opacity='.10' stroke='#39a06a' stroke-opacity='.35' stroke-width='1'/><text x='543.0' y='392' font-size='11' fill='#5f6b78' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">I2-</text>
+<rect x='570' y='352' width='26' height='26' rx='3' fill='#39a06a' fill-opacity='.10' stroke='#39a06a' stroke-opacity='.35' stroke-width='1'/><text x='583.0' y='392' font-size='11' fill='#5f6b78' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">I3+</text>
+<rect x='610' y='352' width='26' height='26' rx='3' fill='#39a06a' fill-opacity='.10' stroke='#39a06a' stroke-opacity='.35' stroke-width='1'/><text x='623.0' y='392' font-size='11' fill='#5f6b78' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">I3-</text>
+<rect x='650' y='352' width='26' height='26' rx='3' fill='#2f6f52' fill-opacity='.10' stroke='#2f6f52' stroke-opacity='.35' stroke-width='1'/><text x='663.0' y='392' font-size='11' fill='#5f6b78' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">I4+</text>
+<rect x='690' y='352' width='26' height='26' rx='3' fill='#2f6f52' fill-opacity='.10' stroke='#2f6f52' stroke-opacity='.35' stroke-width='1'/><text x='703.0' y='392' font-size='11' fill='#5f6b78' text-anchor='middle' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">I4-</text>
+<text x='662' y='406' font-size='8' fill='#55606d' text-anchor='middle' font-weight='500' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">opcional</text>
+<text x='52' y='436' font-size='9' fill='#55606d' text-anchor='start' font-weight='500' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">Disposición según quickstart PM335 PRO BG0635 rev A2 fig. 2 (serie PRO). El EM235 del cliente: entradas HACS/DC de 40 mA, no TC 5A.</text>
+<text x='52' y='452' font-size='9' fill='#55606d' text-anchor='start' font-weight='500' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">Alimentación 88-264 V AC / 90-290 V DC (módulo AC/DC) o 24 V DC (9-36 V DC, módulo). RS-485: 19200 bps, addr 1 · IP 192.168.0.203 · TCP 502.</text>
+</svg></div>
+<div class='diag-grid'>
+<div class='diag'><svg viewBox='0 0 500 190' width='100%' role='img' aria-label='Zona a intervenir C6'>
+<rect width='500' height='190' fill='#0b0e13'/>
+<text x='14' y='24' font-size='13' fill='#4da3ff' text-anchor='start' font-weight='700' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">C6 · Fuente y cadena de datos</text>
+<text x='14' y='48' font-size='10' fill='#6b7887' text-anchor='start' font-weight='600' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">bornes a medir:</text>
+<rect x='20' y='58' width='32' height='22' rx='3' fill='#2b3442' stroke='#ffd24d' stroke-width='1.2'/>
+<text x='36.0' y='73' font-size='10' fill='#ffd24d' text-anchor='middle' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">L/+</text>
+<rect x='58' y='58' width='32' height='22' rx='3' fill='#2b3442' stroke='#ffd24d' stroke-width='1.2'/>
+<text x='74.0' y='73' font-size='10' fill='#ffd24d' text-anchor='middle' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">N/-</text>
+<rect x='96' y='58' width='30' height='22' rx='3' fill='#2b3442' stroke='#ffd24d' stroke-width='1.2'/>
+<text x='111.0' y='73' font-size='10' fill='#ffd24d' text-anchor='middle' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">V1</text>
+<rect x='132' y='58' width='30' height='22' rx='3' fill='#2b3442' stroke='#ffd24d' stroke-width='1.2'/>
+<text x='147.0' y='73' font-size='10' fill='#ffd24d' text-anchor='middle' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">V2</text>
+<rect x='168' y='58' width='30' height='22' rx='3' fill='#2b3442' stroke='#ffd24d' stroke-width='1.2'/>
+<text x='183.0' y='73' font-size='10' fill='#ffd24d' text-anchor='middle' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">V3</text>
+<rect x='204' y='58' width='30' height='22' rx='3' fill='#2b3442' stroke='#ffd24d' stroke-width='1.2'/>
+<text x='219.0' y='73' font-size='10' fill='#ffd24d' text-anchor='middle' font-weight='700' font-family="ui-monospace,SFMono-Regular,Menlo,monospace">VN</text>
+<circle cx='20' cy='106' r='4' fill='#1d2531' stroke='#4da3ff'/>
+<text x='32' y='110' font-size='11.5' fill='#c3ccd7' text-anchor='start' font-weight='500' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">medidor vs SCADA vs historiador</text>
+<circle cx='20' cy='130' r='4' fill='#1d2531' stroke='#4da3ff'/>
+<text x='32' y='134' font-size='11.5' fill='#c3ccd7' text-anchor='start' font-weight='500' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">mismo instante de comparación</text>
+<circle cx='20' cy='154' r='4' fill='#1d2531' stroke='#4da3ff'/>
+<text x='32' y='158' font-size='11.5' fill='#c3ccd7' text-anchor='start' font-weight='500' font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">alimentación y entrada de medida</text>
+</svg></div>
+<div class='diag'><h4>Qué probar</h4><ul><li>Confirmar si el medidor tiene lectura local válida</li><li>Ver si las dos fuentes (medidor y SCADA) tienen el mismo valor</li><li>Revisar la fuente de alimentación y la entrada de medida</li><li>Determinar si es diferencia de SCADA o falta de registro en el historiador</li></ul></div>
+</div>
+<div class='verdict'><div class='r'><b>Reparar / no cambiar</b>Sí: se actúa sobre la fuente (alimentación) o sobre la cadena de datos (SCADA/historiador).</div><div class='c'><b>Cambiar el medidor</b>Solo si el medidor no mide ni arranca.</div></div>
+<h4>Mejora / acción siguiente</h4>Documentar la discrepancia y estandarizar la referencia de comparación.
+</div></details>
+<h2>Set de pruebas de terreno — por medidor</h2>
+<div class='grid g2'>
+<div class='card'><div class='l' style='font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:.06em'>P1. Identificación y estado</div><ul><li>N° de serie, modelo y firmware</li><li>Posición en tablero y módulo (PV1/PV2/BAT1/BAT2, core)</li><li>Estado de display/LEDs</li><li>Lectura local V, I, P, frecuencia</li></ul></div>
+<div class='card'><div class='l' style='font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:.06em'>P2. Alimentación</div><ul><li>Tensión auxiliar en bornera (88-264 V AC / 125-300 V DC / 24 V DC)</li><li>Continuidad de fusible y breaker</li><li>Consumo del medidor</li><li>Rizón o caída bajo carga</li></ul></div>
+<div class='card'><div class='l' style='font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:.06em'>P3. Medida de tensión</div><ul><li>Tensión de entrada por fase V1 V2 V3 VN</li><li>Relación de TP configurada vs placa</li><li>Continuidad y aislamiento del circuito de tensión</li></ul></div>
+<div class='card'><div class='l' style='font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:.06em'>P4. Medida de corriente</div><ul><li>Polaridad I1+/I1- y fase</li><li>Sensor HACS / Sensformer 250 mA: conexionado y estado</li><li>Relación de TC configurada vs placa</li><li>Consistencia de signo con el flujo</li></ul></div>
+<div class='card'><div class='l' style='font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:.06em'>P5. Comunicaciones</div><ul><li>IP / puerto 502 (Modbus TCP), dirección RS-485 y velocidad</li><li>Ping y respuesta a consulta Modbus</li><li>Dirección de dispositivo única en la red</li><li>Acceso con PAS on-line</li></ul></div>
+<div class='card'><div class='l' style='font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:.06em'>P6. Registro de datos</div><ul><li>Log Memory: tipo de log, tamaño, cantidad de registros, wrap around</li><li>Reloj del medidor vs hora del sitio (sin sincronizar sin autorización)</li><li>Coincidencia del dato con SCADA/historiador en el mismo instante</li></ul></div>
+<div class='card'><div class='l' style='font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:.06em'>P7. Verificación de medida</div><ul><li>Inyección con fuente/patrón de referencia (Clase 0,2S)</li><li>Error por canal y fase</li><li>Verificación de voltage/current channels dañados</li></ul></div>
+</div>
+<h2>Qué más se le puede probar — con su fuente</h2>
+<div class='src' style='margin-bottom:12px'>Lo que entregan el manual de operación, la guía Modbus y el datasheet, por grupo. La cita abrevia: DS datasheet · QS quickstart · MAN manual BG0612 · MOD guía Modbus BG0613 · OT OT5210.</div>
+<details>
+<summary><span>E1. Estado del equipo y auto-diagnóstico</span><span class='cnt'>6 pruebas</span></summary>
+<div class='body'><table><tr><td>LEDs de estado: CPU (1s on/1s off = normal; 2 destellos = Service Mode; 3 destellos = error crítico); MAIN y BACKUP power verdes = hay tensión</td><td class='n' style='white-space:nowrap;color:var(--dim)'>MAN p.55</td></tr><tr><td>Modo de operación: Operational, Energy Test, Service, Diagnostics — y salir de Service/Test</td><td class='n' style='white-space:nowrap;color:var(--dim)'>MAN p.55-56</td></tr><tr><td>Código de diagnóstico del equipo: RAM/DATA Fault, HW Watchdog Reset, CPU Exception, Run-time Error, SW Watchdog Reset, Power Down, Device Reset, Configuration Reset, RTC Fault, EEPROM Fault</td><td class='n' style='white-space:nowrap;color:var(--dim)'>MAN p.66 y Tabla 29 p.222</td></tr><tr><td>Leer y limpiar diagnósticos por PAS (Device Control &gt; Device Diagnostics) o por Modbus registro 44326-44327 / 44108</td><td class='n' style='white-space:nowrap;color:var(--dim)'>MAN p.163; MOD p.139</td></tr><tr><td>Estado de comunicación y estadísticas: PAS Device Control &gt; Communications</td><td class='n' style='white-space:nowrap;color:var(--dim)'>MAN p.164</td></tr><tr><td>Memoria y logs: Memory size/free, log notification, setpoint status (registros 44262-44297)</td><td class='n' style='white-space:nowrap;color:var(--dim)'>MOD p.139</td></tr></table></div></details>
+<details>
+<summary><span>E2. Configuración y medida (parametrización vs placa)</span><span class='cnt'>6 pruebas</span></summary>
+<div class='body'><table><tr><td>Wiring mode configurado vs real: 4LN3, 4LL3, 3DIR2, 3OP2, 3Ln3/3LL3, 3OP3, 3bLn3/3bLL3</td><td class='n' style='white-space:nowrap;color:var(--dim)'>MAN p.31 (Tabla 3) y figs. 2-11 a 2-18</td></tr><tr><td>Ratio CT/PT en PAS: Meter Setup &gt; General Setup &gt; Basic Setup (PT ratio y CT primary)</td><td class='n' style='white-space:nowrap;color:var(--dim)'>MAN p.36-37</td></tr><tr><td>Polaridad y conexión HACS: rojo/blanco = +, negro/naranja = -; TC estándar según flecha; cortocircuitadores</td><td class='n' style='white-space:nowrap;color:var(--dim)'>QS p.2; MAN p.31-32</td></tr><tr><td>DC: 1-4 fuentes con V1-V3 e I1-I4 (20 mA, sensores Hall); V2/V3 a GND si es un solo canal; VRM sobre 800 V DC</td><td class='n' style='white-space:nowrap;color:var(--dim)'>MAN p.37-40</td></tr><tr><td>Subir la configuración del equipo (Upload setups) y compararla contra la esperada, sin tocar nada</td><td class='n' style='white-space:nowrap;color:var(--dim)'>MAN p.92</td></tr><tr><td>Calibración y escalas: Calibration registers, factory diagnostics 45952-46079, Volts/Amps Scale</td><td class='n' style='white-space:nowrap;color:var(--dim)'>MOD p.143, 233; MAN p.109</td></tr></table></div></details>
+<details>
+<summary><span>E3. Comunicaciones, registro y reloj</span><span class='cnt'>6 pruebas</span></summary>
+<div class='body'><table><tr><td>Puertos: COM1 RS-485 (hasta 115200 bps), COM2 módulo, COM4 IR, Ethernet dual RJ45, USB-C</td><td class='n' style='white-space:nowrap;color:var(--dim)'>MAN p.200-201; DS p.8</td></tr><tr><td>Protocolos y puertos: Modbus TCP 502, DNP3 20000, IEC 60870-5-104 2404, IEC 61850 102, SNTP</td><td class='n' style='white-space:nowrap;color:var(--dim)'>DS p.8; MAN p.201</td></tr><tr><td>Defaults de comunicación: 19200 bps, addr 1, 8-N-1, Modbus RTU; IP 192.168.0.203</td><td class='n' style='white-space:nowrap;color:var(--dim)'>QS p.4; OT p.6</td></tr><tr><td>Modbus funciones soportadas: 03, 04, 06, 16, 22 y 08 loop-back (prueba de comunicaciones)</td><td class='n' style='white-space:nowrap;color:var(--dim)'>MOD p.5</td></tr><tr><td>Reloj: error típico ±15 s/mes, &lt;5 min/año a 25 °C, retención con batería ~24 meses (no sincronizar sin autorización)</td><td class='n' style='white-space:nowrap;color:var(--dim)'>MAN p.200-201; DS p.8</td></tr><tr><td>Safety / protección externa: 2 A en entradas de tensión V1-V3, 5 A en alimentación; nunca dejar abierto el secundario de TC</td><td class='n' style='white-space:nowrap;color:var(--dim)'>MAN p.3, 23</td></tr></table></div></details>
+<h2>Qué aprendimos de cada documento</h2>
+<details>
+<summary><span class='id'>DS</span><span>Datasheet EM235/PM335 PRO</span><span class='cnt'>ago-2025, 10 pp.</span></summary>
+<div class='body'>Características de la serie: Clase 0,2S, PQ Clase A Ed. 3.1, 0-600 V AC L-N / 0-1000 V AC L-L, DC 10-800 V, TC 1A/5A o HACS 40 mA o Hall DC 0-20 mA, Ethernet dual / RS-485 / USB-C, 16 GB, IP51, EM235 89,5x72x90 mm, RTC ±15 s/mes.<span class='src' style='display:block;margin-top:8px'>satec-global.com/wp-content/uploads/2025/09/EM235-PM335-PRO-DATASHEET.pdf</span></div></details>
+<details>
+<summary><span class='id'>QS</span><span>Quickstart PM335 PRO</span><span class='cnt'>BG0635 rev A2, 4 pp.</span></summary>
+<div class='body'>Disposición de borneras traseras; colores HACS (rojo/blanco +, negro/naranja -); cortocircuitadores de CT; defaults de fábrica (password 9, IP 192.168.0.203, RS-485 19200 addr 1). Es del PM335 (panel): la arquitectura se comparte con el EM235.<span class='src' style='display:block;margin-top:8px'>satec-global.com/wp-content/uploads/2025/09/PRO-PM335-QUICKSTART.pdf</span></div></details>
+<details>
+<summary><span class='id'>MAN</span><span>Manual de instalación y operación EM235/PM335 PRO</span><span class='cnt'>BG0612 Rev A8, dic-2024, 222 pp.</span></summary>
+<div class='body'>Lo más útil para el levantamiento: LEDs de estado y sus códigos, modos de operación (Operational/Energy Test/Service/Diagnostics), auto-diagnóstico y Tabla 29 de códigos, niveles de password, wiring modes (Tabla 3), DC (3 tensiones + 4 corrientes), seguridad (CT nunca abierto; 2 A tensión, 5 A alimentación; CAT III), logs (16 data, 8 waveform).<span class='src' style='display:block;margin-top:8px'>satec-uk.com/files/pro-series/pro-pm335-em235-installation-operation-manual.pdf</span></div></details>
+<details>
+<summary><span class='id'>MOD</span><span>Guía Modbus EM235/PM335 PRO</span><span class='cnt'>BG0613 Rev A8, sep-2025, 258 pp.</span></summary>
+<div class='body'>Leer el equipo sin PAS: funciones 03/04/06/16/22/08, formato 16-bit escalado (raw 0-9999) y 32-bit, escalas (Vmax x Imax x 2; CT primary x4), y registros de estado: 44108 limpiar diagnósticos/contadores, 44262-44265 memoria, 44278-44279 log notification, 44326-44327 diagnóstico, 44342 puerto.<span class='src' style='display:block;margin-top:8px'>satec-global.com/wp-content/uploads/2025/09/EM235-PM335-PRO-Modbus-Guide.pdf</span></div></details>
+<details>
+<summary><span class='id'>OT</span><span>OT5210 — Procedimiento de operación (CONECTA)</span><span class='cnt'>rev 0, 05-oct-2026</span></summary>
+<div class='body'>Procedimiento de descarga con PAS (sitio, comunicaciones, Log Memory, Upload Logs, validación .MDB, export XLS/COMTRADE/PQDIF) y buenas prácticas: no sincronizar el reloj sin autorización, no usar la carpeta Sites para históricos, criterio de detención si no hay comunicación. Se usa como formato, no como fuente técnica.<span class='src' style='display:block;margin-top:8px'>local — /Users/victorvilche/Downloads/OT5210 - PROCEDIMIENTO DE OPERACION (Rev. 0).pdf</span></div></details>
+<h2>Guía del fabricante — mantenimiento y acta de servicio</h2>
+<div class='src' style='margin-bottom:12px'>Recomendaciones de mantenimiento EM235 PRO / PM335 PRO · SATEC / dic-2026, 4 pp. · local — /Users/victorvilche/Downloads/Recomendaciones_de_mantenimiento_EM235_PM335 (1).pdf</div>
+<div class='card' style='border-left:3px solid var(--warn);margin-bottom:14px'><div class='l' style='font-size:12px;color:var(--warn);text-transform:uppercase;letter-spacing:.06em'>Alertas de seguridad</div><ul><li>Circuitos de más de 480 V (AC o DC): medir solo en los puntos de prueba habilitados del lado de tensión reducida que alimenta las entradas del medidor. Si la conexión es directa o no se identifica un punto seguro de medida en ese lado, suspender la medición en servicio.</li><li>Solo personal cualificado, con el equipo de protección y los instrumentos adecuados a la tensión y categoría del punto. Antes de intervenir en el cableado: aislar todas las fuentes, aplicar bloqueo y verificar ausencia de tensión.</li><li>Un TC con primario energizado debe conservar cerrado su secundario. Nunca abrir un secundario TC/UHACS energizado ni intercalar un amperímetro en él.</li><li>Si falta una rama del UHACS, suspender la prueba y aislar antes de intervenir.</li><li>La salida aislada de la fuente del sensor se mantiene sin conexión a tierra, según el esquema SATEC.</li></ul></div>
+<details><summary><span>Preparación · estado inicial y respaldo (5 pasos)</span><span class='cnt'>5</span></summary><div class='body'>
+<div style='margin-bottom:12px'><b>1. Identificar y registrar el estado inicial</b> <span class='src'>p.1</span><br>Sitio, tablero, circuito, fecha, hora y técnico. Fotografía de la placa y registrar modelo completo, número de serie, firmware (FW) y boot (Boot). Revisar Device Info. Si Boot no aparece, anotarlo como pendiente para soporte: no reiniciar ni actualizar el medidor.</div>
+<div style='margin-bottom:12px'><b>2. Inspeccionar el medidor y su alimentación auxiliar</b> <span class='src'>p.1</span><br>Fijación, conectores, aislamiento, humedad, marcas térmicas y legibilidad de la placa. Contrastar la tensión auxiliar con el rango de la versión instalada; anotar valor, unidad y estado del indicador. Ante daños, mantener el equipo aislado.</div>
+<div style='margin-bottom:12px'><b>3. Guardar la configuración que realmente tiene el equipo</b> <span class='src'>p.1; Manual PRO p.92-93</span><br>En PAS: seleccionar el sitio y activar On-line; Meter Setup &gt; Upload Setups (medidor a PC); guardar copia fechada de la base del sitio y verificar que abre. Para una sola pestaña, usar Receive y Save As.</div>
+<div style='margin-bottom:12px'><b>4. Capturar el diagnóstico y los eventos</b> <span class='src'>p.1; Manual PRO p.163</span><br>Monitor &gt; Device Control &gt; Device Diagnostics (o Logs/Diag &gt; Diagnostics en el frontal). Ante una falla, guardar código, texto, hora y captura antes de borrar, reiniciar o cambiar ajustes. Descargar el Event Log del periodo afectado.</div>
+<div style='margin-bottom:12px'><b>5. Demostrar que las variables se están grabando</b> <span class='src'>p.1; Manual PRO p.177</span><br>Revisar variables, canal, unidad, intervalo o disparo en Meter Setup &gt; Memory/Log. Logs &gt; Upload Logs, elegir Data Log y abrirlo: dos muestras nuevas separadas por el intervalo previsto (o un disparo conocido si es por evento). Anotar huecos, desfase horario o valores incoherentes.</div>
+</div></details>
+<details><summary><span>Cadena de medida · por versión (AC / DC-Hall / VRM)</span><span class='cnt'>3</span></summary><div class='body'>
+<div style='margin-bottom:12px'><b>AC / Transformadores y sensores de corriente</b><br>Basic Setup: cotejar frecuencia nominal, esquema de conexión y relaciones de corriente y tensión contra plano y placas. Distinguir entradas convencionales de 1 A o 5 A de las entradas HACS de baja corriente. Revisar fase, orientación y correspondencia entre cada tensión y su corriente; confirmar polaridad y sentido del sensor.</div>
+<div style='margin-bottom:12px'><b>DC / Sensor de efecto Hall o UltraHACS</b><br>Verificar que el PRO dispone de entradas HACS y está en modo DC (PAS: General Setup &gt; Basic Setup). Para UHACS: SATEC indica DC_IEC o DC_ANSI y 4LN3; revisar también el escalado del canal. Cada sensor requiere alimentación independiente y aislada; verificar tensión y potencia de placa y medir la tensión que recibe el transductor bajo carga en puntos habilitados; en fuentes bipolares registrar +V respecto a 0 V y -V respecto a 0 V. Hall convencional: referencia, orientación, cierre del núcleo si es partido, polaridad y salida nominal (0-20 mA o ±20 mA, según modelo); comprobar el cero solo cuando el primario esté realmente sin corriente. UltraHACS (FCS): registrar modelo y LED; verde fijo = funcionamiento normal; apagado: revisar protección, fuente, polaridad, cable, conector y posible sobrecarga; verde con lectura anómala: verificar ambas ramas y el común. Ejemplo FCS-600: fuente ±15 V DC / 15 W y CT Primary = 300 A para un sensor de 600 A.</div>
+<div style='margin-bottom:12px'><b>Tensión DC / VRM</b><br>Comprobar polaridad, canal y relación. Para PRO: PT Ratio = 1 en conexión directa y 3,5 con el VRM documentado. El Quick Start BG0633 A2 cubre hasta 1500 V DC con ese módulo. Confirmar referencia y placa antes de aplicar estos valores.</div>
+</div></details>
+<details><summary><span>Verificación contra patrón · fórmula y criterio</span><span class='cnt'>método</span></summary><div class='body'>
+<div class='card' style='background:#0b0e13;font-family:var(--mono);font-size:13px;margin-bottom:10px'>Diferencia = |lectura del PRO - lectura del patrón| ; Límite = error del PRO + error de la referencia + errores externos aplicables</div>
+<ul><li>Expresar todos los errores máximos en A o V del mismo lado del circuito, al valor ensayado. Incluir, según el montaje, TC, transformador de tensión, transductor, VRM o pinza del patrón. Sumar cada contribución una sola vez. Convertir % de lectura, % de fondo de escala y dígitos según cada ficha.</li><li>Cerca de cero, usar el error absoluto. Si la diferencia es igual o inferior al límite, registrar «dentro del límite» para ese punto.</li><li>Ejemplo: patrón 100,0 A, PRO 101,2 A. Límites 0,30 A (PRO) + 0,20 A (patrón) + 0,40 A (sensor) = 0,90 A. La diferencia de 1,20 A exige comprobar la entrada. Si falta una especificación aplicable, registrar el resultado como no concluyente.</li><li>Los equipos y la referencia deben estar calibrados: registrar equipo, accesorio o pinza y vigencia del certificado. En AC usar valor eficaz verdadero (TRMS) y el mismo par de tensiones (fase-neutro o fase-fase). En DC usar una referencia apta para continua, ajustar el cero de la pinza según su manual y conservar el signo.</li></ul>
+<h4>Localizar una discrepancia</h4><ul><li>Corriente: mantener la condición de carga y calcular la salida esperada a partir de la relación real del TC o la curva del transductor; medir la señal que llega a la entrada con un método no invasivo de resolución suficiente o un punto de prueba autorizado. Ejemplos: TC 600/5 A con 240 A en el primario = 2,00 A en la entrada; Hall lineal 0-100 A = 0-20 mA, con +40 A en el primario = +8,00 mA. Para UHACS, usar la relación de su propia ficha.</li><li>Tensión: contrastar el valor esperado en la entrada según el transformador o VRM. Si la señal de entrada difiere de la esperada más que su tolerancia, revisar el tramo anterior (relación, fuente, sensor y cableado). Si coincide y la indicación del PRO sigue fuera del límite, revisar canal y escalado. Repetir y remitir a soporte si persiste.</li><li>Comparar la misma fase o polo con carga estable y lecturas sincronizadas. Si se mide en el lado de tensión reducida, aplicar la relación de transformación para comparar ambos valores en la misma escala. Registrar hora, canal, unidad y lecturas de tensión y corriente.</li></ul>
+<div class='src'>pp.3; Manual PRO especificaciones de medida pp.206-207; UHACS p.28</div>
+</div></details>
+<details open><summary><span>Acta de servicio · hoja de verificación (una por medidor)</span><span class='cnt'>plantilla</span></summary><div class='body'>
+<div class='src' style='margin-bottom:10px'>Hoja de verificación: una hoja por medidor. Anotar unidades y conservar los archivos de evidencia.</div>
+<div class='l' style='font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.05em'>Cabecera</div><div class='grid g3' style='margin-bottom:12px'><div class='card' style='padding:8px 10px;font-family:var(--mono);font-size:12px'>Sitio / tablero / circuito</div><div class='card' style='padding:8px 10px;font-family:var(--mono);font-size:12px'>Fecha, hora y zona</div><div class='card' style='padding:8px 10px;font-family:var(--mono);font-size:12px'>Técnico</div><div class='card' style='padding:8px 10px;font-family:var(--mono);font-size:12px'>Modelo / código de pedido</div><div class='card' style='padding:8px 10px;font-family:var(--mono);font-size:12px'>N.º de serie</div><div class='card' style='padding:8px 10px;font-family:var(--mono);font-size:12px'>Firmware (FW)</div><div class='card' style='padding:8px 10px;font-family:var(--mono);font-size:12px'>Boot</div><div class='card' style='padding:8px 10px;font-family:var(--mono);font-size:12px'>AC o DC / sensor y relación / VRM</div><div class='card' style='padding:8px 10px;font-family:var(--mono);font-size:12px'>Patrón y pinza / ID / certificado vigente hasta</div><div class='card' style='padding:8px 10px;font-family:var(--mono);font-size:12px'>Tensión auxiliar del PRO / unidad</div><div class='card' style='padding:8px 10px;font-family:var(--mono);font-size:12px'>Fuente y sensor DC / +V a 0 / -V a 0 / LED por canal</div></div>
+<div class='l' style='font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.05em'>Lecturas por canal</div><table style='margin-bottom:12px'><tr><th>Canal</th><th>Unidad</th><th>Patrón</th><th>PRO</th><th>Diferencia</th><th>Límite</th><th>Resultado</th></tr><tr><td class='n'>—</td><td class='n'>—</td><td class='n'>—</td><td class='n'>—</td><td class='n'>—</td><td class='n'>—</td></tr></table>
+<div class='l' style='font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.05em'>Si se supera el límite</div><ul><li>Canal / carga / hora</li><li>Entrada esperada / unidad</li><li>Entrada medida / unidad</li><li>Data Log / variables / intervalo / horas de dos muestras</li><li>Diagnóstico / código / fecha y hora</li><li>Archivos de respaldo PAS, registros y capturas</li></ul>
+<div class='l' style='font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.05em;margin-top:10px'>Cierre</div><ul><li>Conclusión por canal, acción realizada y resultado de la repetición</li><li>Estado final: dentro del límite / fuera del límite / no concluyente</li><li>Responsable del cierre</li></ul>
+</div></details>
+<h2>Criterio reparable vs cambiar</h2>
+<div class='card'>El cambio solo aplica cuando la falla es del medidor (no arranca con alimentación presente, canal de medida dañado verificado con patrón, no comunica por ninguna vía). Todo lo demás es parametrización, TC/TP, alimentación o cadena de datos.<div class='src' style='margin-top:10px'>Si la reparación (mano de obra + repuesto + traslado a Antofagasta) supera el costo de reposición, conviene cambiar. Valor de reposición de referencia: US$598,46 neto por unidad (OC P02502: US$643,50 menos 7%).</div></div>
+<h2>Lo que falta confirmar</h2>
+<div class='card'><ul><li>Confirmar a qué medidores se destinan los 25 EM235 PRO comprados (OC P02502).</li><li>Pedir al cliente la lista completa de 106 con N° de serie y posición.</li><li>Confirmar el modelo exacto en placa de los medidores en terreno (el plano no lo nombra; la OC indica EM235 PRO).</li><li>Definir si el levantamiento es sobre los 87 identificables o sobre los 106.</li></ul>
+<div class='src' style='margin-top:10px'>Brecha planilla: 87 identificables vs 106 declarados → faltan 19. La planilla no identifica 19 medidores y sus resúmenes no cuadran con las filas. Se pide al cliente la lista de los 106 con ID/serie. Los 25 EM235 PRO comprados se usan como stock de reposición.</div></div>
+<div class='foot'>Fuentes: Medidores_en_falla_01112026.xlsx · Plano SATEC ASIII 1 (2).pdf — Andes Solar III, P23034, rev A 03.01, 10/06/2025, E 0.2 / E 1.8 / E 2.8 / E 3.8 / E 4.8 · OC P02502 (id 2483, proveedor SATEC (partner 1183, Israel)) · OT5210 — Procedimiento de operación medidor SATEC PM335 PRO (AES), Rev 0.<br>Documento de trabajo CONECTA — generado desde dato_levantamiento.json.</div>
+</div></body></html>

@@ -1,0 +1,295 @@
+{
+  "titulo": "Levantamiento correctivo medidores SATEC EM235 PRO — Andes Solar III",
+  "subtitulo": "106 medidores reportados · 87 identificables en la planilla del cliente · 25 equipos nuevos comprados (OC P02502)",
+  "cliente": "Andes Solar III SpA / AES Andes S.A. (proyecto 7094-00)",
+  "sitio": "Planta solar Andes Solar III, Región de Antofagasta",
+  "equipo": {
+    "modelo": "SATEC EM235 PRO",
+    "codigo": "PRO-EM235-PQ-HACS-50HZ-ACDC-EN",
+    "formato": "DIN rail · PQ Analyzer · entradas HACS/DC · 50 Hz · AC/DC",
+    "familia": "PRO Series (EM235 PRO / PM335 PRO)",
+    "referencia": "OT5210 — Procedimiento de operación medidor SATEC PM335 PRO (AES), Rev 0"
+  },
+  "oc": {
+    "numero": "P02502",
+    "id": 2483,
+    "proveedor": "SATEC (partner 1183, Israel)",
+    "item": "PRO-EM235-PQ-HACS-50HZ-ACDC-EN",
+    "cantidad": 25,
+    "precio_unitario_usd": 643.50,
+    "descuento_pct": 7,
+    "neto_usd": 14961.38,
+    "estado": "confirmada (purchase), sin factura",
+    "pedido": "23-10-2026",
+    "entrega_pactada": "26-11-2026",
+    "comprador": "Tomás Márquez",
+    "neto_unitario_usd": 598.46
+  },
+  "origen": {
+    "planilla": "Medidores_en_falla_01112026.xlsx",
+    "planilla_hojas": ["Medidores PV 01-11-2026", "Medidores Bat 01-11-2026"],
+    "planilla_filas_con_datos": 87,
+    "planilla_resumen_declara": 106,
+    "planilla_nota": "Las filas con datos suman 87 (PV 50 + Bat 37), con 87 pares (medidor, core) únicos. Los resúmenes de las hojas declaran 106 y se contradicen entre sí. La hoja PV contiene 9 filas de medidores BAT (filas 43-51). Se trabaja sobre las 87 filas identificables y se marca la brecha de 19.",
+    "plano": "Plano SATEC ASIII 1 (2).pdf — Andes Solar III, P23034, rev A 03.01, 10/06/2025, E 0.2 / E 1.8 / E 2.8 / E 3.8 / E 4.8",
+    "plano_nota": "El plano no nombra el medidor. Describe la instrumentación: sensores Sensformer 250 mA, V1 V2 V3 VN, HV/LV, I1+/I1-, DC Monitoring por módulo, auxiliares 400/850 V con trafos 15 kVA."
+  },
+  "condiciones": [
+    {
+      "id": "C1",
+      "condicion": "Medidor en 0",
+      "n": 29,
+      "causa_declarada": "Falla en la fuente",
+      "que_probar": [
+        "Tensión de alimentación auxiliar en bornera del medidor (88-264 V AC / 125-300 V DC; versión aux 24 V DC según módulo)",
+        "Fusible / breaker de alimentación del medidor y continuidad de cableado",
+        "Consumo del medidor y presencia de tensión en bornes de medida (V1 V2 V3 VN)",
+        "Estado de LEDs / display y lectura local (V, I, P, frecuencia)",
+        "Fuente interna: si hay tensión de entrada y el equipo no arranca, medidor"
+      ],
+      "reparable": "Sí, si el problema es externo: reponer fusible/breaker, reconectar alimentación, corregir cableado. El medidor no se cambia.",
+      "cambiar": "Sí, si con alimentación presente el equipo no arranca ni comunica: fuente interna o placa dañada. Reemplazo por el EM235 PRO en stock.",
+      "mejora": "Revisar la coordinación fusible-carga del circuito auxiliar; marcar alarme de pérdida de alimentación; verificar si el módulo aux de 24V DC aplica a la instalación."
+    },
+    {
+      "id": "C2",
+      "condicion": "Desviación alta respecto al valor de referencia",
+      "n": 28,
+      "causa_declarada": "Parametrización o falla equipos TP-TC",
+      "que_probar": [
+        "Lectura local vs valor de referencia (SCADA/historiador) en el mismo instante",
+        "Razón y clase de los TC/TP; polaridad y continuidad del secundario",
+        "Factor de relación configurado en el medidor (CT ratio / PT ratio) contra la placa del TC/TP",
+        "Unicidad de la dirección Modbus / dirección de dispositivo en la red de medición",
+        "Verificar si la desviación es constante (ratio mal configurado) o variable (sensor degradado)"
+      ],
+      "reparable": "Sí: si el ratio CT/PT del medidor no coincide con la placa, se corrige la parametrización (PAS). Si el TC/TP está dañado, se repone el transformador, no el medidor.",
+      "cambiar": "Poco probable. Solo si el canal de medida del medidor está fuera de exactitud (verificación con inyector de referencia, Clase 0,2S).",
+      "mejora": "Corregir ratio y documentar; agregar verificación de ratio dentro del preventivo anual; marcar contraste con el valor de SCADA."
+    },
+    {
+      "id": "C3",
+      "condicion": "Signo opuesto",
+      "n": 10,
+      "causa_declarada": "Parametrización o falla equipos TP-TC",
+      "que_probar": [
+        "Polaridad de los sensores de corriente (I1+/I1-) y fase",
+        "Define si el medidor está midiendo en modo import/export o bi-direccional",
+        "Orientación de HACS o Sensformer por fase",
+        "Comparar el signo con la dirección real del flujo en ese módulo (DC/AC vs DC/DC)"
+      ],
+      "reparable": "Sí: invertir polaridad del sensor o corregir la selección de modo/fase en la parametrización. No es cambio de medidor.",
+      "cambiar": "No aplica.",
+      "mejora": "Etiquetar los sensores por fase; dejar registro de la orientación en el plano de as-built."
+    },
+    {
+      "id": "C4",
+      "condicion": "Lectura casi constante",
+      "n": 2,
+      "causa_declarada": "Parametrización o falla equipos TP-TC",
+      "que_probar": [
+        "Ver si el valor es congelado o si el medidor está en hold / modo de prueba",
+        "Comparar con el valor de referencia y con el historial del medidor",
+        "Verificar si el sensor está desconectado o en lazo abierto"
+      ],
+      "reparable": "Sí: salir de hold, reconfigurar o reconectar el sensor.",
+      "cambiar": "Solo si el canal de entrada está dañado (verificado con inyección).",
+      "mejora": "Revisar la configuración de registros y el trigger; confirmar el modo de operación del medidor."
+    },
+    {
+      "id": "C5",
+      "condicion": "Sin registros del medidor",
+      "n": 16,
+      "causa_declarada": "Faltan registros en el historiador",
+      "que_probar": [
+        "Conectividad: ping / puerto 502 Modbus TCP, o RS-485 con dirección y velocidad",
+        "IP del medidor vs la IP registrada en el inventario",
+        "Reloj del medidor contra la hora de referencia del sitio (sin sincronizar)",
+        "Configuración de Log Memory y wrap around; si el log está andando",
+        "Historiador del cliente: si el dato llegó o se perdió en la colección"
+      ],
+      "reparable": "Sí: es un problema de comunicaciones o de historiador, no del medidor. Corregir IP, puerto, dirección, configuración de logs o el colector.",
+      "cambiar": "No aplica si comunica. Solo si no hay comunicación estable por ninguna vía después de agotar red y cableado.",
+      "mejora": "Agregar monitoreo de comunicación y alarma de medidor offline; documentar direccionamiento en la planilla."
+    },
+    {
+      "id": "C6",
+      "condicion": "Ambas fuentes en 0",
+      "n": 2,
+      "causa_declarada": "Faltan registros en el historiador / diferencia del lado SCADA",
+      "que_probar": [
+        "Confirmar si el medidor tiene lectura local válida",
+        "Ver si las dos fuentes (medidor y SCADA) tienen el mismo valor",
+        "Revisar la fuente de alimentación y la entrada de medida",
+        "Determinar si es diferencia de SCADA o falta de registro en el historiador"
+      ],
+      "reparable": "Sí: se actúa sobre la fuente (alimentación) o sobre la cadena de datos (SCADA/historiador).",
+      "cambiar": "Solo si el medidor no mide ni arranca.",
+      "mejora": "Documentar la discrepancia y estandarizar la referencia de comparación."
+    }
+  ],
+  "pruebas": [
+    {
+      "grupo": "P1. Identificación y estado",
+      "items": ["N° de serie, modelo y firmware", "Posición en tablero y módulo (PV1/PV2/BAT1/BAT2, core)", "Estado de display/LEDs", "Lectura local V, I, P, frecuencia"]
+    },
+    {
+      "grupo": "P2. Alimentación",
+      "items": ["Tensión auxiliar en bornera (88-264 V AC / 125-300 V DC / 24 V DC)", "Continuidad de fusible y breaker", "Consumo del medidor", "Rizón o caída bajo carga"]
+    },
+    {
+      "grupo": "P3. Medida de tensión",
+      "items": ["Tensión de entrada por fase V1 V2 V3 VN", "Relación de TP configurada vs placa", "Continuidad y aislamiento del circuito de tensión"]
+    },
+    {
+      "grupo": "P4. Medida de corriente",
+      "items": ["Polaridad I1+/I1- y fase", "Sensor HACS / Sensformer 250 mA: conexionado y estado", "Relación de TC configurada vs placa", "Consistencia de signo con el flujo"]
+    },
+    {
+      "grupo": "P5. Comunicaciones",
+      "items": ["IP / puerto 502 (Modbus TCP), dirección RS-485 y velocidad", "Ping y respuesta a consulta Modbus", "Dirección de dispositivo única en la red", "Acceso con PAS on-line"]
+    },
+    {
+      "grupo": "P6. Registro de datos",
+      "items": ["Log Memory: tipo de log, tamaño, cantidad de registros, wrap around", "Reloj del medidor vs hora del sitio (sin sincronizar sin autorización)", "Coincidencia del dato con SCADA/historiador en el mismo instante"]
+    },
+    {
+      "grupo": "P7. Verificación de medida",
+      "items": ["Inyección con fuente/patrón de referencia (Clase 0,2S)", "Error por canal y fase", "Verificación de voltage/current channels dañados"]
+    }
+  ],
+  "decision": {
+    "umbral": "Si la reparación (mano de obra + repuesto + traslado a Antofagasta) supera el costo de reposición, conviene cambiar. Valor de reposición de referencia: US$598,46 neto por unidad (OC P02502: US$643,50 menos 7%).",
+    "criterio": "El cambio solo aplica cuando la falla es del medidor (no arranca con alimentación presente, canal de medida dañado verificado con patrón, no comunica por ninguna vía). Todo lo demás es parametrización, TC/TP, alimentación o cadena de datos."
+  },
+  "brecha": {
+    "registros_identificables": 87,
+    "declarados_por_cliente": 106,
+    "faltan": 19,
+    "nota": "La planilla no identifica 19 medidores y sus resúmenes no cuadran con las filas. Se pide al cliente la lista de los 106 con ID/serie. Los 25 EM235 PRO comprados se usan como stock de reposición."
+  },
+  "pendientes": [
+    "Confirmar a qué medidores se destinan los 25 EM235 PRO comprados (OC P02502).",
+    "Pedir al cliente la lista completa de 106 con N° de serie y posición.",
+    "Confirmar el modelo exacto en placa de los medidores en terreno (el plano no lo nombra; la OC indica EM235 PRO).",
+    "Definir si el levantamiento es sobre los 87 identificables o sobre los 106."
+  ],
+  "fuentes_tecnicas": [
+    {
+      "id": "DS",
+      "doc": "Datasheet EM235/PM335 PRO",
+      "rev": "ago-2025, 10 pp.",
+      "url": "satec-global.com/wp-content/uploads/2025/09/EM235-PM335-PRO-DATASHEET.pdf",
+      "aprendimos": "Características de la serie: Clase 0,2S, PQ Clase A Ed. 3.1, 0-600 V AC L-N / 0-1000 V AC L-L, DC 10-800 V, TC 1A/5A o HACS 40 mA o Hall DC 0-20 mA, Ethernet dual / RS-485 / USB-C, 16 GB, IP51, EM235 89,5x72x90 mm, RTC ±15 s/mes."
+    },
+    {
+      "id": "QS",
+      "doc": "Quickstart PM335 PRO",
+      "rev": "BG0635 rev A2, 4 pp.",
+      "url": "satec-global.com/wp-content/uploads/2025/09/PRO-PM335-QUICKSTART.pdf",
+      "aprendimos": "Disposición de borneras traseras; colores HACS (rojo/blanco +, negro/naranja -); cortocircuitadores de CT; defaults de fábrica (password 9, IP 192.168.0.203, RS-485 19200 addr 1). Es del PM335 (panel): la arquitectura se comparte con el EM235."
+    },
+    {
+      "id": "MAN",
+      "doc": "Manual de instalación y operación EM235/PM335 PRO",
+      "rev": "BG0612 Rev A8, dic-2024, 222 pp.",
+      "url": "satec-uk.com/files/pro-series/pro-pm335-em235-installation-operation-manual.pdf",
+      "aprendimos": "Lo más útil para el levantamiento: LEDs de estado y sus códigos, modos de operación (Operational/Energy Test/Service/Diagnostics), auto-diagnóstico y Tabla 29 de códigos, niveles de password, wiring modes (Tabla 3), DC (3 tensiones + 4 corrientes), seguridad (CT nunca abierto; 2 A tensión, 5 A alimentación; CAT III), logs (16 data, 8 waveform)."
+    },
+    {
+      "id": "MOD",
+      "doc": "Guía Modbus EM235/PM335 PRO",
+      "rev": "BG0613 Rev A8, sep-2025, 258 pp.",
+      "url": "satec-global.com/wp-content/uploads/2025/09/EM235-PM335-PRO-Modbus-Guide.pdf",
+      "aprendimos": "Leer el equipo sin PAS: funciones 03/04/06/16/22/08, formato 16-bit escalado (raw 0-9999) y 32-bit, escalas (Vmax x Imax x 2; CT primary x4), y registros de estado: 44108 limpiar diagnósticos/contadores, 44262-44265 memoria, 44278-44279 log notification, 44326-44327 diagnóstico, 44342 puerto."
+    },
+    {
+      "id": "OT",
+      "doc": "OT5210 — Procedimiento de operación (CONECTA)",
+      "rev": "rev 0, 05-oct-2026",
+      "url": "local — /Users/victorvilche/Downloads/OT5210 - PROCEDIMIENTO DE OPERACION (Rev. 0).pdf",
+      "aprendimos": "Procedimiento de descarga con PAS (sitio, comunicaciones, Log Memory, Upload Logs, validación .MDB, export XLS/COMTRADE/PQDIF) y buenas prácticas: no sincronizar el reloj sin autorización, no usar la carpeta Sites para históricos, criterio de detención si no hay comunicación. Se usa como formato, no como fuente técnica."
+    }
+  ],
+  "pruebas_extra": [
+    {
+      "grupo": "E1. Estado del equipo y auto-diagnóstico",
+      "items": [
+        {"t": "LEDs de estado: CPU (1s on/1s off = normal; 2 destellos = Service Mode; 3 destellos = error crítico); MAIN y BACKUP power verdes = hay tensión", "f": "MAN p.55"},
+        {"t": "Modo de operación: Operational, Energy Test, Service, Diagnostics — y salir de Service/Test", "f": "MAN p.55-56"},
+        {"t": "Código de diagnóstico del equipo: RAM/DATA Fault, HW Watchdog Reset, CPU Exception, Run-time Error, SW Watchdog Reset, Power Down, Device Reset, Configuration Reset, RTC Fault, EEPROM Fault", "f": "MAN p.66 y Tabla 29 p.222"},
+        {"t": "Leer y limpiar diagnósticos por PAS (Device Control > Device Diagnostics) o por Modbus registro 44326-44327 / 44108", "f": "MAN p.163; MOD p.139"},
+        {"t": "Estado de comunicación y estadísticas: PAS Device Control > Communications", "f": "MAN p.164"},
+        {"t": "Memoria y logs: Memory size/free, log notification, setpoint status (registros 44262-44297)", "f": "MOD p.139"}
+      ]
+    },
+    {
+      "grupo": "E2. Configuración y medida (parametrización vs placa)",
+      "items": [
+        {"t": "Wiring mode configurado vs real: 4LN3, 4LL3, 3DIR2, 3OP2, 3Ln3/3LL3, 3OP3, 3bLn3/3bLL3", "f": "MAN p.31 (Tabla 3) y figs. 2-11 a 2-18"},
+        {"t": "Ratio CT/PT en PAS: Meter Setup > General Setup > Basic Setup (PT ratio y CT primary)", "f": "MAN p.36-37"},
+        {"t": "Polaridad y conexión HACS: rojo/blanco = +, negro/naranja = -; TC estándar según flecha; cortocircuitadores", "f": "QS p.2; MAN p.31-32"},
+        {"t": "DC: 1-4 fuentes con V1-V3 e I1-I4 (20 mA, sensores Hall); V2/V3 a GND si es un solo canal; VRM sobre 800 V DC", "f": "MAN p.37-40"},
+        {"t": "Subir la configuración del equipo (Upload setups) y compararla contra la esperada, sin tocar nada", "f": "MAN p.92"},
+        {"t": "Calibración y escalas: Calibration registers, factory diagnostics 45952-46079, Volts/Amps Scale", "f": "MOD p.143, 233; MAN p.109"}
+      ]
+    },
+    {
+      "grupo": "E3. Comunicaciones, registro y reloj",
+      "items": [
+        {"t": "Puertos: COM1 RS-485 (hasta 115200 bps), COM2 módulo, COM4 IR, Ethernet dual RJ45, USB-C", "f": "MAN p.200-201; DS p.8"},
+        {"t": "Protocolos y puertos: Modbus TCP 502, DNP3 20000, IEC 60870-5-104 2404, IEC 61850 102, SNTP", "f": "DS p.8; MAN p.201"},
+        {"t": "Defaults de comunicación: 19200 bps, addr 1, 8-N-1, Modbus RTU; IP 192.168.0.203", "f": "QS p.4; OT p.6"},
+        {"t": "Modbus funciones soportadas: 03, 04, 06, 16, 22 y 08 loop-back (prueba de comunicaciones)", "f": "MOD p.5"},
+        {"t": "Reloj: error típico ±15 s/mes, <5 min/año a 25 °C, retención con batería ~24 meses (no sincronizar sin autorización)", "f": "MAN p.200-201; DS p.8"},
+        {"t": "Safety / protección externa: 2 A en entradas de tensión V1-V3, 5 A en alimentación; nunca dejar abierto el secundario de TC", "f": "MAN p.3, 23"}
+      ]
+    }
+  ],
+  "guia_fabricante": {
+    "doc": "Recomendaciones de mantenimiento EM235 PRO / PM335 PRO",
+    "rev": "SATEC / dic-2026, 4 pp.",
+    "fuente": "local — /Users/victorvilche/Downloads/Recomendaciones_de_mantenimiento_EM235_PM335 (1).pdf",
+    "alertas": [
+      "Circuitos de más de 480 V (AC o DC): medir solo en los puntos de prueba habilitados del lado de tensión reducida que alimenta las entradas del medidor. Si la conexión es directa o no se identifica un punto seguro de medida en ese lado, suspender la medición en servicio.",
+      "Solo personal cualificado, con el equipo de protección y los instrumentos adecuados a la tensión y categoría del punto. Antes de intervenir en el cableado: aislar todas las fuentes, aplicar bloqueo y verificar ausencia de tensión.",
+      "Un TC con primario energizado debe conservar cerrado su secundario. Nunca abrir un secundario TC/UHACS energizado ni intercalar un amperímetro en él.",
+      "Si falta una rama del UHACS, suspender la prueba y aislar antes de intervenir.",
+      "La salida aislada de la fuente del sensor se mantiene sin conexión a tierra, según el esquema SATEC."
+    ],
+    "pasos": [
+      {"t": "Identificar y registrar el estado inicial", "d": "Sitio, tablero, circuito, fecha, hora y técnico. Fotografía de la placa y registrar modelo completo, número de serie, firmware (FW) y boot (Boot). Revisar Device Info. Si Boot no aparece, anotarlo como pendiente para soporte: no reiniciar ni actualizar el medidor.", "f": "p.1"},
+      {"t": "Inspeccionar el medidor y su alimentación auxiliar", "d": "Fijación, conectores, aislamiento, humedad, marcas térmicas y legibilidad de la placa. Contrastar la tensión auxiliar con el rango de la versión instalada; anotar valor, unidad y estado del indicador. Ante daños, mantener el equipo aislado.", "f": "p.1"},
+      {"t": "Guardar la configuración que realmente tiene el equipo", "d": "En PAS: seleccionar el sitio y activar On-line; Meter Setup > Upload Setups (medidor a PC); guardar copia fechada de la base del sitio y verificar que abre. Para una sola pestaña, usar Receive y Save As.", "f": "p.1; Manual PRO p.92-93"},
+      {"t": "Capturar el diagnóstico y los eventos", "d": "Monitor > Device Control > Device Diagnostics (o Logs/Diag > Diagnostics en el frontal). Ante una falla, guardar código, texto, hora y captura antes de borrar, reiniciar o cambiar ajustes. Descargar el Event Log del periodo afectado.", "f": "p.1; Manual PRO p.163"},
+      {"t": "Demostrar que las variables se están grabando", "d": "Revisar variables, canal, unidad, intervalo o disparo en Meter Setup > Memory/Log. Logs > Upload Logs, elegir Data Log y abrirlo: dos muestras nuevas separadas por el intervalo previsto (o un disparo conocido si es por evento). Anotar huecos, desfase horario o valores incoherentes.", "f": "p.1; Manual PRO p.177"}
+    ],
+    "cadena_medida": [
+      {"t": "AC / Transformadores y sensores de corriente", "d": "Basic Setup: cotejar frecuencia nominal, esquema de conexión y relaciones de corriente y tensión contra plano y placas. Distinguir entradas convencionales de 1 A o 5 A de las entradas HACS de baja corriente. Revisar fase, orientación y correspondencia entre cada tensión y su corriente; confirmar polaridad y sentido del sensor."},
+      {"t": "DC / Sensor de efecto Hall o UltraHACS", "d": "Verificar que el PRO dispone de entradas HACS y está en modo DC (PAS: General Setup > Basic Setup). Para UHACS: SATEC indica DC_IEC o DC_ANSI y 4LN3; revisar también el escalado del canal. Cada sensor requiere alimentación independiente y aislada; verificar tensión y potencia de placa y medir la tensión que recibe el transductor bajo carga en puntos habilitados; en fuentes bipolares registrar +V respecto a 0 V y -V respecto a 0 V. Hall convencional: referencia, orientación, cierre del núcleo si es partido, polaridad y salida nominal (0-20 mA o ±20 mA, según modelo); comprobar el cero solo cuando el primario esté realmente sin corriente. UltraHACS (FCS): registrar modelo y LED; verde fijo = funcionamiento normal; apagado: revisar protección, fuente, polaridad, cable, conector y posible sobrecarga; verde con lectura anómala: verificar ambas ramas y el común. Ejemplo FCS-600: fuente ±15 V DC / 15 W y CT Primary = 300 A para un sensor de 600 A."},
+      {"t": "Tensión DC / VRM", "d": "Comprobar polaridad, canal y relación. Para PRO: PT Ratio = 1 en conexión directa y 3,5 con el VRM documentado. El Quick Start BG0633 A2 cubre hasta 1500 V DC con ese módulo. Confirmar referencia y placa antes de aplicar estos valores."}
+    ],
+    "verificacion": {
+      "formula": "Diferencia = |lectura del PRO - lectura del patrón| ; Límite = error del PRO + error de la referencia + errores externos aplicables",
+      "detalle": [
+        "Expresar todos los errores máximos en A o V del mismo lado del circuito, al valor ensayado. Incluir, según el montaje, TC, transformador de tensión, transductor, VRM o pinza del patrón. Sumar cada contribución una sola vez. Convertir % de lectura, % de fondo de escala y dígitos según cada ficha.",
+        "Cerca de cero, usar el error absoluto. Si la diferencia es igual o inferior al límite, registrar «dentro del límite» para ese punto.",
+        "Ejemplo: patrón 100,0 A, PRO 101,2 A. Límites 0,30 A (PRO) + 0,20 A (patrón) + 0,40 A (sensor) = 0,90 A. La diferencia de 1,20 A exige comprobar la entrada. Si falta una especificación aplicable, registrar el resultado como no concluyente.",
+        "Los equipos y la referencia deben estar calibrados: registrar equipo, accesorio o pinza y vigencia del certificado. En AC usar valor eficaz verdadero (TRMS) y el mismo par de tensiones (fase-neutro o fase-fase). En DC usar una referencia apta para continua, ajustar el cero de la pinza según su manual y conservar el signo."
+      ],
+      "discrepancia": [
+        "Corriente: mantener la condición de carga y calcular la salida esperada a partir de la relación real del TC o la curva del transductor; medir la señal que llega a la entrada con un método no invasivo de resolución suficiente o un punto de prueba autorizado. Ejemplos: TC 600/5 A con 240 A en el primario = 2,00 A en la entrada; Hall lineal 0-100 A = 0-20 mA, con +40 A en el primario = +8,00 mA. Para UHACS, usar la relación de su propia ficha.",
+        "Tensión: contrastar el valor esperado en la entrada según el transformador o VRM. Si la señal de entrada difiere de la esperada más que su tolerancia, revisar el tramo anterior (relación, fuente, sensor y cableado). Si coincide y la indicación del PRO sigue fuera del límite, revisar canal y escalado. Repetir y remitir a soporte si persiste.",
+        "Comparar la misma fase o polo con carga estable y lecturas sincronizadas. Si se mide en el lado de tensión reducida, aplicar la relación de transformación para comparar ambos valores en la misma escala. Registrar hora, canal, unidad y lecturas de tensión y corriente."
+      ],
+      "fuente": "pp.3; Manual PRO especificaciones de medida pp.206-207; UHACS p.28"
+    },
+    "acta": {
+      "que": "Hoja de verificación: una hoja por medidor. Anotar unidades y conservar los archivos de evidencia.",
+      "cabecera": ["Sitio / tablero / circuito", "Fecha, hora y zona", "Técnico", "Modelo / código de pedido", "N.º de serie", "Firmware (FW)", "Boot", "AC o DC / sensor y relación / VRM", "Patrón y pinza / ID / certificado vigente hasta", "Tensión auxiliar del PRO / unidad", "Fuente y sensor DC / +V a 0 / -V a 0 / LED por canal"],
+      "canales": ["Canal", "Unidad", "Patrón", "PRO", "Diferencia", "Límite", "Resultado"],
+      "si_supera": ["Canal / carga / hora", "Entrada esperada / unidad", "Entrada medida / unidad", "Data Log / variables / intervalo / horas de dos muestras", "Diagnóstico / código / fecha y hora", "Archivos de respaldo PAS, registros y capturas"],
+      "cierre": ["Conclusión por canal, acción realizada y resultado de la repetición", "Estado final: dentro del límite / fuera del límite / no concluyente", "Responsable del cierre"]
+    }
+  }
+}
